@@ -4328,7 +4328,7 @@ function NervousSystemGuide({ onGo }) {
         /*#__PURE__*/ React.createElement(
           "p",
           { style: { color: "#5a5a5a", fontSize: 15.5, lineHeight: 1.6, margin: "0 0 32px" } },
-          "Mon accompagnement individuel de 6 semaines est con\xE7u pour \xE7a\xA0: chaque semaine, on cible ensemble une \xE9tape de la cha\xEEne pour t'apprendre \xE0 briser le cercle vicieux et retrouver ta r\xE9gulation. \xC0 la fin du parcours, tu auras les cl\xE9s pour g\xE9rer tes r\xE9actions en toute autonomie. Si tu veux en parler, je te propose un appel d\xE9couverte gratuit de 15 \xE0 20 minutes pour \xE9changer sur tes r\xE9sultats et voir si cet accompagnement est fait pour toi.",
+          "Mon accompagnement individuel de 6 semaines est con\xE7u pour \xE7a\xA0: chaque semaine, on cible ensemble une \xE9tape de la cha\xEEne pour t'apprendre \xE0 briser le cercle vicieux et retrouver ta r\xE9gulation. \xC0 la fin du parcours, tu auras les cl\xE9s pour g\xE9rer tes r\xE9actions en toute autonomie. Si tu veux en parler, je te propose un appel d\xE9couverte gratuit de 30 minutes pour \xE9changer sur tes r\xE9sultats et voir si cet accompagnement est fait pour toi.",
         ),
         /*#__PURE__*/ React.createElement(
           "button",
@@ -6102,7 +6102,7 @@ function HomePage({ onGo }) {
             /*#__PURE__*/ React.createElement(
               "p",
               { className: "ic-acc-text" },
-              "En tant que kin\xE9, je vois chaque jour \xE0 quel point le stress se loge dans le corps : une nuque qui reste tendue, une respiration bloqu\xE9e, un ventre nou\xE9. Je t'explique simplement ce qui se passe en toi, puis je te montre comment calmer ton syst\xE8me nerveux avec des pratiques concr\xE8tes.",
+              "Pendant mes ann\xE9es de kin\xE9, j'ai vu chaque jour \xE0 quel point le stress se loge dans le corps : une nuque qui reste tendue, une respiration bloqu\xE9e, un ventre nou\xE9. Je t'explique simplement ce qui se passe en toi, puis je te montre comment calmer ton syst\xE8me nerveux avec des pratiques concr\xE8tes.",
             ),
             /*#__PURE__*/ React.createElement(
               "div",
@@ -6227,7 +6227,7 @@ function HomePage({ onGo }) {
               /*#__PURE__*/ React.createElement(
                 "p",
                 { style: { fontSize: 15, margin: 0, lineHeight: 1.6, color: "#6a6a6a" } },
-                "15 \xE0 20 min pour analyser tes r\xE9sultats et voir si cet accompagnement est fait pour toi.",
+                "30 min pour analyser tes r\xE9sultats et voir si cet accompagnement est fait pour toi.",
               ),
             ),
             /*#__PURE__*/ React.createElement(

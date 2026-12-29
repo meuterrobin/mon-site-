@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Change de vibration | Synabz</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Un guide court pour comprendre ton énergie et la faire monter, dix minutes par jour.">
+<meta name="theme-color" content="#141235">
+<meta property="og:title" content="Change de vibration">
+<meta property="og:description" content="Comprendre ton énergie, et la faire monter en dix minutes par jour.">
+<meta property="og:image" content="https://synabz.com/img/partage.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="preload" href="/fonts/cormorant-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant";src:url(/fonts/cormorant-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(/fonts/cormorant-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* 60 bleu nuit galactique, 30 violet, 10 or */
+:root{
+  --nuit:#141235;--violet:#3C3194;--violet2:#2B2371;--lavande:#CFCBF4;--or:#E3BF72;--dore:#FBE3AE;--texte:#DCD9F5;--second:#B2ADDD;
+  --serif:"Cormorant","Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif;
+  --marge:clamp(22px,6vw,76px);--vh:100vh
+}
+@supports (height:1svh){:root{--vh:100svh}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--nuit);scroll-behavior:smooth}
+body{margin:0;color:var(--texte);font:400 1.2rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;background:var(--nuit) url(/img/ciel.webp) 50% 0/1050px auto repeat;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.012em;color:var(--dore)}
+h1,h2{background:linear-gradient(178deg,#FFF9E8 12%,#FBE3AE 52%,#E8BF6C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+h2{font-size:clamp(2.55rem,10.6vw,4.7rem);line-height:.98}
+h3{font-size:clamp(1.75rem,6.6vw,2.4rem);line-height:1.04}
+p{margin:0;text-wrap:pretty}
+a{color:var(--dore);text-decoration-color:var(--or);text-decoration-thickness:1px;text-underline-offset:.28em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:4px;border-radius:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.5rem 1.75rem .6rem;border-radius:999px;background:linear-gradient(180deg,#F3D592,#DDB35F);color:#1A1540;font-weight:700;font-size:1.2rem;line-height:1.1;text-decoration:none;text-align:center;box-shadow:0 10px 34px -10px rgba(227,191,114,.55);transition:filter .25s,transform .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+
+.haut{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(9px + env(safe-area-inset-top)) var(--marge) 16px;background:linear-gradient(rgba(20,18,53,.92) 30%,rgba(20,18,53,0));pointer-events:none}
+.haut a{pointer-events:auto;text-decoration:none}
+.marque{font:600 1.75rem/1.5 var(--serif);color:var(--dore)}
+.pastille{display:inline-flex;align-items:center;min-height:44px;padding:0 1.05rem .12rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--or);font-weight:500;font-size:1.06rem;color:var(--dore);background:rgba(20,18,53,.5)}
+.pastille:hover{background:rgba(227,191,114,.2)}
+
+.btn.grand{min-height:62px;font-size:1.28rem;margin-top:1.8rem;padding-inline:2.1rem}
+.pied{padding:1rem var(--marge) 1.6rem;text-align:center;overflow:hidden}
+.signature{font:500 clamp(4.6rem,25vw,14rem)/.8 var(--serif);color:var(--dore);letter-spacing:-.03em;user-select:none;margin-bottom:-.24em}
+.signature span{display:block}
+.signature b{display:block;height:1.5px;background:var(--or);margin:.17em 0 0}
+.signature .reflet{transform:scaleY(-1);color:#6A5FD0;-webkit-mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.65));mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.65));margin-top:.02em}
+.pied nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:1.4rem}
+.pied nav a,.pied nav button{color:var(--second);font-size:1.06rem;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.pied nav a:hover,.pied nav button:hover{color:var(--dore)}
+.legal{max-width:40rem;margin:1rem auto 0;text-align:left;font-size:1.03rem;color:var(--second)}
+.legal p+p{margin-top:.7rem}
+
+/* ---------- la page du guide ---------- */
+main{max-width:76rem;margin:0 auto}
+.tete{padding:calc(96px + env(safe-area-inset-top)) var(--marge) 0;text-align:center}
+.tete h1{font-size:clamp(3.1rem,14vw,6.4rem);line-height:.92;max-width:9ch;margin:0 auto}
+.tete p{font-size:1.34rem;color:var(--lavande);max-width:24rem;margin:.9rem auto 0;line-height:1.36}
+.lit{display:grid;gap:2.5rem;max-width:36rem;margin:0 auto;padding:clamp(3rem,11vw,5rem) var(--marge) 0;text-align:center}
+.lit h2,.pratique h2,.ensemble2 h2{font-size:clamp(2.2rem,9.4vw,3.6rem)}
+.lit p{margin-top:.55rem}
+.porte{padding:1.6rem var(--marge) 0;text-align:center}
+.porte canvas,.souffle canvas{-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 94%,transparent)}
+.porte canvas{display:block;width:100%;height:min(calc(var(--vh)*.46),440px)}
+form{max-width:30rem;margin:.6rem auto 0;text-align:left}
+.nom{display:block;font:500 1.75rem/1.1 var(--serif);color:var(--dore);text-align:center;margin-bottom:.9rem;text-wrap:balance}
+.rang{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1.5px rgba(227,191,114,.75)}
+.rang:focus-within{box-shadow:inset 0 0 0 2px var(--dore)}
+.rang input{flex:1;min-width:0;min-height:54px;border:0;background:none;color:#fff;font:400 1.2rem/1.2 var(--sans);padding:0 .4rem .1rem 1.15rem;outline:0;border-radius:999px}
+.rang input::placeholder{color:#A9A3D8;opacity:1}
+.rang .btn{min-height:54px;padding:0 1.5rem .1rem;box-shadow:none}
+.btn[disabled]{opacity:.6;cursor:default}
+.case{display:flex;gap:.75rem;align-items:center;min-height:48px;margin-top:.7rem;padding-left:.3rem;cursor:pointer;line-height:1.3}
+.case input{appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:8px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px #A9A3D8;cursor:pointer}
+.case input:checked{background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7 13.6l4.2 4.2L19.4 9' fill='none' stroke='%231A1540' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:none}
+.miel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.etat{color:var(--dore);font-weight:500;padding-left:.3rem}
+.etat:not(:empty){margin-top:.35rem;min-height:1.6em}
+.petit{font-size:1.06rem;color:var(--second);line-height:1.4;margin-top:.5rem}
+form .petit{padding-left:.3rem}
+.souligne{color:var(--lavande);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;min-height:32px}
+.ouvert{text-wrap:balance;font:500 1.75rem/1.15 var(--serif);color:var(--dore);margin-top:.4rem;outline:0}
+.pratique{max-width:38rem;margin:0 auto;padding:clamp(3.4rem,12vw,5.5rem) var(--marge) 0;text-align:center}
+.chapeau{color:var(--lavande);margin-top:.5rem}
+article{margin-top:2.8rem}
+article h3{font-size:clamp(2rem,8vw,2.7rem)}
+.duree{color:var(--or);font-weight:500;margin:.05rem 0 .6rem}
+.souffle{position:relative;margin:1rem auto .8rem}
+.souffle canvas{display:block;width:100%;height:min(calc(var(--vh)*.44),400px)}
+.consigne{position:absolute;left:0;right:0;bottom:-.2rem;font:500 1.9rem/1 var(--serif);color:var(--dore);text-shadow:0 0 14px var(--nuit),0 0 6px var(--nuit)}
+article .btn{margin-top:1.1rem}
+.choix{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:1.1rem 0 1rem}
+.choix button{min-height:46px;padding:0 1.05rem .1rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px #7C72CF;color:var(--lavande);transition:background .25s,color .25s}
+.choix button[aria-pressed=true]{background:var(--or);box-shadow:none;color:#1A1540;font-weight:700}
+.reponses{min-height:7.4rem}
+.pratique>h2:not(:first-child){margin-top:4.4rem}
+dl{margin:1.4rem 0 0;display:grid;gap:1.15rem}
+dt{font:500 1.65rem/1.1 var(--serif);color:var(--dore)}
+dd{margin:.1rem 0 0}
+.ensemble2{padding:clamp(4rem,14vw,7rem) var(--marge) 1rem;text-align:center}
+.ensemble2 p{max-width:32rem;margin:.9rem auto 0}
+.pied{padding-top:3rem}
+.pied nav{margin-top:0}
+.legal{outline:0;scroll-margin-top:90px}
+@media (min-width:1000px){
+  body{font-size:1.28rem}
+  .tete p{font-size:1.5rem;max-width:30rem}
+  .lit{grid-template-columns:repeat(3,1fr);max-width:76rem;gap:3rem}
+  .lit h2{font-size:clamp(2.4rem,3.1vw,3.1rem)}
+  dl{grid-template-columns:1fr 1fr;gap:1.6rem 2rem}
+}
+
+</style>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="/">Synabz</a>
+  <a class="pastille" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide" target="_blank" rel="noopener">Réserver un appel</a>
+</header>
+
+<main>
+<section class="tete">
+  <h1>Change de vibration</h1>
+  <p>Comprendre ton énergie, et la faire monter en dix minutes par jour.</p>
+</section>
+
+<section class="lit">
+  <div><h2>Ton énergie circule.</h2><p>Elle monte dans ta colonne, sort au sommet de ta tête et revient par le bas. Elle forme un champ autour de toi, que sept chakras traversent.</p></div>
+  <div><h2>Puis elle se bloque.</h2><p>Tes peurs, tes souvenirs, tes conditionnements et tes croyances serrent le passage. Ta vibration baisse, et tu reprends toujours les mêmes chemins.</p></div>
+  <div><h2>On&nbsp;ne&nbsp;force&nbsp;pas, on&nbsp;relâche.</h2><p>La suite, c’est la pratique. Trois gestes simples à faire chaque jour, pour que l’énergie circule à nouveau.</p></div>
+</section>
+
+<section class="porte" id="porte">
+  <canvas id="corps" role="img" aria-label="Un personnage blanc assis en tailleur, ses chakras s’ouvrent quand le guide s’ouvre"></canvas>
+  <form id="formulaire" novalidate>
+    <label class="nom" for="adresse">Ton adresse mail pour ouvrir la suite</label>
+    <div class="rang"><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="prenom@exemple.com" required aria-describedby="etat"><button class="btn" type="submit">Ouvrir</button></div>
+    <label class="case"><input type="checkbox" name="suite"><span>Je veux bien recevoir tes prochains mails</span></label>
+    <p class="miel" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
+    <p class="etat" id="etat" role="status"></p>
+    <p class="petit">Ton adresse est gardée pour ce guide, et rien d’autre si la case reste vide. <button type="button" class="souligne" data-legal>En savoir plus</button></p>
+  </form>
+  <p class="ouvert" id="ouvert" tabindex="-1" hidden>C’est ouvert, la suite est juste en dessous.</p>
+</section>
+
+<div id="suite" hidden>
+<section class="pratique">
+  <h2>Dix minutes par jour</h2>
+  <p class="chapeau">Le matin si tu peux, avant le téléphone.</p>
+
+  <article>
+    <h3>Respire</h3><p class="duree">Cinq minutes</p>
+    <p>Inspire pendant cinq secondes, l’énergie monte dans ta colonne. Expire pendant cinq secondes, elle redescend tout autour de toi.</p>
+    <div class="souffle"><canvas id="souffle" aria-hidden="true"></canvas><p class="consigne" id="consigne" aria-live="polite"></p></div>
+    <button type="button" class="btn" id="lance">Faire une minute</button>
+    <p class="petit">Si la tête te tourne, reprends ton souffle normal.</p>
+  </article>
+
+  <article>
+    <h3>Observe</h3><p class="duree">Deux minutes</p>
+    <p>Quelque chose va remonter, une pensée ou une tension. Ne la chasse pas, demande-toi ce que c’est.</p>
+    <div class="choix" role="group" aria-label="Ce qui remonte">
+      <button type="button" aria-pressed="true">Une peur</button><button type="button" aria-pressed="false">Un souvenir</button><button type="button" aria-pressed="false">Un conditionnement</button><button type="button" aria-pressed="false">Une croyance</button>
+    </div>
+    <div class="reponses" aria-live="polite">
+      <p>Cherche où elle est dans ton corps. Pose une main dessus et reste avec elle pendant trois souffles. Souvent, elle bouge quand on arrête de la fuir.</p>
+      <p hidden>C’est passé. Ouvre les yeux et nomme trois choses que tu vois autour de toi. Ton corps comprend qu’il est ici.</p>
+      <p hidden>Demande-toi qui parle. Est-ce que c’est toi qui veux ça, ou est-ce qu’on t’a appris à le vouloir&nbsp;?</p>
+      <p hidden>Change-la pour une phrase que ton corps accepte. «&nbsp;Tout va bien&nbsp;», il n’y croit pas. «&nbsp;Il existe un chemin&nbsp;», il dit oui.</p>
+    </div>
+  </article>
+
+  <article>
+    <h3>Ressens</h3><p class="duree">Trois minutes</p>
+    <p>Choisis un futur qui te fait du bien, une scène précise, un lieu, quelqu’un. Ressens-la dans ton corps comme si tu y étais déjà. C’est ce que tu ressens qui fait monter ta vibration, pas l’image.</p>
+  </article>
+
+  <h2>Et le reste de la journée</h2>
+  <dl>
+    <div><dt>Dors</dt><dd>À la même heure, et sans écran dans le lit.</dd></div>
+    <div><dt>Sors</dt><dd>La lumière du matin, même dix minutes.</dd></div>
+    <div><dt>Bouge</dt><dd>Marche, étire-toi, transpire.</dd></div>
+    <div><dt>Mange simple</dt><dd>Des choses que tu pourrais cuisiner toi-même.</dd></div>
+    <div><dt>Choisis</dt><dd>Les gens, les images et les mots que tu laisses entrer.</dd></div>
+    <div><dt>Tais-toi</dt><dd>Cinq minutes de silence, sans rien faire.</dd></div>
+  </dl>
+</section>
+
+<section class="ensemble2">
+  <h2>Et si on le faisait ensemble&nbsp;?</h2>
+  <p>Trente minutes en visio, gratuites. Tu me racontes où tu en es, et on regarde ce qui te bloque.</p>
+  <a class="btn grand" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
+</section>
+</div>
+</main>
+
+<footer class="pied">
+  <nav aria-label="Liens du site"><a href="/">Synabz</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" data-legal>Mentions légales</button></nav>
+  <div class="legal" id="legal" tabindex="-1" hidden>
+    <p>Ce site est édité par Robin Meuter, Pesche (Couvin), Belgique, numéro d’entreprise 0770.470.703. Contact <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Hébergement Hostinger International Ltd.</p>
+    <p>Ton adresse mail est gardée par Robin Meuter chez Supabase, en Europe, avec la date et la vidéo d’où tu viens, pour t’ouvrir ce guide. Si tu coches la case, elle sert aussi à t’envoyer mes mails, et tu peux arrêter quand tu veux. Elle est gardée jusqu’à ce que tu demandes de l’effacer.</p>
+    <p>Tu peux demander à voir, à corriger ou à effacer tes données en m’écrivant. Tu peux aussi te plaindre auprès de l'<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">Autorité de protection des données</a>. Quand tu réserves un appel, c’est Calendly qui reçoit ton nom et ton adresse.</p>
+    <p>Ce guide ne remplace pas un suivi médical ou psychologique.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+'use strict';
+
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const borne = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const entre = (a, b, t) => a + (b - a) * t;
+const doux = t => t * t * (3 - 2 * t);
+const TAU = Math.PI * 2, OR = '#E3BF72';
+
+/* ------------------------------------------------------------------ les lotus */
+const petale = (r0, r1, w, k, h1) => {
+  const y = f => (-(r0 + f * (r1 - r0))).toFixed(2), x = v => v.toFixed(2);
+  return `M0 ${y(0)}C${x(k * w)} ${y(0)} ${x(w)} ${y(h1)} ${x(w)} ${y(.48)}C${x(w)} ${y(.76)} ${x(.24 * w)} ${y(.89)} 0 ${y(1)}C${x(-.24 * w)} ${y(.89)} ${x(-w)} ${y(.76)} ${x(-w)} ${y(.48)}C${x(-w)} ${y(h1)} ${x(-k * w)} ${y(0)} 0 ${y(0)}Z`;
+};
+const rang = (n, r0, r1, w, k, h1, dec = 0, coeur = true) => ({
+  n, dec, d: petale(r0, r1, w, k, h1),
+  di: coeur ? petale(r0 + .2 * (r1 - r0), r0 + .76 * (r1 - r0), w * .56, k, h1) : ''
+});
+const disque = r => `M${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const CENTRES = [
+  { y: 537, c: '#B8203A', i: '#D05A69', rond: 33, halo: '222,64,104', rangs: [rang(4, 28, 100, 43, .5, .22)], formes: [['M-15 -15H15V15H-15Z', '#B8203A']] },
+  { y: 482, c: '#EE492E', i: '#F47C63', rond: 36, halo: '238,73,46', rangs: [rang(6, 31, 100, 33, .42, .24)], formes: [['M-21 -7.14A21 21 0 0 0 21 -7.14A27.72 27.72 0 0 1 -21 -7.14Z', '#EE492E']] },
+  { y: 426, c: '#4B5975', i: '#75809A', rond: 41, halo: '124,147,196', rangs: [rang(10, 36, 100, 21, .22, .288)], formes: [['M-21.65 -12.5L21.65 -12.5L0 25Z', '#4B5975']] },
+  { y: 364, c: '#D6323B', i: '#EB7B7C', rond: 43, halo: '222,64,88', rangs: [rang(12, 38, 100, 17.6, .19, .295)], formes: [['M0 -25L21.65 12.5L-21.65 12.5Z', '#D6323B'], ['M0 25L21.65 -12.5L-21.65 -12.5Z', '#E3BF72']] },
+  { y: 294, c: '#8471A1', i: '#A897BB', rond: 47, halo: '164,139,208', rangs: [rang(16, 42, 100, 13.7, .16, .307)], formes: [[disque(25), '#8471A1']] },
+  { y: 74, c: '#DCE3FA', i: '#F6DFA2', rond: 33, halo: '220,230,255', rangs: [rang(2, 25, 100, 43, .62, .176, Math.PI / 2)], formes: [[disque(8), '#BB8E3D']] },
+  { y: -58, c: '#F8F6F4', i: '', rond: 36, halo: '250,236,200', rangs: [rang(48, 60, 100, 5.9, .3, .3, 0, false), rang(48, 46, 85, 5.2, .3, .3, Math.PI / 48, false), rang(36, 33, 70, 5.4, .3, .3, 0, false)], petits: [rang(18, 34, 100, 15, .3, .3, 0, false), rang(18, 30, 80, 12, .3, .3, Math.PI / 18, false)], formes: [[disque(11), '#FFF6DB']] }
+];
+for (const C of CENTRES) {
+  for (const R of C.rangs.concat(C.petits || [])) { R.p = new Path2D(R.d); if (R.di) R.pi = new Path2D(R.di); }
+  C.pr = new Path2D(disque(C.rond)); C.pf = C.formes.map(f => new Path2D(f[0]));
+}
+function lotus(ctx, i, x, y, r, o, px) {
+  if (o < .02) return;
+  const C = CENTRES[i], k = r / 100, mince = r / px < 17;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  ctx.strokeStyle = OR; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.3, .62 * px / k);
+  for (const R of mince && C.petits || r / px < 40 && C.petits || C.rangs) {
+    for (let j = 0; j < R.n; j++) {
+      const ordre = Math.min(j, R.n - j) / (R.n / 2), s = doux(borne(o * 1.6 - ordre * .6));
+      if (s < .01) continue;
+      ctx.save(); ctx.rotate(j / R.n * TAU + R.dec); ctx.scale(.3 + .7 * s, s);
+      ctx.fillStyle = C.c; ctx.fill(R.p); ctx.stroke(R.p);
+      if (R.pi && !mince) { ctx.fillStyle = C.i; ctx.fill(R.pi); }
+      ctx.restore();
+    }
+  }
+  const e = doux(borne(o * 2.2)); ctx.scale(e, e);
+  ctx.fillStyle = '#FFFBE6'; ctx.fill(C.pr); ctx.stroke(C.pr);
+  C.pf.forEach((p, n) => { ctx.fillStyle = C.formes[n][1]; ctx.fill(p); if (i === 6) ctx.stroke(p); });
+  ctx.restore();
+}
+function lotusSVG(i, petit) {
+  const C = CENTRES[i]; let h = '<svg viewBox="-104 -104 208 208" aria-hidden="true" focusable="false">';
+  (petit && C.petits || C.rangs).forEach(R => {
+    let a = '', b = '';
+    for (let j = 0; j < R.n; j++) {
+      const t = `rotate(${(j / R.n * 360 + R.dec * 57.2958).toFixed(2)})`;
+      a += `<path d="${R.d}" transform="${t}"/>`; if (R.di) b += `<path d="${R.di}" transform="${t}"/>`;
+    }
+    h += `<g fill="${C.c}" stroke="${OR}" stroke-width="${petit ? 2.4 : 1.4}" stroke-linejoin="round">${a}</g>${b ? `<g fill="${C.i}">${b}</g>` : ''}`;
+  });
+  h += `<path d="${disque(C.rond)}" fill="#FFFBE6" stroke="${OR}" stroke-width="${petit ? 2.4 : 1.6}"/>`;
+  C.formes.forEach(f => { h += `<path d="${f[0]}" fill="${f[1]}"${i === 6 ? ` stroke="${OR}" stroke-width="2"` : ''}/>`; });
+  return h + '</svg>';
+}
+
+/* ------------------------------------------------------------------ le corps et son champ */
+const corps = new Image(); let ombre = null;
+corps.onload = () => {
+  const c = document.createElement('canvas'); c.width = 545; c.height = 685; const x = c.getContext('2d');
+  x.drawImage(corps, 0, 0, 545, 685); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#1B1746'; x.fillRect(0, 0, 545, 685);
+  ombre = c; reveille();
+};
+corps.src = '/img/corps.webp';
+const nerfs = new Image(); nerfs.onload = () => reveille();
+const tache = (arrets, n = 128) => {
+  const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+  arrets.forEach(a => g.addColorStop(a[0], a[1])); x.fillStyle = g; x.fillRect(0, 0, n, n); return c;
+};
+const LUEUR = tache([[0, 'rgba(255,240,196,1)'], [.16, 'rgba(255,214,128,.92)'], [.42, 'rgba(227,191,114,.34)'], [1, 'rgba(227,191,114,0)']]);
+const LUNE = tache([[0, 'rgba(244,239,255,1)'], [.16, 'rgba(208,193,255,.92)'], [.42, 'rgba(164,145,242,.36)'], [1, 'rgba(164,145,242,0)']]);
+const HALO = tache([[0, 'rgba(122,110,226,.62)'], [.45, 'rgba(106,95,208,.34)'], [1, 'rgba(106,95,208,0)']], 256);
+
+const M = 46, TS = [], TC = [], TB = [];
+for (let j = 0; j <= M; j++) { const a = Math.PI * j / M, s = Math.sin(a), c = Math.cos(a); TS[j] = Math.pow(s, 2.1); TC[j] = c; TB[j] = s * s * c; }
+const HAUT = -20, BAS = 640, NOEUDS = [455, 364, 294, 74];
+let graine = 7; const hasard = () => (graine = graine * 16807 % 2147483647) / 2147483647;
+const PELOTES = NOEUDS.map((_, n) => {
+  const p = [], a = hasard() * 6, b = hasard() * 6;
+  for (let j = 0; j <= 150; j++) {
+    const t = j / 150 * TAU * 6.4, r = a + t * .19 + .25 * Math.sin(t * .37 + b), g = .82 + .18 * Math.sin(t * .61 + a), q = .36 + .22 * Math.sin(t * .43 + b);
+    p.push([g * (Math.cos(t) * Math.cos(r) - q * Math.sin(t) * Math.sin(r)), g * (Math.cos(t) * Math.sin(r) + q * Math.sin(t) * Math.cos(r))]);
+  }
+  return p;
+});
+
+/* le chemin de la lumière dans les nerfs, un côté, l'autre est en miroir */
+const NERFS = [
+  [[0, 62], [0, 150], [0, 245], [-22, 275], [-48, 311], [-83, 345], [-112, 385], [-147, 436], [-177, 485], [-206, 516], [-236, 521]],
+  [[0, 62], [0, 200], [0, 330], [0, 470], [-18, 505], [-30, 545], [-85, 548], [-150, 541]],
+  [[0, 200], [0, 360], [0, 480], [-14, 520], [-40, 573], [-96, 568], [-160, 575]],
+  [[0, 330], [0, 520], [-52, 585], [-92, 612], [-140, 655]]
+].map(P => { const L = [0]; for (let i = 1; i < P.length; i++) L[i] = L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return { P, L, l: L[L.length - 1] }; });
+const surNerf = (N, d) => { let i = 1; while (i < N.L.length - 1 && N.L[i] < d) i++; const u = borne((d - N.L[i - 1]) / (N.L[i] - N.L[i - 1])); return [entre(N.P[i - 1][0], N.P[i][0], u), entre(N.P[i - 1][1], N.P[i][1], u)]; };
+
+/* S : champ, fleurs, nadis, monte, ouvert[7], noeud[4], lueur, couronne. ondes : phases de 0 à 1, on monte puis on redescend autour */
+function energie(ctx, S, ondes, t, px, boucles) {
+  const A = S.champ, m = [1]; for (let j = 0; j < 4; j++) m[j + 1] = m[j] * (1 - .62 * S.noeud[j]);
+  const force = y => y > 455 ? m[0] : y > 364 ? m[1] : y > 294 ? m[2] : y > 74 ? m[3] : m[4];
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  ctx.globalAlpha = .34 + .5 * S.lueur; ctx.drawImage(HALO, -455, -175, 910, 1000); ctx.globalAlpha = 1;
+  for (let i = 0; i < 7; i++) if (S.ouvert[i] > .02 && (!S.taille || S.taille[i] > .5)) {
+    const vif = (S.halo ?? 1) * S.ouvert[i] * (S.taille ? borne((S.taille[i] - .5) / .5) : 1), y = CENTRES[i].y, g = ctx.createRadialGradient(0, y, 0, 0, y, 340);
+    g.addColorStop(0, `rgba(${CENTRES[i].halo},${.46 * vif})`); g.addColorStop(.5, `rgba(${CENTRES[i].halo},${.17 * vif})`); g.addColorStop(1, `rgba(${CENTRES[i].halo},0)`);
+    ctx.fillStyle = g; ctx.fillRect(-340, y - 340, 680, 680);
+  }
+
+  /* le champ, une boucle par méridien */
+  if (A > .015 && boucles) {
+    const RX = 232 + 205 * A, H = 330, BB = 90 + 350 * A, tour = t * .05;
+    const k = borne(A * 1.1), teinte = `${Math.round(entre(142, 233, k))},${Math.round(entre(136, 199, k))},${Math.round(entre(206, 126, k))}`;
+    const px1 = (j, c) => c * RX * TS[j], py1 = (j, s) => 310 - H * TC[j] - BB * TB[j] + s * RX * TS[j] * .17;
+    for (let b = 0; b < boucles; b++) {
+      const f = b / boucles * TAU + tour, c = Math.cos(f), s = Math.sin(f), prof = .5 + .5 * s;
+      ctx.beginPath(); for (let j = 0; j <= M; j++) j ? ctx.lineTo(px1(j, c), py1(j, s)) : ctx.moveTo(px1(0, c), py1(0, s));
+      ctx.strokeStyle = `rgba(${teinte},${(.17 + .3 * prof) * Math.min(1, A * 1.25)})`; ctx.lineWidth = (.8 + .4 * prof) * px; ctx.stroke();
+      for (const p of ondes) if (p >= .5) {
+        const w = (p - .5) * 2 * M, mort = borne((1 - p) * 14) * borne((p - .5) * 14);
+        for (let j = Math.max(0, Math.floor(w - 7)); j < Math.min(M, w + 5); j++) {
+          const e = Math.exp(-Math.pow((j + .5 - w) / (j < w ? 3.6 : 1.9), 2)) * mort * (.35 + .65 * prof) * Math.min(1, A * 1.2);
+          if (e < .06) continue;
+          ctx.beginPath(); ctx.moveTo(px1(j, c), py1(j, s)); ctx.lineTo(px1(j + 1, c), py1(j + 1, s));
+          ctx.strokeStyle = `rgba(255,236,186,${e})`; ctx.lineWidth = (1 + 1.5 * e) * px; ctx.stroke();
+        }
+      }
+    }
+  }
+
+  const cp = S.coupe ?? -400, coupe = cp > -290;
+  if (coupe && nerfs.complete && nerfs.naturalWidth) {
+    ctx.save(); ctx.beginPath(); ctx.rect(-420, -260, cp + 420, 1300); ctx.clip(); ctx.drawImage(nerfs, -272, 0, 545, 685);
+    for (let i = 0; i < NERFS.length; i++) for (const c of [1, -1]) for (let k = 0; k < 2; k++) {
+      const N = NERFS[i], d = ((t * .16 + i * .23 + k * .5 + (c < 0 ? .11 : 0)) % 1) * (N.l + 60) - 30; if (d < 0 || d > N.l) continue;
+      const [x, y] = surNerf(N, d), r = 21; ctx.globalAlpha = borne(d / 40) * borne((N.l - d) / 40); ctx.drawImage(LUEUR, x * c - r, y - r, r * 2, r * 2);
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  if (cp < 280) {
+    ctx.save(); if (coupe) { ctx.beginPath(); ctx.rect(cp, -400, 900, 1500); ctx.clip(); }
+    if (corps.complete && corps.naturalWidth) ctx.drawImage(corps, -272, 0, 545, 685);
+    if (ombre && S.lueur < .99) { ctx.globalAlpha = (1 - S.lueur) * .5; ctx.drawImage(ombre, -272, 0, 545, 685); ctx.globalAlpha = 1; }
+    ctx.restore();
+  }
+  ctx.save(); if (coupe) { ctx.beginPath(); ctx.rect(cp - (Math.abs(cp) < 3 ? 2 : 0), -400, 900, 1500); ctx.clip(); }
+
+  /* la colonne */
+  const seg = [BAS - 26, 455, 364, 294, 74, HAUT];
+  for (let j = 0; j < 5; j++) {
+    ctx.beginPath(); ctx.moveTo(0, seg[j]); ctx.lineTo(0, seg[j + 1]);
+    ctx.strokeStyle = `rgba(227,184,92,${.28 + .72 * m[j]})`; ctx.lineWidth = Math.max(3.4, 1.1 * px); ctx.lineCap = 'butt'; ctx.stroke();
+  }
+  ctx.lineCap = 'round';
+
+  /* Ida et Pingala */
+  if (S.nadis > .02) {
+    const ys = CENTRES.slice(0, 6).map(c => c.y), n = S.nadis;
+    for (const cote of [1, -1]) {
+      ctx.beginPath(); ctx.moveTo(0, ys[0]); let total = 5 * n;
+      for (let j = 0; j < 5 && total > 0; j++, total--) {
+        const amp = (j === 4 ? 92 : 54) * cote * (j % 2 ? -1 : 1), bout = Math.min(1, total);
+        for (let q = 1; q <= 16; q++) { const u = q / 16 * bout; ctx.lineTo(amp * Math.sin(Math.PI * u), entre(ys[j], ys[j + 1], u)); }
+      }
+      ctx.strokeStyle = cote < 0 ? '#F09B48' : '#8FA2F0'; ctx.lineWidth = Math.max(4.6, 1.3 * px); ctx.stroke();
+    }
+  }
+
+  /* les centres */
+  for (let i = 0; i < 7; i++) {
+    const C = CENTRES[i], f = force(C.y), o = S.ouvert[i], allume = borne(S.monte - i + 1);
+    let fleur = 0;
+    if (S.fleurs > .01) for (const p of ondes) {
+      let d = p - .5 * (BAS - C.y) / (BAS - HAUT); d = ((d + 1.5) % 1) - .5;
+      fleur = Math.max(fleur, Math.exp(-Math.pow(d / (d < 0 ? .03 : .15), 2)));
+    }
+    fleur *= S.fleurs * f * f;
+    if (i < 6) {
+      const rr = Math.max(9, 2.6 * px);
+      ctx.beginPath(); ctx.arc(0, C.y, rr, 0, TAU); ctx.fillStyle = '#F6F6FB'; ctx.fill(); ctx.strokeStyle = '#9A98C6'; ctx.lineWidth = Math.max(3, .9 * px); ctx.stroke();
+      const v = allume * borne(f * 1.25 - .1);
+      if (v > .01) { ctx.globalAlpha = v; ctx.beginPath(); ctx.arc(0, C.y, rr + 1.6, 0, TAU); ctx.fillStyle = i === 5 ? '#F2C869' : C.c; ctx.fill(); ctx.strokeStyle = '#FFF6DB'; ctx.stroke(); ctx.globalAlpha = 1; }
+    } else if (S.couronne > .02 || allume < 1) {
+      ctx.globalAlpha = .5 + .5 * f; lotus(ctx, 6, 0, C.y, 44 * S.couronne, Math.min(1, S.couronne * allume * f * 1.2) * (1 - o), px); ctx.globalAlpha = 1;
+    }
+    if (fleur > .04 && o < .5) lotus(ctx, i, 0, C.y, i === 6 ? 52 : i === 5 ? 38 : 33, fleur, px);
+  }
+  for (let i = 0; i < 7; i++) if (S.ouvert[i] > .02) lotus(ctx, i, 0, CENTRES[i].y, (i === 6 ? 92 : i === 5 ? 82 : 74) * (S.taille ? S.taille[i] : 1), S.ouvert[i], px);
+
+  /* ce qui serre */
+  for (let j = 0; j < 4; j++) if (S.noeud[j] > .02) {
+    const n = S.noeud[j], r = 34, y = NOEUDS[j], tr = Math.sin(t * .7 + j) * .12;
+    ctx.save(); ctx.translate(0, y); ctx.rotate(tr); ctx.scale(r, r);
+    const P = PELOTES[j], fin = Math.floor(n * 149);
+    ctx.beginPath(); ctx.arc(0, 0, 1.02 * n, 0, TAU); ctx.fillStyle = 'rgba(202,200,228,.82)'; ctx.fill();
+    for (const [lw, coul] of [[Math.max(2.7, 1.05 * px), '#2C2664']]) {
+      ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
+      for (let q = 1; q < fin; q++) ctx.quadraticCurveTo(P[q][0], P[q][1], (P[q][0] + P[q + 1][0]) / 2, (P[q][1] + P[q + 1][1]) / 2);
+      ctx.strokeStyle = coul; ctx.lineWidth = lw / r; ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* la lumière qui monte */
+  for (const p of ondes) if (p < .52) {
+    const y = entre(BAS, HAUT, p * 2), f = force(y) * borne(p * 16) * borne((.52 - p) * 22);
+    if (f > .03) { ctx.globalAlpha = f; ctx.drawImage(LUEUR, -54, y - 54, 108, 108); ctx.globalAlpha = 1; }
+  }
+  ctx.restore();
+}
+
+
+/* ------------------------------------------------------------------ les toiles ne travaillent que lorsqu'on les voit */
+const actives = []; let tourne = false, avant = 0, temps = 3;
+function boucle(maintenant) {
+  const dt = Math.min(.05, (maintenant - avant) / 1000 || .016); avant = maintenant; if (!calme) temps += dt;
+  let reste = false;
+  for (const s of actives) if (s.visible) { let bouge = true; try { bouge = s.avance(dt, maintenant / 1000); s.peint(temps); } catch (x) { if (!s.dit) { s.dit = true; console.error(x); } } if (!calme || bouge) reste = true; }
+  tourne = reste; if (reste) requestAnimationFrame(boucle);
+}
+function reveille() { if (!tourne) { tourne = true; avant = performance.now(); requestAnimationFrame(boucle); } }
+class Toile {
+  constructor(c) {
+    this.c = c; this.ctx = c.getContext('2d'); this.visible = false; this.w = this.h = 0; actives.push(this);
+    new ResizeObserver(() => this.taille()).observe(c);
+    new IntersectionObserver(e => { this.visible = e[e.length - 1].isIntersecting; if (this.visible) reveille(); }, { rootMargin: '80px' }).observe(c);
+  }
+  taille() {
+    const w = this.c.clientWidth, h = this.c.clientHeight; if (!w || !h) return;
+    this.d = Math.min(2, devicePixelRatio || 1); this.w = w; this.h = h; this.large = innerWidth >= 1000; this.c.width = Math.round(w * this.d); this.c.height = Math.round(h * this.d); this.mesure && this.mesure(); this.peint(temps); reveille();
+  }
+  debut() { const { ctx, d, w, h } = this; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h); ctx.lineCap = 'round'; }
+  etoiles(t, n, a) {
+    if (!this.ciel) this.ciel = Array.from({ length: 90 }, () => [hasard(), hasard(), .5 + hasard() * .9, hasard() * 6, hasard()]);
+    const { ctx, w, h } = this;
+    for (let i = 0; i < n; i++) { const e = this.ciel[i]; ctx.globalAlpha = a * (.3 + .6 * e[4]) * (.6 + .4 * Math.sin(t * .9 + e[3])); ctx.fillStyle = e[4] > .74 ? OR : '#E4E1FF'; ctx.beginPath(); ctx.arc(e[0] * w, e[1] * h, e[2], 0, TAU); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+}
+const vers = (o, k, but, r, dt) => { const d = but - o[k]; if (Math.abs(d) < .0012) { o[k] = but; return false; } o[k] += calme ? d : d * (1 - Math.exp(-dt * r)); return true; };
+const corpsNeuf = () => ({ champ: .9, fleurs: 0, nadis: 0, monte: 7, lueur: 1, couronne: 0, coupe: -400, ouvert: [0, 0, 0, 0, 0, 0, 0], taille: [.42, .42, .42, .42, .42, .42, .42], noeud: [0, 0, 0, 0] });
+
+/* un corps, assis au milieu de sa toile */
+class Corps extends Toile {
+  constructor(c, cadre) { super(c); this.cadre = cadre; this.S = corpsNeuf(); this.V = corpsNeuf(); }
+  avance(dt) {
+    const { S, V } = this; let b = false; if (this.suit && this.suit(dt)) b = true;
+    for (const k of ['champ', 'fleurs', 'nadis', 'monte', 'lueur', 'couronne']) if (vers(S, k, V[k], 2.3, dt)) b = true;
+    for (let i = 0; i < 7; i++) { if (vers(S.ouvert, i, V.ouvert[i], V.ouvert[i] ? 2.6 : 5, dt)) b = true; if (vers(S.taille, i, V.taille[i], 3, dt)) b = true; }
+    for (let i = 0; i < 4; i++) if (vers(S.noeud, i, V.noeud[i], 2.6, dt)) b = true;
+    return b;
+  }
+  peint(t) {
+    if (!this.w) return; const { ctx, w, h, S } = this, { x, y, e } = this.cadre(w, h, this.large); this.debut(); this.etoiles(t, this.large ? 70 : 30, .75);
+    ctx.save(); ctx.translate(x, y); ctx.scale(e, e); ctx.translate(0, -330);
+    energie(ctx, S, [(t / 10) % 1, (t / 10 + .5) % 1], t, 1 / e, this.large ? 28 : 19); ctx.restore(); if (this.dessus) this.dessus(ctx, x, y, e, w, h);
+  }
+}
+
+/* ------------------------------------------------------------------ le chemin : le schéma qui ouvre la page */
+/* ------------------------------------------------------------------ la page du guide */
+const GUIDE = 'synabz-vibration', ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
+const ESSAI = true; /* pendant l'essai, la page se referme à chaque visite */
+const cadre = (w, h) => { const e = Math.min(w / 900, h / 1080); return { x: w / 2, y: h * .555, e }; };
+const perso = new Corps($('#corps'), cadre); perso.etoiles = () => {};
+for (const o of [perso.S, perso.V]) Object.assign(o, { champ: .16, monte: 1, lueur: .25, couronne: 0 });
+for (const o of [perso.S, perso.V]) { o.noeud = [1, 1, 1, 1]; o.taille = [.5, .42, .42, .42, .42, .42, .42]; }
+
+const F = $('#formulaire'), etat = $('#etat'), bouton = $('button[type=submit]', F), lien = new URLSearchParams(location.search); let ratees = 0;
+function ouvre(anime) {
+  F.hidden = true; $('#ouvert').hidden = false; $('#suite').hidden = false; if (anime) $('#ouvert').focus({ preventScroll: true });
+  const pas = calme || !anime ? 0 : 260, V = perso.V, N = [1, 3, 4, 5];
+  for (let i = 0; i < 7; i++) setTimeout(() => {
+    V.ouvert[i] = 1; V.taille[i] = i === 6 ? .8 : .58; N.forEach((c, k) => { if (c <= i) V.noeud[k] = 0; });
+    Object.assign(V, { champ: .3 + .11 * (i + 1), lueur: .4 + .09 * (i + 1), monte: i + 1, fleurs: 1, couronne: i === 6 ? 1 : 0 }); reveille();
+  }, 250 + i * pas);
+}
+F.adresse.addEventListener('input', () => { etat.textContent = ''; });
+F.addEventListener('submit', async ev => {
+  ev.preventDefault(); const mail = F.adresse.value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(mail)) { etat.textContent = "Vérifie ton adresse mail, il manque quelque chose."; F.adresse.focus(); return; }
+  bouton.disabled = true; etat.textContent = 'Un instant…';
+  let r = null, j = null;
+  try {
+    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      guide: GUIDE, mail, accord: F.suite.checked, accord_texte: $('.case span', F).textContent.trim(), mot: lien.get('mot') || '', plateforme: lien.get('plateforme') || '', video: lien.get('video') || '', site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) }); /* une adresse @exemple.com teste tout le trajet sans rien enregistrer */
+    j = await r.json();
+  } catch (x) { /* pas de réseau */ }
+  bouton.disabled = false;
+  if (r && r.ok && j && j.ok) { etat.textContent = ''; if (!ESSAI) try { localStorage.setItem(GUIDE, '1'); } catch (x) {} ouvre(true); return; }
+  if (r && r.status === 422) { etat.textContent = j && j.message || "Vérifie ton adresse mail, il manque quelque chose."; F.adresse.focus(); return; }
+  /* si le service est en panne, on ne retient pas la personne plus de deux fois */
+  if (!ESSAI && ++ratees > 1) { ouvre(true); return; }
+  etat.textContent = j && j.message || "Ça n'a pas marché. Réessaie dans un instant.";
+});
+if (!ESSAI) try { if (localStorage.getItem(GUIDE)) ouvre(false); } catch (x) {}
+
+/* le souffle : cinq secondes pour inspirer, cinq pour expirer */
+const air = new Corps($('#souffle'), cadre), consigne = $('#consigne'), lance = $('#lance'); air.etoiles = () => {}; let debut = 0, dit = '';
+for (const o of [air.S, air.V]) { Object.assign(o, { champ: .45, monte: 7, lueur: .8, fleurs: 1 }); o.ouvert = [1, 1, 1, 1, 1, 1, 1]; o.taille = [.46, .46, .46, .46, .46, .46, .46]; }
+air.suit = () => {
+  if (!debut) return false; const s = (performance.now() - debut) / 1000;
+  if (s >= 60) { debut = 0; air.V.champ = .45; lance.textContent = 'Encore une minute'; consigne.textContent = 'Bien.'; dit = ''; return true; }
+  const c = s % 10, monte = c < 5; air.S.champ = air.V.champ = entre(.3, 1.08, doux(monte ? c / 5 : 1 - (c - 5) / 5)); air.V.lueur = monte ? 1 : .7;
+  const mot = monte ? 'Inspire' : 'Expire'; if (mot !== dit) { dit = mot; consigne.textContent = mot; } return true;
+};
+lance.addEventListener('click', () => { if (debut) { debut = 0; air.V.champ = .45; consigne.textContent = ''; dit = ''; lance.textContent = 'Faire une minute'; } else { debut = performance.now(); lance.textContent = 'Arrêter'; } reveille(); });
+
+$$('.choix button').forEach((b, i, l) => b.addEventListener('click', () => { l.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); $$('.reponses p').forEach((p, k) => p.hidden = k !== i); }));
+$$('[data-legal]').forEach(b => b.addEventListener('click', () => { const l = $('#legal'), pied = b.closest('.pied'); l.hidden = pied ? !l.hidden : false; if (!l.hidden) { l.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); l.focus({ preventScroll: true }); } }));
+
+})();
+</script>
+</body>
+</html>

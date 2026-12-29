@@ -1,244 +1,344 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-site="synabz">
 <head>
 <meta charset="utf-8">
 <title>Change de vibration | Synabz</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Tout est énergie. Voici ce que ça veut dire pour toi, en cinq minutes.">
+<meta name="description" content="Ton corps émet en permanence. Voici comment choisir ce qu’il émet.">
 <meta name="theme-color" content="#141235">
 <meta property="og:title" content="Change de vibration">
-<meta property="og:description" content="Tout est énergie. Voici ce que ça veut dire pour toi, en cinq minutes.">
+<meta property="og:description" content="Ton corps émet en permanence. Voici comment choisir ce qu’il émet.">
 <meta property="og:image" content="https://synabz.com/img/partage.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/icone-180.png">
 <link rel="preload" href="/fonts/cormorant-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+:root{--nuit:#0E2A21;--sapin:#14362B;--foret:#1E4A3B;--mousse:#3F6E53;--tendre:#A9C9B1;--voile:#DCE8DE;--papier:#FBFAF6;--blanc:#fff;--encre:#1B2A23;--second:#4F5F56;--or:#F0D9A0;--trait:#DFE5DC;--marge:22px;--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+#guide{scroll-margin-top:-72px}
+body:not(.ouvert) .pied{display:none}
+body,h1,h2,h3,p,ol,ul,figure,form{margin:0;padding:0}
+ol,ul{list-style:none}
+body{background:var(--papier);color:var(--encre);font:400 1.09rem/1.62 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:430;letter-spacing:-.02em;line-height:1.07;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+canvas{display:block;width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2.5px solid var(--or);outline-offset:3px;border-radius:6px}
+.ouvert #guide :focus-visible{outline-color:var(--mousse)}
+
+/* le haut de page */
+.haut{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(10px + env(safe-area-inset-top)) var(--marge) 10px;color:#F6F3E8;transition:background .3s,color .3s}
+.haut a{display:flex;align-items:center;gap:.6rem;min-height:40px;font:500 1.16rem/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
+.haut img{width:32px;height:32px;border-radius:50%}
+.haut .ou{font-size:.95rem;opacity:0;transition:opacity .3s}
+.haut .fil{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--mousse);transform:scaleX(0);transform-origin:0 50%;opacity:0}
+.haut.clair{background:rgba(251,250,246,.94);color:var(--sapin)}
+.haut.clair .ou,.haut.clair .fil{opacity:1}
+
+/* le premier écran : une image vivante, un titre, une phrase, un champ */
+.ouverture{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(75% 46% at 50% 30%,#1D4B3A,rgba(29,75,58,0)),var(--nuit);color:#F6F3E8;overflow:hidden}
+.ouverture .scene{position:absolute;inset:0;z-index:-1}
+.ouverture .scene canvas{width:100%;height:100%}
+.nomme{position:absolute;transform:translateY(-50%);font:430 1.5rem/1 var(--serif);color:var(--or);opacity:0;transition:opacity .25s}
+.nomme.la{opacity:1}
+.entree{position:relative;padding:0 var(--marge) calc(18px + env(safe-area-inset-bottom));width:100%;max-width:32rem;margin:0 auto}
+.entree::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-50vw;top:-5.5rem;bottom:0;background:linear-gradient(rgba(14,42,33,0),rgba(14,42,33,.9) 6.5rem,var(--nuit) 10rem)}
+h1{font-size:clamp(2.65rem,12.2vw,4.7rem);line-height:.98}
+.promesse{margin-top:.7rem;font-size:1.13rem;line-height:1.46;color:#D2DFD5;text-wrap:pretty}
+form{margin-top:1.15rem}
+.rang{display:flex;gap:5px;padding:5px;border-radius:17px;background:var(--papier);color:var(--encre)}
+.rang:focus-within{box-shadow:0 0 0 3px var(--or)}
+.rang input{flex:1;min-width:0;height:50px;border:0;background:none;padding:0 0 0 .8rem;font-size:1.06rem;outline:0;border-radius:12px}
+.rang input::placeholder{color:#66756C;opacity:1}
+.rang button{flex:none;height:50px;padding:0 1.05rem;border-radius:13px;background:var(--or);color:#14281F;font-weight:650;white-space:nowrap}
+.rang button[disabled]{opacity:.65}
+.vu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.case{display:flex;align-items:center;gap:.7rem;min-height:46px;margin-top:.2rem;line-height:1.3;color:#E4ECE4;cursor:pointer}
+.case input{appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:7px;border:1.5px solid #8FB39B;background:rgba(255,255,255,.05);cursor:pointer}
+.case input:checked{border-color:var(--or);background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.6l4 4 8-9' fill='none' stroke='%2314281F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.miel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.etat{font-weight:600;color:var(--or)}
+.etat:not(:empty){padding:.15rem 0 .45rem}
+.etat button{color:var(--or);font-weight:700;text-decoration:underline;text-underline-offset:.2em;min-height:34px;padding:0}
+.petit{font-size:.94rem;line-height:1.4;color:#B4C7BA;text-wrap:pretty}
+#entrer{margin-top:1.15rem}
+#entrer a{display:inline-flex;align-items:center;height:54px;padding:0 1.4rem;border-radius:15px;background:var(--or);color:#14281F;font-weight:650;text-decoration:none}
+#entrer+.petit{display:none}
+
+/* la lecture */
+.lecture{max-width:37rem;margin:0 auto;padding:0 var(--marge)}
+.plan{padding-top:6.4rem}
+.plan h2{font-size:1.5rem}
+.plan ol{margin-top:.7rem;border-top:1px solid var(--trait)}
+.plan a{display:flex;gap:1rem;align-items:baseline;padding:.82rem 0;border-bottom:1px solid var(--trait);text-decoration:none;line-height:1.35}
+.plan b{flex:none;width:1.1rem;font:430 1.25rem/1 var(--serif);color:var(--mousse)}
+.partie{padding-top:4.8rem}
+.rep{display:flex;align-items:center;gap:.9rem;margin-bottom:1.15rem;font:430 1.35rem/1 var(--serif);color:var(--mousse)}
+.rep i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--mousse) var(--k),var(--trait) var(--k))}
+.lecture h2{font-size:clamp(2.05rem,8.6vw,2.9rem);color:var(--sapin)}
+.plan h2{font-size:1.5rem}
+.lecture h2+p{margin-top:1rem}
+.lecture p+p{margin-top:.95rem}
+.retenir{margin-top:1.7rem!important;padding:.1rem 0 .1rem 1.15rem;border-left:3px solid var(--mousse);font:430 1.42rem/1.28 var(--serif);letter-spacing:-.01em;color:var(--sapin);text-wrap:pretty}
+.retenir b{display:block;margin-bottom:.3rem;font:600 1rem/1.3 var(--sans);letter-spacing:0;color:var(--mousse)}
+.question{display:flex;gap:1rem;align-items:flex-end;margin-top:2.3rem!important;font:430 1.5rem/1.22 var(--serif);letter-spacing:-.012em;color:var(--mousse)}
+.question span{padding-bottom:.35rem;text-wrap:balance}
+.question svg{flex:none;width:44px;height:58px;stroke:var(--mousse);fill:none;stroke-width:1.7;stroke-linecap:round}
+
+/* les schémas */
+.schema{position:relative;margin:1.8rem calc(var(--marge)*-1) 0;color:var(--encre)}
+.schema.nuit{background:radial-gradient(80% 60% at 50% 34%,#1B4738,rgba(27,71,56,0)),var(--nuit);color:#F3F1E6;padding:1.1rem var(--marge) 1.5rem}
+.schema.jour{padding:0 var(--marge)}
+.schema+p,.schema+.retenir{margin-top:1.8rem!important}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.choix button{min-height:44px;padding:0 1rem;border-radius:12px;box-shadow:inset 0 0 0 1.3px #C3D0C5;font-weight:500;transition:background .2s,color .2s}
+.choix button[aria-pressed=true]{background:var(--sapin);color:#F6F3E8;box-shadow:none}
+.nuit .choix button{box-shadow:inset 0 0 0 1.3px rgba(220,232,222,.34)}
+.nuit .choix button[aria-pressed=true]{background:var(--or);color:#14281F;box-shadow:none}
+.dit{display:grid;margin-top:1.05rem}
+.dit>*{grid-area:1/1;margin:0!important;visibility:hidden;opacity:0;transition:opacity .25s}
+.dit>.la{visibility:visible;opacity:1}
+.dit b{font-weight:650}
+.legende{margin-top:1rem;font-size:.97rem;line-height:1.45;color:var(--second)}
+.nuit .legende{color:#AFC4B6}
+.code{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}
+.code span{display:inline-flex;align-items:center;gap:.5rem}
+.code i{width:26px;height:8px;border-radius:4px}
+.axes{display:flex;justify-content:space-between;font-size:.95rem;color:#AFC4B6}
+.consigne{min-height:3.3rem;display:flex;align-items:center;justify-content:center;text-align:center;font:430 1.42rem/1.2 var(--serif);color:var(--or);text-wrap:balance}
+canvas[tabindex]{cursor:pointer}
+
+/* une chose à faire, puis les questions */
+.pratique{margin-top:5rem;background:var(--sapin);color:#F3F1E6;padding:3.6rem 0 3.8rem}
+.pratique .lecture h2,.pratique h2{color:#F6F3E8}
+.pratique .geste{font:430 1.62rem/1.22 var(--serif);letter-spacing:-.012em;color:var(--or);margin:1.1rem 0;text-wrap:balance}
+.pratique img{display:block;width:100%;height:auto;border-radius:18px;margin-top:1.8rem}
+.pratique .petit{margin-top:.8rem!important}
+.fin{padding-top:4.4rem;padding-bottom:4.6rem}
+.questions{margin-top:1.4rem;border-top:1px solid var(--trait)}
+.questions button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:64px;padding:.95rem 0;border-bottom:1px solid var(--trait);text-align:left;font:430 1.4rem/1.24 var(--serif);letter-spacing:-.01em;color:var(--sapin);transition:color .25s,opacity .25s}
+.questions button::after{content:"";flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.6px var(--mousse);transition:background .2s,box-shadow .2s}
+.questions button[aria-pressed=true]::after{background:var(--mousse) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7.5 13.4l3.8 3.8 7.4-8.2' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:none}
+.questions.choisi button[aria-pressed=false]{opacity:.5}
+.vers{margin:1.6rem calc(var(--marge)*-1) 0;padding:1.7rem var(--marge) 1.8rem;background:var(--sapin);color:#F3F1E6}
+.moi{display:flex;align-items:center;gap:1rem}
+.moi img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+.moi p{font-size:1rem;line-height:1.4;color:#C9D9CD}
+.moi b{display:block;font:430 1.3rem/1.2 var(--serif);color:#F6F3E8}
+.vers h3{margin-top:1.3rem;font-size:1.75rem;color:var(--or)}
+.vers h3+p{margin-top:.55rem}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:1.25rem;padding:0 1.5rem;border-radius:15px;background:var(--or);color:#14281F!important;font-weight:650;font-size:1.12rem;text-decoration:none}
+.vers .petit{margin-top:.9rem;text-align:center}
+.pied{border-top:1px solid var(--trait);padding:1.5rem var(--marge) calc(1.7rem + env(safe-area-inset-bottom));font-size:.97rem;color:var(--second)}
+.pied div{max-width:calc(37rem - 44px);margin:0 auto;display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;align-items:center}
+.pied a{display:inline-flex;align-items:center;min-height:40px}
+.pied p{width:100%}
+
+@media (min-width:980px){
+  :root{--marge:40px}
+  body{font-size:1.16rem}
+  .haut{padding-inline:clamp(40px,5vw,84px)}
+  .ouverture{justify-content:center;background:radial-gradient(46% 70% at 74% 48%,#1D4B3A,rgba(29,75,58,0)),var(--nuit)}
+  .entree{max-width:none;margin:0;padding:0 0 0 clamp(40px,8vw,132px);width:min(46rem,56%)}
+  .entree::before{content:none}
+  .promesse{font-size:1.32rem;max-width:30rem;margin-top:1.1rem}
+  form,.petit{max-width:29rem}
+  .lecture{max-width:44rem}
+  .schema{margin-inline:-40px}
+  .schema.nuit{border-radius:26px;padding:1.6rem 40px 2rem}
+  .partie{padding-top:6.2rem}
+  .retenir{font-size:1.6rem}.question{font-size:1.75rem}
+  .pied div{max-width:calc(44rem - 80px)}
+  .vers{border-radius:26px;margin-inline:-40px}
+  .btn{display:inline-flex}
+  .vers .petit{text-align:left}
+}
+@media (max-height:640px) and (max-width:979px){h1{font-size:2.35rem}.promesse{font-size:1.05rem}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* un curseur à glisser */
+.glisse{display:block;margin-top:1.1rem}
+.glisse span{display:flex;justify-content:space-between;gap:1rem;font-size:1rem}
+.glisse input{appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.glisse input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--or) var(--v,50%),rgba(220,232,222,.26) var(--v,50%))}
+.glisse input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--or) var(--v,50%),rgba(220,232,222,.26) var(--v,50%))}
+.glisse input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#FFF8E6;box-shadow:0 0 0 5px rgba(240,217,160,.28)}
+.glisse input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#FFF8E6;box-shadow:0 0 0 5px rgba(240,217,160,.28)}
+.jour .glisse input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--mousse) var(--v,50%),var(--trait) var(--v,50%))}
+.jour .glisse input::-moz-range-track{background:linear-gradient(90deg,var(--mousse) var(--v,50%),var(--trait) var(--v,50%))}
+.jour .glisse input::-webkit-slider-thumb{background:var(--sapin);box-shadow:0 0 0 5px rgba(63,110,83,.2)}
+.jour .glisse input::-moz-range-thumb{background:var(--sapin);box-shadow:0 0 0 5px rgba(63,110,83,.2)}
+/* ---------- les couleurs et les lettres de Synabz ---------- */
 @font-face{font-family:"Cormorant";src:url(/fonts/cormorant-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Cormorant";src:url(/fonts/cormorant-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-/* 60 bleu nuit galactique, 30 violet, 10 or */
-:root{
-  --nuit:#141235;--violet:#3C3194;--violet2:#2B2371;--lavande:#CFCBF4;--or:#E3BF72;--dore:#FBE3AE;--texte:#DCD9F5;--second:#B2ADDD;
-  --serif:"Cormorant","Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif;
-  --marge:clamp(22px,6vw,76px);--vh:100vh
-}
-@supports (height:1svh){:root{--vh:100svh}}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--nuit);scroll-behavior:smooth}
-body{margin:0;color:var(--texte);font:400 1.2rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;background:var(--nuit) url(/img/ciel.webp) 50% 0/1050px auto repeat;overflow-x:clip}
-[hidden]{display:none!important}
-h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.012em;color:var(--dore)}
-h1,h2{background:linear-gradient(178deg,#FFF9E8 12%,#FBE3AE 52%,#E8BF6C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em}
-h2{font-size:clamp(2.55rem,10.6vw,4.7rem);line-height:.98}
-h3{font-size:clamp(1.75rem,6.6vw,2.4rem);line-height:1.04}
-p{margin:0;text-wrap:pretty}
-a{color:var(--dore);text-decoration-color:var(--or);text-decoration-thickness:1px;text-underline-offset:.28em}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--or);outline-offset:4px;border-radius:6px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.5rem 1.75rem .6rem;border-radius:999px;background:linear-gradient(180deg,#F3D592,#DDB35F);color:#1A1540;font-weight:700;font-size:1.2rem;line-height:1.1;text-decoration:none;text-align:center;box-shadow:0 10px 34px -10px rgba(227,191,114,.55);transition:filter .25s,transform .15s}
-.btn:hover{filter:brightness(1.07)}
-.btn:active{transform:translateY(1px)}
-
-.haut{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(9px + env(safe-area-inset-top)) var(--marge) 16px;background:linear-gradient(rgba(20,18,53,.92) 30%,rgba(20,18,53,0));pointer-events:none}
-.haut a{pointer-events:auto;text-decoration:none}
-.marque{font:600 1.75rem/1.5 var(--serif);color:var(--dore)}
-.pastille{display:inline-flex;align-items:center;min-height:44px;padding:0 1.05rem .12rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--or);font-weight:500;font-size:1.06rem;color:var(--dore);background:rgba(20,18,53,.5)}
-.pastille:hover{background:rgba(227,191,114,.2)}
-
-.btn.grand{min-height:62px;font-size:1.28rem;margin-top:1.8rem;padding-inline:2.1rem}
-.pied{padding:1rem var(--marge) 1.6rem;text-align:center;overflow:hidden}
-.signature{font:500 clamp(4.6rem,25vw,14rem)/.8 var(--serif);color:var(--dore);letter-spacing:-.03em;user-select:none;margin-bottom:-.24em}
-.signature span{display:block}
-.signature b{display:block;height:1.5px;background:var(--or);margin:.17em 0 0}
-.signature .reflet{transform:scaleY(-1);color:#6A5FD0;-webkit-mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.65));mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.65));margin-top:.02em}
-.pied nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:1.4rem}
-.pied nav a,.pied nav button{color:var(--second);font-size:1.06rem;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-.pied nav a:hover,.pied nav button:hover{color:var(--dore)}
-.legal{max-width:40rem;margin:1rem auto 0;text-align:left;font-size:1.03rem;color:var(--second)}
-.legal p+p{margin-top:.7rem}
-
-/* ---------- la page du guide ---------- */
-main{max-width:76rem;margin:0 auto}
-.tete{padding:calc(96px + env(safe-area-inset-top)) var(--marge) 0;text-align:center}
-.tete h1{font-size:clamp(3.1rem,14vw,6.4rem);line-height:.92;max-width:9ch;margin:0 auto}
-.tete p{font-size:1.34rem;color:var(--lavande);max-width:24rem;margin:.9rem auto 0;line-height:1.36}
-.chap{max-width:37rem;margin:0 auto;padding:clamp(3.6rem,13vw,5.4rem) var(--marge) 0;text-align:center}
-.chap h2,.semaine h2{font-size:clamp(2.2rem,9.4vw,3.5rem)}
-.chap h2+p,.chap h2+canvas{margin-top:.75rem}
-.chap p+p{margin-top:.85rem}
-.chap .question{position:relative;font:500 clamp(1.75rem,7.2vw,2.3rem)/1.12 var(--serif);color:var(--dore);text-wrap:balance;margin-top:2.9rem}
-.chap .question::before{content:"";position:absolute;left:50%;top:-1.7rem;width:1.5px;height:1.15rem;background:var(--or)}
-.bande{display:block;width:100%;height:150px;margin:.3rem 0 .6rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.bande.haute{height:190px}
-.porte{padding:1.6rem var(--marge) 0;text-align:center}
-.porte canvas,.souffle canvas{-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 94%,transparent)}
-.porte canvas{display:block;width:100%;height:min(calc(var(--vh)*.46),440px)}
-form{max-width:30rem;margin:.6rem auto 0;text-align:left}
-.nom{display:block;font:500 1.75rem/1.1 var(--serif);color:var(--dore);text-align:center;margin-bottom:.9rem;text-wrap:balance}
-.rang{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1.5px rgba(227,191,114,.75)}
-.rang:focus-within{box-shadow:inset 0 0 0 2px var(--dore)}
-.rang input{flex:1;min-width:0;min-height:54px;border:0;background:none;color:#fff;font:400 1.2rem/1.2 var(--sans);padding:0 .4rem .1rem 1.15rem;outline:0;border-radius:999px}
-.rang input::placeholder{color:#A9A3D8;opacity:1}
-.rang .btn{min-height:54px;padding:0 1.5rem .1rem;box-shadow:none}
-.btn[disabled]{opacity:.6;cursor:default}
-.case{display:flex;gap:.75rem;align-items:center;min-height:48px;margin-top:.7rem;padding-left:.3rem;cursor:pointer;line-height:1.3}
-.case input{appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:8px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px #A9A3D8;cursor:pointer}
-.case input:checked{background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7 13.6l4.2 4.2L19.4 9' fill='none' stroke='%231A1540' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:none}
-.miel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.etat{color:var(--dore);font-weight:500;padding-left:.3rem}
-.etat:not(:empty){margin-top:.35rem;min-height:1.6em}
-.petit{font-size:1.06rem;color:var(--second);line-height:1.4;margin-top:.5rem}
-form .petit{padding-left:.3rem}
-.souligne{color:var(--lavande);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;min-height:32px}
-.ouvert{text-wrap:balance;font:500 1.75rem/1.15 var(--serif);color:var(--dore);margin-top:.4rem;outline:0}
-.semaine{max-width:40rem;margin:clamp(4rem,14vw,6rem) auto 0;width:calc(100% - 24px);padding:clamp(2.6rem,10vw,4rem) clamp(20px,6vw,60px);border-radius:clamp(28px,8vw,48px);text-align:center;background:radial-gradient(120% 90% at 80% 0,#5A4CC0 0,rgba(90,76,192,0) 60%),linear-gradient(172deg,#43379F,#2C2476)}
-.semaine p{margin-top:.9rem;color:#ECE9FC}
-.semaine .grand{font:500 clamp(1.8rem,7.4vw,2.4rem)/1.12 var(--serif);color:var(--dore);text-wrap:balance;margin:1.1rem 0}
-.souffle{position:relative;margin:1rem auto .8rem}
-.souffle canvas{display:block;width:100%;height:min(calc(var(--vh)*.4),360px)}
-.semaine .consigne{margin:0;position:absolute;left:0;right:0;bottom:-.2rem;font:500 1.9rem/1 var(--serif);color:var(--dore);text-shadow:0 0 14px #2C2476,0 0 6px #2C2476}
-.choix{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:1.1rem 0 1rem}
-.choix button{min-height:46px;padding:0 1.05rem .1rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px #7C72CF;color:var(--lavande);transition:background .25s,color .25s}
-.choix button[aria-pressed=true]{background:var(--or);box-shadow:none;color:#1A1540;font-weight:700}
-.reponses{min-height:8.2rem;color:#ECE9FC}
-.fin ul{list-style:none;margin:1.9rem 0;padding:0}
-.fin li{font:500 clamp(1.5rem,6.2vw,1.9rem)/1.16 var(--serif);color:var(--dore);padding:1rem 0;border-top:1px solid rgba(227,191,114,.34);text-wrap:balance}
-.fin li:last-child{border-bottom:1px solid rgba(227,191,114,.34)}
-.pied{padding-top:3rem}
-.pied nav{margin-top:0}
-.legal{outline:0;scroll-margin-top:90px}
-@media (min-width:1000px){
-  body{font-size:1.28rem}
-  .tete p{font-size:1.5rem;max-width:34rem}
-  .chap{max-width:43rem}
-  .bande{height:190px}
-  .bande.haute{height:230px}
-}
-.etat .souligne{color:var(--dore);font-weight:700}
+:root{--nuit:#141235;--papier:#141235;--encre:#E0DDF7;--second:#B2ADDD;--or:#F0CB82;--dore:#FBE3AE;--trait:rgba(178,166,245,.26);--mousse:#E3BF72;--sapin:#FBE3AE;--serif:"Cormorant","Cormorant Garamond",Georgia,serif;--sans:"Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif}
+html{background:var(--nuit)}
+body{font-size:1.2rem;line-height:1.52;background:var(--nuit) url(/img/ciel.webp) 50% 0/1050px auto repeat}
+h1,h2,h3{font-weight:500;letter-spacing:-.012em}
+h1,.lecture h2,.pratique h2{background:linear-gradient(178deg,#FFF9E8 12%,#FBE3AE 52%,#E8BF6C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+h1{font-size:clamp(3.15rem,14.4vw,5.9rem);line-height:.9}
+.lecture h2{font-size:clamp(2.45rem,10.4vw,3.6rem);line-height:.98}
+.plan h2{font-size:1.9rem!important}
+.haut a{font:600 1.75rem/1 var(--serif);color:var(--dore)}
+.haut.clair{background:rgba(20,18,53,.93);color:var(--lavande,#CFCBF4)}
+.haut .ou{font-size:1.02rem;color:#CFCBF4}
+.ouverture{background:radial-gradient(80% 48% at 50% 30%,rgba(76,62,186,.5),rgba(76,62,186,0)),linear-gradient(rgba(20,18,53,.35),rgba(20,18,53,.35))}
+.entree::before{background:linear-gradient(rgba(20,18,53,0),rgba(20,18,53,.86) 6.5rem,var(--nuit) 11rem)}
+.promesse{font-size:1.3rem;line-height:1.36;color:#DAD6F8;margin-top:.5rem}
+.rang{background:#F7F5FF;border-radius:999px}
+.rang input{color:#1A1540;font-size:1.14rem;padding-left:1.15rem;border-radius:999px}
+.rang input::placeholder{color:#645E95}
+.rang button,#entrer a{background:linear-gradient(180deg,#F3D592,#DDB35F);color:#1A1540;border-radius:999px;font-weight:700;font-size:1.14rem}
+.case{color:#E0DDF7}.case input{border-color:#8F84DA}
+.petit{color:#B7B1E2;font-size:1.03rem}
+.etat,.etat button{color:var(--dore)}
+.souligne{text-decoration:underline;text-underline-offset:.2em;padding:0;color:#DAD6F8;min-height:30px}
+.plan b,.rep{font-weight:500;color:var(--or)}
+.plan b{font-size:1.5rem}.rep{font-size:1.65rem}
+.retenir{font:500 1.72rem/1.16 var(--serif);color:#FFF3D3;border-color:var(--or)}
+.retenir b{font:700 1.06rem/1.3 var(--sans);color:var(--or)}
+.question{font:500 1.82rem/1.12 var(--serif);color:var(--dore)}
+.question svg{stroke:var(--or)}
+.schema{color:var(--encre)}
+.schema.nuit{background:radial-gradient(90% 60% at 50% 30%,rgba(98,82,214,.5),rgba(98,82,214,0)),linear-gradient(172deg,rgba(61,50,152,.82),rgba(38,31,108,.86));color:#ECE9FC}
+.choix button{border-radius:999px;font-size:1.13rem;box-shadow:inset 0 0 0 1.4px rgba(178,166,245,.62)!important;color:#E0DDF7}
+.choix button[aria-pressed=true]{background:var(--or)!important;color:#1A1540!important;box-shadow:none!important;font-weight:700}
+.dit b{color:var(--dore);font-weight:700}
+.nuit .legende,.axes{color:#C4BEEC;font-size:1.04rem}
+.consigne{font:500 1.8rem/1.1 var(--serif);color:var(--dore)}
+.pratique{background:radial-gradient(110% 60% at 80% 0,#5A4CC0 0,rgba(90,76,192,0) 60%),linear-gradient(172deg,#43379F,#2A2270)}
+.pratique .geste{font:500 2.05rem/1.08 var(--serif);color:var(--dore)}
+.pratique .btn{margin:.4rem auto 0}
+.pratique figure{margin-top:1.4rem}
+.questions button{font:500 1.72rem/1.1 var(--serif);color:var(--dore)}
+.questions button[aria-pressed=true]::after{background-color:#7A6BE0}
+.vers{background:radial-gradient(110% 80% at 80% 0,#5A4CC0 0,rgba(90,76,192,0) 62%),linear-gradient(172deg,#43379F,#2A2270)}
+.moi p{color:#D5D0F6}.moi b{font:600 1.55rem/1.1 var(--serif);color:var(--dore)}
+.vers h3{font-size:2.1rem;color:var(--dore)}
+.btn{background:linear-gradient(180deg,#F3D592,#DDB35F);color:#1A1540!important;border-radius:999px;font-weight:700;font-size:1.2rem}
+.noms{position:absolute;inset:0;pointer-events:none;font-size:1.06rem;color:#D5D0F6}
+.noms span{position:absolute;left:0}
+.toile{position:relative}
+dialog{max-width:34rem;width:calc(100% - 32px);border:0;border-radius:24px;padding:1.7rem 1.5rem;background:#F7F5FF;color:#2A2560;font-size:1.1rem;line-height:1.45}
+dialog::backdrop{background:rgba(10,8,32,.72)}
+dialog p+p{margin-top:.8rem}
+dialog button{margin-top:1.1rem;min-height:48px;padding:0 1.4rem;border-radius:999px;background:#2A2270;color:#fff;font-weight:700}
+@media (min-width:980px){body{font-size:1.32rem}.promesse{font-size:1.6rem}.ouverture{background:radial-gradient(50% 70% at 72% 45%,rgba(76,62,186,.55),rgba(76,62,186,0))}.retenir{font-size:2rem}.question{font-size:2.1rem}}
 
 </style>
 </head>
-<body>
-<header class="haut">
-  <a class="marque" href="/">Synabz</a>
-  <a class="pastille" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide" target="_blank" rel="noopener">Réserver un appel</a>
-</header>
-
+<body data-guide="synabz-vibration">
+<header class="haut"><a href="/">Synabz</a><span class="ou" id="ou"></span><i class="fil" id="fil"></i></header>
 <main>
-<section class="tete">
-  <h1>Change de vibration</h1>
-  <p>Tout est énergie. Tu l’as sûrement entendu cent fois. Voici ce que ça veut dire pour toi, en cinq minutes.</p>
-</section>
-
-<section class="chap">
-  <h2>Tu réagis à ta réalité, ou c’est elle qui te répond&nbsp;?</h2>
-  <p>La plupart du temps, on vit en réaction. Une facture arrive, on se crispe. Une remarque tombe, on se ferme. Une mauvaise nouvelle, et toute la journée bascule.</p>
-  <p>Et si tu pouvais faire l’inverse&nbsp;? Tenir une vibration assez stable et assez forte pour que ce soit la réalité qui s’ajuste à toi.</p>
-</section>
-
-<section class="chap">
-  <h2>Zoome un peu</h2>
-  <p>Ton téléphone, ta table, ton corps, tout paraît solide. Pourtant tout est fait d’atomes, et un atome est presque vide. Si son noyau était une tête d’épingle posée au centre d’un stade, les électrons tourneraient au niveau des tribunes.</p>
-  <p>Plus bas encore, il n’y a plus vraiment d’objets. Les physiciens parlent d’ondes, de champs, de probabilités. Ce que tu vis comme solide, c’est de l’énergie que tes sens traduisent.</p>
-</section>
-
-<section class="chap">
-  <h2>L’océan et les vagues</h2>
-  <canvas id="ocean" class="bande" aria-hidden="true"></canvas>
-  <p>Imagine un océan. L’océan, c’est l’énergie, ce qui est là en permanence sous tout le reste. Les vagues, c’est le monde que tu vois, les objets, les corps, les événements.</p>
-  <p>On passe sa vie à vouloir déplacer les vagues, alors que la cause est en dessous. Et toi, tu n’es pas assis sur la plage. Tu es une vague de cet océan. Si l’extérieur peut t’influencer, tu peux l’influencer aussi.</p>
-  <p class="question">Alors pourquoi ta vie revient toujours au même endroit&nbsp;?</p>
-</section>
-
-<section class="porte" id="porte">
-  <canvas id="corps" role="img" aria-label="Un personnage blanc assis en tailleur, ses chakras s’ouvrent quand le guide s’ouvre"></canvas>
-  <form id="formulaire" novalidate>
-    <label class="nom" for="adresse">Ton adresse mail pour lire la suite</label>
-    <div class="rang"><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="prenom@exemple.com" required aria-describedby="etat"><button class="btn" type="submit">Ouvrir</button></div>
-    <label class="case"><input type="checkbox" name="suite"><span>Je veux bien recevoir tes prochains mails</span></label>
-    <p class="miel" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
-    <p class="etat" id="etat" role="status"></p>
-    <p class="petit">Ton adresse est gardée pour ce guide, et rien d’autre si la case reste vide. <button type="button" class="souligne" data-legal>En savoir plus</button></p>
-  </form>
-  <p class="ouvert" id="ouvert" tabindex="-1" hidden>C’est ouvert, la suite est juste en dessous.</p>
-</section>
-
-<div id="suite" hidden>
-<section class="chap">
-  <h2>Parce que tu émets toujours la même chaîne.</h2>
-  <p>Imagine une radio à l’intérieur de toi. La fréquence, c’est la chaîne. Tes habitudes de pensée, tes émotions dominantes, ta façon de voir le monde.</p>
-  <p>La vibration, c’est le volume. Le temps que tu y passes, et la force de ce que tu ressens.</p>
-  <p>Prends l’argent. Même personne, même compte en banque au départ.</p>
-  <canvas id="radio" class="bande" aria-hidden="true"></canvas>
-  <div class="choix" role="group" aria-label="Choisis une chaîne"><button type="button" aria-pressed="true">La chaîne du manque</button><button type="button" aria-pressed="false">La chaîne de l’abondance</button></div>
-  <div class="reponses" aria-live="polite">
-    <p>«&nbsp;L’argent est dur à gagner.&nbsp;» Tu te tends dès qu’on en parle. Tu évites, tu reportes, tu laisses passer les occasions. Le compte reste bas.</p>
-    <p hidden>«&nbsp;Il y a toujours un moyen.&nbsp;» Tu te sens en sécurité. Tu proposes, tu crées, tu saisis les occasions. Les rencontres arrivent, et l’argent circule.</p>
+<section class="ouverture">
+  <div class="scene" data-schema="vibre"><canvas role="img" aria-label="Un personnage assis au-dessus d’une mer de lumière, ses centres s’ouvrent un par un et tout s’éclaire"></canvas></div>
+  <div class="entree">
+    <h1>Change de vibration</h1>
+    <p class="promesse">Ton corps émet en permanence. Voici comment choisir ce qu’il émet.</p>
+    <form id="formulaire" novalidate>
+      <div class="rang"><label class="vu" for="adresse">Ton adresse mail</label><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ton adresse mail" required aria-describedby="etat"><button type="submit">Lire le guide</button></div>
+      <p class="etat" id="etat" role="status"></p>
+      <label class="case"><input type="checkbox" name="suite"><span>Je veux aussi tes prochains mails</span></label>
+      <p class="miel" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
+      <p class="petit">4 minutes de lecture. Sans la case, ton adresse sert seulement à ouvrir ce guide. <button type="button" class="souligne" data-legal>En savoir plus</button></p>
+    </form>
+    <p id="entrer" hidden><a href="#guide">Lire le guide</a></p>
   </div>
-  <p>Au départ, ce n’est pas le compte qui change, c’est la chaîne. Avec le temps, la chaîne change le compte.</p>
-  <p class="question">Et toi, sur quelle chaîne tu te réveilles le matin&nbsp;?</p>
 </section>
 
-<section class="chap">
-  <h2>C’est ton corps qui émet.</h2>
-  <p>Tu peux répéter des affirmations toute la journée. Si ton ventre reste noué, c’est la peur que tu émets. Le corps parle plus fort que les mots.</p>
-  <p>Ton système nerveux est ton émetteur. Le yoga le dit autrement. Quand un chakra se ferme, l’énergie ne monte plus, et ton volume baisse.</p>
-  <p class="question">Chez toi, où est-ce que ça se serre en premier&nbsp;?</p>
+<div id="guide" hidden>
+<nav class="plan lecture" aria-label="Dans ce guide"><h2>Dans ce guide</h2><ol><li><a href="#p1"><b>1</b>Ton corps est fait de rythmes</a></li><li><a href="#p2"><b>2</b>La chaîne et le volume</a></li><li><a href="#p3"><b>3</b>Là où l’énergie s’arrête</a></li><li><a href="#p4"><b>4</b>L’horloge la plus forte</a></li></ol></nav>
+<section class="partie lecture" id="p1"><p class="rep" aria-hidden="true">1<i style="--k:25%"></i></p><h2>Ton corps est fait de rythmes</h2>
+<p>On parle de vibration comme d’une image. Dans ton corps, elle se mesure. Ton cerveau produit des ondes, d’une seule à plusieurs dizaines par seconde. À chaque battement, ton cœur envoie un signal électrique assez fort pour être lu sur ta peau. Et ton souffle trace une troisième onde, la plus lente, la seule que tu peux conduire directement.</p>
+<figure class="schema nuit" data-schema="rythmes">
+<div class="toile"><canvas style="height:270px" role="img" aria-label="Trois ondes, la tête, le cœur et le souffle, dispersées puis accordées"></canvas><span class="noms" aria-hidden="true"><span style="top:0">la tête</span><span style="top:33%">le cœur</span><span style="top:69%">le souffle</span></span></div>
+<div class="choix" role="group" aria-label="Choisis un état"><button data-k="disperse" aria-pressed="true">Dispersé</button><button data-k="accorde">Accordé</button></div>
+<div class="dit" aria-live="polite">
+<p data-k="disperse">Sous tension, chacun suit son propre tempo. Les pensées se bousculent, le cœur réagit par à-coups, le souffle se raccourcit. Ton corps fait du bruit.</p>
+<p data-k="accorde">Vers six respirations par minute, le rythme du cœur se met à suivre celui du souffle, et la tête ralentit avec eux. On appelle ça la cohérence cardiaque. Ton corps émet un signal net.</p>
+</div>
+</figure>
+<p class="retenir"><b>À retenir</b>Monter ta vibration, c’est d’abord accorder ce qui bat déjà en toi.</p>
+<p class="question"><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M4 46h36M22 46V37"/><circle cx="22" cy="33" r="4"/></svg><span>En ce moment, tes rythmes sont accordés ou dispersés ?</span></p>
+</section>
+<section class="partie lecture" id="p2"><p class="rep" aria-hidden="true">2<i style="--k:50%"></i></p><h2>La chaîne et le volume</h2>
+<p>Imagine une radio. La fréquence, c’est la chaîne, la croyance sur laquelle tu es réglé. C’est elle qui parle avant toi quand tu ouvres ton compte en banque, quand tu annonces un prix, quand quelqu’un tarde à répondre. La vibration, c’est le volume, la charge d’émotion que tu mets derrière.</p>
+<p>Une affirmation répétée le ventre noué ne change donc rien. Tes mots sont sur une chaîne, ton corps sur une autre, et c’est le corps qu’on entend.</p>
+<figure class="schema nuit" data-schema="radio">
+<canvas style="height:190px" role="img" aria-label="Une onde qui change avec la chaîne et le volume"></canvas>
+<div class="choix" role="group" aria-label="Choisis une chaîne"><button data-k="manque" aria-pressed="true">Le manque</button><button data-k="abondance">L’abondance</button></div>
+<label class="glisse"><span><span>Ce que tu ressens</span></span><input type="range" min="0" max="100" value="55" aria-label="Ce que tu ressens, d’à peine à très fort"></label>
+<div class="dit" aria-live="polite">
+<p data-k="manque">« L’argent est dur à gagner. » Tu baisses ton prix avant qu’on te le demande. Tu remets le message important à demain. Les occasions passent, et chacune confirme ce que tu croyais déjà.</p>
+<p data-k="abondance">« Il y a toujours un moyen. » Tu annonces ton prix et tu laisses le silence. Tu demandes, tu proposes, tu recommences. Les rencontres arrivent, parce que tu es là quand elles passent.</p>
+</div>
+</figure>
+<p class="retenir"><b>À retenir</b>La chaîne change d’abord. Le compte en banque suit, avec un temps de retard.</p>
+<p class="question"><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M4 46h36M22 46V30"/><circle cx="22" cy="23.4" r="6.6"/></svg><span>Et toi, sur quelle chaîne tu te réveilles le matin ?</span></p>
+</section>
+<section class="partie lecture" id="p3"><p class="rep" aria-hidden="true">3<i style="--k:75%"></i></p><h2>Là où l’énergie s’arrête</h2>
+<p>Le yoga décrit sept centres le long de la colonne. Quand l’un d’eux se ferme, l’énergie s’arrête à cet étage, et tout ce qui est au-dessus en reçoit moins. Derrière chaque fermeture, il y a presque toujours une peur, apprise bien avant que tu aies des projets.</p>
+<figure class="schema nuit" data-schema="centres">
+<canvas style="height:min(108vw,470px)" role="img" aria-label="Le personnage montre le centre choisi, d’abord serré, puis ouvert"></canvas>
+<div class="choix" role="group" aria-label="Choisis un centre"><button data-k="racine" aria-pressed="true">Racine</button><button data-k="sacre">Sacré</button><button data-k="plexus">Plexus</button><button data-k="coeur">Cœur</button><button data-k="gorge">Gorge</button><button data-k="oeil">Troisième œil</button><button data-k="couronne">Couronne</button></div>
+<div class="dit" aria-live="polite">
+<p data-k="racine"><b>Muladhara, la peur de manquer.</b> Fermé, tu travailles sans jamais te sentir en sécurité. Ouvert, tu oses, parce que le sol tient.</p>
+<p data-k="sacre"><b>Svadhisthana, la peur de ressentir.</b> Fermé, tu crées par devoir. Ouvert, l’envie revient, et les idées avec elle.</p>
+<p data-k="plexus"><b>Manipura, la peur du regard des autres.</b> Fermé, tu contrôles tout ou tu t’effaces. Ouvert, tu décides, et tu tiens ta décision.</p>
+<p data-k="coeur"><b>Anahata, la peur d’être blessé.</b> Fermé, tu donnes en comptant. Ouvert, tu donnes et tu reçois sans te vider.</p>
+<p data-k="gorge"><b>Vishuddha, ce que tu n’as pas dit.</b> Fermé, tu arrondis chaque phrase. Ouvert, ta parole tombe juste, et on t’écoute.</p>
+<p data-k="oeil"><b>Ajna, le doute permanent.</b> Fermé, tu analyses sans fin. Ouvert, tu vois le chemin avant d’avoir toutes les preuves.</p>
+<p data-k="couronne"><b>Sahasrara, l’impression de tout porter seul.</b> Fermé, chaque projet pèse. Ouvert, tu te sens relié à plus grand que toi, et l’effort change de goût.</p>
+</div>
+</figure>
+<p class="retenir"><b>À retenir</b>L’énergie est déjà là. Le travail, c’est de la laisser monter.</p>
+<p class="question"><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M4 46h36M22 46V30"/><circle cx="22" cy="23.4" r="6.6"/></svg><span>Chez toi, à quel étage est-ce que ça se serre en premier ?</span></p>
+</section>
+<section class="partie lecture" id="p4"><p class="rep" aria-hidden="true">4<i style="--k:100%"></i></p><h2>L’horloge la plus forte</h2>
+<p>En 1665, malade et cloué au lit, le physicien Christiaan Huygens observe deux horloges pendues à la même poutre. Il a beau dérégler leurs balanciers, une demi-heure plus tard ils battent de nouveau ensemble. La poutre transmet à chacune le mouvement de l’autre.</p>
+<p>Les systèmes nerveux font pareil. Un bébé se cale sur le rythme de sa mère, une équipe sur l’humeur de celui qui entre dans la pièce. On appelle ça la co-régulation. Reste à savoir qui donne le tempo.</p>
+<figure class="schema nuit" data-schema="horloges">
+<canvas style="height:230px" role="img" aria-label="Des balanciers qui finissent par suivre le plus fort"></canvas>
+<div class="choix" role="group" aria-label="Choisis qui donne le tempo"><button data-k="peur" aria-pressed="true">La peur mène</button><button data-k="toi">Tu mènes</button></div>
+<div class="dit" aria-live="polite">
+<p data-k="peur">Le téléphone au réveil, les infos, une remarque, un client pressé. Chacun te donne son rythme, et tu le prends sans t’en rendre compte.</p>
+<p data-k="toi">Tu arrives posé, tu parles plus lentement, tu laisses un silence. En quelques minutes, la pièce ralentit avec toi.</p>
+</div>
+<figcaption class="legende">Le balancier cerclé, c’est toi.</figcaption>
+</figure>
+<p class="retenir"><b>À retenir</b>Dans une pièce, l’état le plus stable finit par donner le rythme.</p>
+<p class="question"><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M4 46h36M22 46V24"/><circle cx="22" cy="14" r="9.4"/></svg><span>Dans tes journées, qui donne le tempo ?</span></p>
 </section>
 
-<section class="chap">
-  <h2>L’horloge la plus forte</h2>
-  <canvas id="horloges" class="bande haute" aria-hidden="true"></canvas>
-  <p>En 1665, le physicien Christiaan Huygens remarque quelque chose d’étrange. Deux horloges accrochées au même support finissent toujours par battre ensemble.</p>
-  <p>Ton système nerveux fait pareil, il se cale sur ce qui l’entoure. Et aujourd’hui, l’horloge la plus forte, c’est la peur. Les infos, les écrans et les conversations l’entretiennent en continu.</p>
-  <p>Quand ta vibration devient stable, c’est l’inverse qui se passe. Les autres se calent sur toi, et les bonnes rencontres arrivent au bon moment.</p>
-  <p class="question">En ce moment, qui donne le rythme&nbsp;?</p>
-</section>
-
-<section class="chap">
-  <h2>Lutter ne marche pas.</h2>
-  <p>Quand tu te bats contre ce que tu n’aimes pas, tu te branches sur la chaîne du combat. Et elle t’apporte de nouvelles raisons de te battre.</p>
-  <p>La réalité te renvoie ta fréquence. La question n’est donc pas contre quoi tu te bats, c’est sur quelle chaîne tu veux vivre.</p>
-</section>
-
-<section class="semaine">
-  <h2>Une seule chose à faire cette semaine</h2>
-  <p>Quand une réaction monte, la colère, le stress ou la peur, souffle une fois, longuement. Puis demande-toi ceci.</p>
-  <p class="grand">Qui décide, mon ancienne chaîne ou la nouvelle&nbsp;?</p>
-  <p>Ne change rien d’autre. Compte juste combien de fois c’est l’ancienne.</p>
-  <div class="souffle"><canvas id="souffle" aria-hidden="true"></canvas><p class="consigne" id="consigne" aria-live="polite"></p></div>
-  <button type="button" class="btn" id="lance">Souffler une fois</button>
-</section>
-
-<section class="chap fin">
-  <h2>Ce qu’un guide ne peut pas te dire</h2>
-  <p>Ce que tu viens de lire n’est qu’une toute petite part du travail. Il reste des questions auxquelles personne ne peut répondre sans toi.</p>
-  <ul>
-    <li>Quelle est la chaîne sur laquelle tu reviens toujours, même quand tout va bien&nbsp;?</li>
-    <li>Quand est-ce que tu l’as apprise&nbsp;?</li>
-    <li>Quel chakra se ferme le premier quand la pression monte&nbsp;?</li>
-    <li>Qu’est-ce que tu ferais demain matin, si elle ne décidait plus pour toi&nbsp;?</li>
-  </ul>
-  <p>C’est ce qu’on regarde ensemble pendant l’appel. Trente minutes en visio, gratuites, et tu repars avec une première piste.</p>
-  <a class="btn grand" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
-</section>
+<section class="pratique"><div class="lecture"><h2>Cette semaine, une seule chose</h2>
+<p>Avant chaque décision qui compte, un prix, un message important, un oui, souffle une fois, longuement. Puis pose-toi cette question.</p>
+<p class="geste">Qui décide, mon ancienne chaîne ou la nouvelle ?</p>
+<p>Ne corrige rien. Compte seulement combien de fois c’est l’ancienne. Dimanche soir, ce nombre t’en apprendra plus que ce guide.</p>
+<figure data-schema="souffle"><canvas style="height:min(92vw,400px)" aria-hidden="true"></canvas><p class="consigne" aria-live="polite"></p><button type="button" class="btn">Souffler une fois</button></figure>
+</div></section>
+<section class="fin lecture" id="fin"><h2>Ce qu’un guide ne peut pas te dire</h2>
+<p>Touche celle qui te reste en tête.</p>
+<div class="questions" role="group" aria-label="Choisis une question"><button type="button" aria-pressed="false">Quelle est la chaîne sur laquelle tu reviens toujours, même quand tout va bien ?</button><button type="button" aria-pressed="false">Qui te l’a transmise ?</button><button type="button" aria-pressed="false">Quel centre se ferme le premier quand l’enjeu monte ?</button><button type="button" aria-pressed="false">Qu’est-ce que tu tenterais demain, si elle ne décidait plus pour toi ?</button></div>
+<div class="vers" id="vers" hidden><div class="moi"><img src="/img/robin-rond.webp" alt="Robin Meuter" width="76" height="76" loading="lazy"><p><b>Robin Meuter</b>Kinésithérapeute de formation, professeur de yoga et formé en neurosciences.</p></div>
+<h3>On la regarde ensemble</h3><p>J’ai noté ta question, on partira de là. Tu me racontes, je te dis ce que j’en comprends, et tu repars avec une première piste. Trente minutes en visio, gratuites, sans engagement.</p>
+<a class="btn" id="appel" data-lien="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide&utm_campaign=vibration" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide&utm_campaign=vibration" target="_blank" rel="noopener">Choisir un moment</a><p class="petit">Tu préfères écrire ? Réponds simplement à mon message privé.</p></div></section>
 </div>
 </main>
-
-<footer class="pied">
-  <nav aria-label="Liens du site"><a href="/">Synabz</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" data-legal>Mentions légales</button></nav>
-  <div class="legal" id="legal" tabindex="-1" hidden>
-    <p>Ce site est édité par Robin Meuter, Pesche (Couvin), Belgique, numéro d’entreprise 0770.470.703. Contact <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Hébergement Hostinger International Ltd.</p>
-    <p>Ton adresse mail est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le mot que tu as commenté, pour t’ouvrir ce guide. Si tu coches la case, elle sert aussi à t’envoyer mes mails, et tu peux arrêter quand tu veux. Elle est gardée jusqu’à ce que tu demandes de l’effacer.</p>
-    <p>Tu peux demander à voir, à corriger ou à effacer tes données en m’écrivant. Tu peux aussi te plaindre auprès de l'<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">Autorité de protection des données</a>. Quand tu réserves un appel, c’est Calendly qui reçoit ton nom et ton adresse.</p>
-    <p>Ce guide ne remplace pas un suivi médical ou psychologique.</p>
-  </div>
-</footer>
-
+<footer class="pied"><div><a href="/">Synabz</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" class="souligne" data-legal>Mentions légales</button></div></footer>
+<dialog id="legal" aria-label="Mentions légales">
+  <p>Ce site est édité par Robin Meuter, Pesche (Couvin), Belgique, numéro d’entreprise 0770.470.703. Contact <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Hébergement Hostinger International Ltd.</p>
+  <p>Ton adresse mail est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le mot que tu as commenté, pour t’ouvrir ce guide. Si tu choisis une question à la fin, elle est gardée aussi, pour préparer notre échange. Si tu coches la case, elle sert aussi à t’envoyer mes mails, et tu peux arrêter quand tu veux. Elle est gardée jusqu’à ce que tu demandes de l’effacer. Ton navigateur la retient aussi, pour ne pas te la redemander.</p>
+  <p>Tu peux demander à voir, à corriger ou à effacer tes données en m’écrivant. Tu peux aussi te plaindre auprès de l'<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">Autorité de protection des données</a>. Quand tu réserves un appel, c’est Calendly qui reçoit ton nom et ton adresse.</p>
+  <p>Ce guide ne remplace pas un suivi médical ou psychologique.</p>
+  <button type="button" data-ferme>Fermer</button>
+</dialog>
 <script>
 (() => {
 'use strict';
@@ -463,174 +563,343 @@ function energie(ctx, S, ondes, t, px, boucles) {
 }
 
 
-/* ------------------------------------------------------------------ les toiles ne travaillent que lorsqu'on les voit */
-const actives = []; let tourne = false, avant = 0, temps = 3;
-function boucle(maintenant) {
-  const dt = Math.min(.05, (maintenant - avant) / 1000 || .016); avant = maintenant; if (!calme) temps += dt;
-  let reste = false;
-  for (const s of actives) if (s.visible) { let bouge = true; try { bouge = s.avance(dt, maintenant / 1000); s.peint(temps); } catch (x) { if (!s.dit) { s.dit = true; console.error(x); } } if (!calme || bouge) reste = true; }
-  tourne = reste; if (reste) requestAnimationFrame(boucle);
-}
-function reveille() { if (!tourne) { tourne = true; avant = performance.now(); requestAnimationFrame(boucle); } }
+function reveille() { dispatchEvent(new Event('yogi')); }
+const corpsNeuf = () => ({ champ: .9, fleurs: 0, nadis: 0, monte: 7, lueur: 1, couronne: 0, coupe: -400, ouvert: [0, 0, 0, 0, 0, 0, 0], taille: [.42, .42, .42, .42, .42, .42, .42], noeud: [0, 0, 0, 0] });
+window.YOGI = { energie, neuf: corpsNeuf };
+})();
+(() => {
+'use strict';
+/* ---------------------------------------------------------------- outils communs des guides */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2;
+const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), entre = (a, b, k) => a + (b - a) * k, doux = k => { k = borne(k); return k * k * (3 - 2 * k); };
+const alea = g => () => (g = (g * 16807) % 2147483647) / 2147483647;
+const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`, mele = (a, b, k) => [entre(a[0], b[0], k), entre(a[1], b[1], k), entre(a[2], b[2], k)];
+const rampe = (l, k) => { k = borne(k) * (l.length - 1); const i = Math.min(l.length - 2, k | 0); return mele(l[i], l[i + 1], k - i); };
+/* une valeur rejoint sa cible en douceur, ou d'un coup si la personne a demandé moins d'animations */
+const vers = (o, n, but, v, dt) => { o[n] = calme ? but : o[n] + (but - o[n]) * (1 - Math.exp(-v * dt)); return Math.abs(o[n] - but) > .002; };
+function halo(c, dur = .5) { const t = document.createElement('canvas'), n = t.width = t.height = 128, x = t.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, rgba(c, 1)); g.addColorStop(dur * .4, rgba(c, .5)); g.addColorStop(dur, rgba(c, .16)); g.addColorStop(1, rgba(c, 0)); x.fillStyle = g; x.fillRect(0, 0, n, n); return t; }
+
+const NUIT = document.documentElement.dataset.site === 'synabz';
+const TON = NUIT
+  ? { trait: [196, 186, 250], sourd: [122, 110, 214], lum: [255, 222, 150], or: [243, 209, 138], point: [150, 138, 232], chaud: [[196, 96, 150], [243, 160, 110], [255, 234, 180]], froid: [[96, 128, 232], [70, 98, 214]], fond: [20, 18, 53] }
+  : { trait: [214, 228, 217], sourd: [98, 142, 116], lum: [255, 226, 164], or: [240, 217, 160], point: [128, 166, 142], chaud: [[206, 92, 60], [243, 150, 74], [255, 233, 176]], froid: [[88, 150, 206], [62, 116, 196]], fond: [14, 42, 33] };
+const LUM = halo(TON.lum, .7), BRAISE = halo(TON.chaud[1], .8), GLACE = halo(TON.froid[0], .8);
+const lumiere = (x, px, py, r, a = 1, s = LUM) => { x.globalAlpha = a; x.drawImage(s, px - r, py - r, r * 2, r * 2); x.globalAlpha = 1; };
+
+/* ---------- une toile dessine seulement quand on la voit ---------- */
+const toiles = []; let dernier = 0, tourne = false;
 class Toile {
   constructor(c) {
-    this.c = c; this.ctx = c.getContext('2d'); this.visible = false; this.w = this.h = 0; actives.push(this);
+    this.c = c; this.x = c.getContext('2d'); this.t = 0; this.vue = false; this.sale = true; toiles.push(this);
     new ResizeObserver(() => this.taille()).observe(c);
-    new IntersectionObserver(e => { this.visible = e[e.length - 1].isIntersecting; if (this.visible) reveille(); }, { rootMargin: '80px' }).observe(c);
+    new IntersectionObserver(e => { this.vue = e[e.length - 1].isIntersecting; if (this.vue) { this.sale = true; marche(); } }, { rootMargin: '60px' }).observe(c);
   }
-  taille() {
-    const w = this.c.clientWidth, h = this.c.clientHeight; if (!w || !h) return;
-    this.d = Math.min(2, devicePixelRatio || 1); this.w = w; this.h = h; this.large = innerWidth >= 1000; this.c.width = Math.round(w * this.d); this.c.height = Math.round(h * this.d); this.mesure && this.mesure(); this.peint(temps); reveille();
-  }
-  debut() { const { ctx, d, w, h } = this; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h); ctx.lineCap = 'round'; }
-  etoiles(t, n, a) {
-    if (!this.ciel) this.ciel = Array.from({ length: 90 }, () => [hasard(), hasard(), .5 + hasard() * .9, hasard() * 6, hasard()]);
-    const { ctx, w, h } = this;
-    for (let i = 0; i < n; i++) { const e = this.ciel[i]; ctx.globalAlpha = a * (.3 + .6 * e[4]) * (.6 + .4 * Math.sin(t * .9 + e[3])); ctx.fillStyle = e[4] > .74 ? OR : '#E4E1FF'; ctx.beginPath(); ctx.arc(e[0] * w, e[1] * h, e[2], 0, TAU); ctx.fill(); }
-    ctx.globalAlpha = 1;
-  }
+  taille() { const w = this.c.clientWidth, h = this.c.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!w || !h || (w === this.w && h === this.h)) return; this.w = w; this.h = h; this.d = d; this.c.width = Math.round(w * d); this.c.height = Math.round(h * d); if (this.pose) this.pose(); this.sale = true; marche(); }
+  redessine() { this.sale = true; marche(); }
 }
-const vers = (o, k, but, r, dt) => { const d = but - o[k]; if (Math.abs(d) < .0012) { o[k] = but; return false; } o[k] += calme ? d : d * (1 - Math.exp(-dt * r)); return true; };
-const corpsNeuf = () => ({ champ: .9, fleurs: 0, nadis: 0, monte: 7, lueur: 1, couronne: 0, coupe: -400, ouvert: [0, 0, 0, 0, 0, 0, 0], taille: [.42, .42, .42, .42, .42, .42, .42], noeud: [0, 0, 0, 0] });
+function marche() { if (!tourne) { tourne = true; dernier = performance.now(); requestAnimationFrame(tour); } }
+function tour(n) {
+  const dt = borne((n - dernier) / 1000, 0, .05); dernier = n; let vivant = false;
+  for (const o of toiles) {
+    if (!o.vue || !o.w) continue; vivant = vivant || !calme || o.anime; if (calme && !o.sale && !o.anime) continue;
+    if (!calme || o.anime) o.t += dt; o.sale = false; const x = o.x; x.setTransform(o.d, 0, 0, o.d, 0, 0); x.clearRect(0, 0, o.w, o.h); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    try { o.peint(dt); } catch (e) { console.error(e); }
+  }
+  if (vivant && !document.hidden) requestAnimationFrame(tour); else tourne = false;
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) marche(); });
 
-/* un corps, assis au milieu de sa toile */
-class Corps extends Toile {
-  constructor(c, cadre) { super(c); this.cadre = cadre; this.S = corpsNeuf(); this.V = corpsNeuf(); }
-  avance(dt) {
-    const { S, V } = this; let b = false; if (this.suit && this.suit(dt)) b = true;
-    for (const k of ['champ', 'fleurs', 'nadis', 'monte', 'lueur', 'couronne']) if (vers(S, k, V[k], 2.3, dt)) b = true;
-    for (let i = 0; i < 7; i++) { if (vers(S.ouvert, i, V.ouvert[i], V.ouvert[i] ? 2.6 : 5, dt)) b = true; if (vers(S.taille, i, V.taille[i], 3, dt)) b = true; }
-    for (let i = 0; i < 4; i++) if (vers(S.noeud, i, V.noeud[i], 2.6, dt)) b = true;
-    return b;
-  }
-  peint(t) {
-    if (!this.w) return; const { ctx, w, h, S } = this, { x, y, e } = this.cadre(w, h, this.large); this.debut(); this.etoiles(t, this.large ? 70 : 30, .75);
-    ctx.save(); ctx.translate(x, y); ctx.scale(e, e); ctx.translate(0, -330);
-    energie(ctx, S, [(t / 10) % 1, (t / 10 + .5) % 1], t, 1 / e, this.large ? 28 : 19); ctx.restore(); if (this.dessus) this.dessus(ctx, x, y, e, w, h);
-  }
+/* ---------- les choix d'un schéma : un bouton, son texte, son dessin ---------- */
+const SCHEMAS = {};
+function monte(f) {
+  const nom = f.dataset.schema, c = $('canvas', f), o = SCHEMAS[nom] ? new SCHEMAS[nom](c, f) : null, B = $$('.choix button', f), T = $$('.dit > *', f);
+  const choisit = (k, main) => { B.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); T.forEach(p => { const oui = p.dataset.k === k; p.classList.toggle('la', oui); p.setAttribute('aria-hidden', !oui); }); if (o && o.choisit) o.choisit(k, main); if (o && o.redessine) o.redessine(); };
+  B.forEach(b => b.addEventListener('click', () => choisit(b.dataset.k, true))); if (B.length) choisit((B.find(b => b.getAttribute('aria-pressed') === 'true') || B[0]).dataset.k, false);
+  const R = $('input[type=range]', f); if (R) { const lu = () => { R.style.setProperty('--v', (R.value - R.min) / (R.max - R.min) * 100 + '%'); if (o && o.regle) o.regle(+R.value); if (o && o.redessine) o.redessine(); }; R.addEventListener('input', lu); lu(); }
+  f.schema = o; if (o) o.choix = choisit; return o;
 }
 
-/* ------------------------------------------------------------------ le chemin : le schéma qui ouvre la page */
-/* ------------------------------------------------------------------ la page du guide */
-const GUIDE = 'synabz-vibration', ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
+/* ---------- l'adresse mail ouvre le guide ---------- */
+const GUIDE = document.body.dataset.guide, SITE = document.documentElement.dataset.site, ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
 const lien = new URLSearchParams(location.search), ESSAI = lien.has('essai'); /* avec ?essai dans l'adresse, la page se referme à chaque visite */
-const cadre = (w, h) => { const e = Math.min(w / 900, h / 1080); return { x: w / 2, y: h * .555, e }; };
-const perso = new Corps($('#corps'), cadre); perso.etoiles = () => {};
-for (const o of [perso.S, perso.V]) { Object.assign(o, { champ: .16, monte: 1, lueur: .25, couronne: 0 }); o.noeud = [1, 1, 1, 1]; o.taille = [.5, .42, .42, .42, .42, .42, .42]; }
-
-/* ---------- l'adresse mail ouvre la suite ---------- */
+const memoire = { lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, ecrit(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const F = $('#formulaire'), etat = $('#etat'), bouton = $('button[type=submit]', F); let ratees = 0, garde = '';
 function ouvre(anime) {
-  F.hidden = true; $('#ouvert').hidden = false; $('#suite').hidden = false; if (anime) $('#ouvert').focus({ preventScroll: true });
-  const pas = calme || !anime ? 0 : 260, V = perso.V, N = [1, 3, 4, 5];
-  for (let i = 0; i < 7; i++) setTimeout(() => {
-    V.ouvert[i] = 1; V.taille[i] = i === 6 ? .8 : .58; N.forEach((c, k) => { if (c <= i) V.noeud[k] = 0; });
-    Object.assign(V, { champ: .3 + .11 * (i + 1), lueur: .4 + .09 * (i + 1), monte: i + 1, fleurs: 1, couronne: i === 6 ? 1 : 0 }); reveille();
-  }, 250 + i * pas);
+  document.body.classList.add('ouvert'); F.hidden = true; $('#guide').hidden = false; $('#entrer').hidden = false; document.dispatchEvent(new CustomEvent('ouvert', { detail: anime })); marche(); suitLecture();
+  if (anime) { document.activeElement && document.activeElement.blur(); setTimeout(() => $('#guide').scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }), calme ? 0 : 950); }
 }
 /* une faute de frappe dans gmail.com ou hotmail.com : on propose la bonne adresse, sans l'imposer */
 const PROCHES = ['gmail.com', 'hotmail.com', 'hotmail.fr', 'hotmail.be', 'outlook.com', 'outlook.fr', 'outlook.be', 'icloud.com', 'yahoo.com', 'yahoo.fr', 'skynet.be', 'telenet.be', 'laposte.net', 'orange.fr', 'wanadoo.fr'];
 const CONNUS = /^((hotmail|outlook|yahoo|live|orange|gmx|msn)\.(com|[a-z]{2})|(ymail|mail|email|me|mac|proton|protonmail|aol)\.[a-z]{2,3}|free\.fr|sfr\.fr|bbox\.fr|voo\.be|proximus\.be|pm\.me)$/;
-function ecart(a, b) {
-  let l = [...Array(b.length + 1).keys()];
-  for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); l = n; }
-  return l[b.length];
+function ecart(a, b) { let l = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); l = n; } return l[b.length]; }
+function mieux(m) {
+  const k = m.lastIndexOf('@'), d = m.slice(k + 1).toLowerCase(); if (d.length < 6 || PROCHES.includes(d) || (CONNUS.test(d) && !/\.co$/.test(d))) return '';
+  if (/^gmail\./.test(d)) return m.slice(0, k + 1) + 'gmail.com';
+  const p = PROCHES.map(x => [ecart(d, x), x]).sort((a, b) => a[0] - b[0])[0]; return p[0] <= 2 ? m.slice(0, k + 1) + p[1] : '';
 }
-function mieux(mail) {
-  const k = mail.lastIndexOf('@'), d = mail.slice(k + 1).toLowerCase(); if (d.length < 6 || PROCHES.includes(d) || (CONNUS.test(d) && !/\.co$/.test(d))) return '';
-  if (/^gmail\./.test(d)) return mail.slice(0, k + 1) + 'gmail.com';
-  const p = PROCHES.map(x => [ecart(d, x), x]).sort((a, b) => a[0] - b[0])[0]; return p[0] <= 2 ? mail.slice(0, k + 1) + p[1] : '';
-}
-const dit = t => { etat.textContent = t; };
+const dit = t => { etat.textContent = t; }, FAUTE = 'Vérifie ton adresse mail, il manque quelque chose.';
 async function envoie() {
-  const mail = F.adresse.value.trim(), faute = "Vérifie ton adresse mail, il manque quelque chose.";
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(mail)) { dit(faute); F.adresse.focus(); return; }
+  const mail = F.adresse.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(mail)) { dit(FAUTE); F.adresse.focus(); return; }
   const bon = mail !== garde && mieux(mail);
-  if (bon) {
-    garde = mail; dit(`Tu voulais dire ${bon}\u00a0? `); const b = document.createElement('button'); b.type = 'button'; b.className = 'souligne'; b.textContent = 'Oui, corriger';
-    b.addEventListener('click', () => { F.adresse.value = bon; envoie(); }); etat.append(b); return;
-  }
+  if (bon) { garde = mail; dit(`Tu voulais dire ${bon}\u00a0? `); const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Oui, corriger'; b.addEventListener('click', () => { F.adresse.value = bon; envoie(); }); etat.append(b); return; }
   bouton.disabled = true; dit('Un instant…'); let r = null, j = null;
   try {
-    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      guide: GUIDE, mail, accord: F.suite.checked, accord_texte: $('.case span', F).textContent.trim(), mot: lien.get('mot') || '', plateforme: lien.get('plateforme') || '', video: lien.get('video') || '',
-      site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) }); /* ?essai avec une adresse @exemple.com : tout le trajet, sans rien enregistrer */
+    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, accord: F.suite.checked, accord_texte: $('.case span', F).textContent.trim(),
+      mot: lien.get('mot') || '', plateforme: lien.get('plateforme') || '', video: lien.get('video') || '', site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) }); /* ?essai avec une adresse @exemple.com : tout le trajet, sans rien enregistrer */
     j = await r.json();
-  } catch (x) { /* pas de réseau */ }
+  } catch (e) { /* pas de réseau */ }
   bouton.disabled = false;
-  if (r && r.ok && j && j.ok) { dit(''); if (!ESSAI) try { localStorage.setItem(GUIDE, '1'); } catch (x) {} ouvre(true); return; }
-  if (r && r.status === 422) { dit(j && j.message || faute); F.adresse.focus(); return; }
+  if (r && r.ok && j && j.ok) { dit(''); if (!ESSAI) { memoire.ecrit(GUIDE, '1'); memoire.ecrit(SITE + '-mail', mail); } ouvre(true); return; }
+  if (r && r.status === 422) { dit(j && j.message || FAUTE); F.adresse.focus(); return; }
   if (!ESSAI && ++ratees > 1) { ouvre(true); return; } /* si le service est en panne, on ne retient pas la personne plus de deux fois */
-  dit(j && j.message || "Ça n'a pas marché. Réessaie dans un instant.");
+  dit(j && j.message || "Ça n’a pas marché. Réessaie dans un instant.");
 }
-F.addEventListener('submit', ev => { ev.preventDefault(); envoie(); });
-F.adresse.addEventListener('input', () => dit(''));
-if (!ESSAI) try { if (localStorage.getItem(GUIDE)) ouvre(false); } catch (x) {}
+F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); F.adresse.addEventListener('input', () => dit(''));
 
-/* ---------- l'océan ---------- */
-class Ocean extends Toile {
-  avance() { return true; }
-  peint(t) {
-    if (!this.w) return; this.debut(); const { ctx, w, h } = this, C = [[118, 100, 226], [96, 82, 204], [78, 66, 178], [60, 50, 150]];
-    const onde = i => { const y0 = h * (.3 + .15 * i), A = h * (.1 - .012 * i), L = Math.max(260, w * .62) * (1 + .3 * i), v = t * (.62 - .1 * i) * (i % 2 ? -1 : 1); return x => y0 + A * Math.sin(x / L * TAU + v + i * 1.9) + A * .45 * Math.sin(x / L * TAU * 2.2 - v * 1.5 + i); };
-    for (let i = 0; i < 4; i++) {
-      const y = onde(i), g = ctx.createLinearGradient(0, h * (.2 + .15 * i), 0, h); g.addColorStop(0, `rgba(${C[i]},.62)`); g.addColorStop(1, `rgba(${C[i]},0)`);
-      ctx.beginPath(); for (let x = 0; x <= w + 6; x += 6) x ? ctx.lineTo(x, y(x)) : ctx.moveTo(x, y(x)); ctx.strokeStyle = i ? `rgba(196,186,250,${.42 - .08 * i})` : 'rgba(243,209,138,.9)'; ctx.lineWidth = i ? 1.1 : 2; ctx.stroke();
-      ctx.lineTo(w + 6, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
-    }
-    const x = w * .5, y = onde(0)(x); ctx.drawImage(LUEUR, x - 26, y - 26, 52, 52); /* toi, une vague parmi les autres */
-  }
+/* ---------- où on en est dans la lecture ---------- */
+let lecture = false;
+function suitLecture() {
+  if (lecture) return; lecture = true; const P = $$('.partie'), ou = $('#ou'), fil = $('#fil'), L = $$('.plan a'), H = $('.haut'), O = $('.ouverture');
+  const lit = () => {
+    const y = innerHeight * .42; let i = -1; P.forEach((p, k) => { if (p.getBoundingClientRect().top < y) i = k; });
+    const g = $('#guide').getBoundingClientRect(), k = borne((y - g.top) / Math.max(1, g.height - innerHeight * .5)); fil.style.transform = `scaleX(${k})`;
+    H.classList.toggle('clair', O.getBoundingClientRect().bottom < 62); ou.textContent = i < 0 ? '' : `Partie ${i + 1} sur ${P.length}`; L.forEach((a, n) => a.classList.toggle('ici', n === i));
+  };
+  let attend = false; addEventListener('scroll', () => { if (!attend) { attend = true; requestAnimationFrame(() => { attend = false; lit(); }); } }, { passive: true }); addEventListener('resize', lit); lit();
 }
-new Ocean($('#ocean'));
+/* ---------------------------------------------------------------- les schémas */
 
-/* ---------- la radio : la chaîne du manque, puis celle de l'abondance ---------- */
-class Radio extends Toile {
-  constructor(c) { super(c); this.k = this.v = 0; this.ph = 0; }
-  avance(dt) { vers(this, 'k', this.v, 2.6, dt); this.ph += dt * entre(1.5, 6.2, this.k); return true; }
-  peint() {
-    if (!this.w) return; this.debut(); const { ctx, w, h, k, ph } = this, n = entre(2.1, 10, k) * Math.max(1, w / 560), A = h * entre(.23, .3, k), c = `${Math.round(entre(186, 243, k))},${Math.round(entre(164, 209, k))},${Math.round(entre(250, 138, k))}`;
-    for (const [ep, o] of [[9, .1 + .08 * k], [2, .95]]) {
-      ctx.beginPath(); for (let x = 0; x <= w; x += 2) { const u = x / w, y = h / 2 + A * Math.pow(Math.sin(Math.PI * u), .7) * Math.sin(u * TAU * n - ph) * (.72 + .28 * Math.sin(u * 9 - ph * .3)); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.strokeStyle = `rgba(${c},${o})`; ctx.lineWidth = ep; ctx.lineJoin = 'round'; ctx.stroke();
-    }
-  }
-}
-const radio = new Radio($('#radio'));
-$$('.choix button').forEach((b, i, l) => b.addEventListener('click', () => { l.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); $$('.reponses p').forEach((p, k) => { p.hidden = k !== i; }); radio.v = i; reveille(); }));
-
-/* ---------- les horloges : elles finissent par battre avec la plus stable ---------- */
-class Horloges extends Toile {
-  constructor(c) { super(c); this.age = calme ? 9 : 0; }
-  avance(dt) { if (!calme) this.age = (this.age + dt) % 16; return true; }
-  peint(t) {
-    if (!this.w) return; this.debut(); const { ctx, w, h, age } = this, n = w < 560 ? 5 : 7, m = (n - 1) / 2, D = [2.4, -1.7, 1.3, 0, -2.2, 1.9, -1.2], L = h * .66, y0 = 14, pas = Math.min(w * .66 / (n - 1), L * .92);
-    const d = age < 11 ? Math.exp(-Math.max(0, age - 1) * .5) : 1 - Math.exp(-(age - 11) * 1.1), s = 1 - d;
-    ctx.strokeStyle = 'rgba(178,166,245,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w / 2 - pas * m - 26, y0); ctx.lineTo(w / 2 + pas * m + 26, y0); ctx.stroke();
-    for (let i = 0; i < n; i++) {
-      const toi = i === m, th = (toi ? .44 : .34 + .1 * s) * Math.sin(t * 2.5 + (toi ? 0 : D[n === 5 ? i + 1 === 4 ? 4 : i : i] * d)), x0 = w / 2 + (i - m) * pas, x = x0 + L * Math.sin(th), y = y0 + L * Math.cos(th), k = toi ? 1 : s * .85;
-      const c = `${Math.round(entre(168, 243, k))},${Math.round(entre(154, 209, k))},${Math.round(entre(240, 138, k))}`;
-      ctx.strokeStyle = `rgba(${c},${toi ? .95 : .6})`; ctx.lineWidth = toi ? 2.2 : 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke();
-      if (toi || s > .5) { ctx.globalAlpha = toi ? 1 : (s - .5) * 1.1; ctx.drawImage(LUEUR, x - 30, y - 30, 60, 60); ctx.globalAlpha = 1; }
-      ctx.fillStyle = toi ? '#FFF6DB' : `rgb(${c})`; ctx.beginPath(); ctx.arc(x, y, toi ? 9 : 7, 0, TAU); ctx.fill();
-    }
-  }
-}
-new Horloges($('#horloges'));
-
-/* ---------- souffler une fois : quatre secondes pour inspirer, huit pour souffler ---------- */
-const air = new Corps($('#souffle'), cadre), consigne = $('#consigne'), lance = $('#lance'); air.etoiles = () => {}; let debut = 0, mot = '';
-for (const o of [air.S, air.V]) { Object.assign(o, { champ: .4, monte: 7, lueur: .8, fleurs: 1 }); o.ouvert = [1, 1, 1, 1, 1, 1, 1]; o.taille = [.46, .46, .46, .46, .46, .46, .46]; }
-air.suit = () => {
-  if (!debut) return false; const s = (performance.now() - debut) / 1000;
-  if (s >= 12) { debut = 0; air.V.champ = .4; lance.textContent = 'Encore une fois'; consigne.textContent = 'Et là, qui décide ?'; mot = ''; return true; }
-  const monte = s < 4; air.S.champ = air.V.champ = entre(.34, 1.06, doux(monte ? s / 4 : 1 - (s - 4) / 8)); air.V.lueur = monte ? 1 : .7;
-  const m = monte ? 'Inspire' : 'Souffle'; if (m !== mot) { mot = m; consigne.textContent = m; } return true;
+/* ---------- le corps, fait de points qui s'allument ou s'éteignent ---------- */
+const SIL = 'M0 0h1v1z';
+/* zones du corps : [x, y, largeur, hauteur], en double quand il y a deux côtés */
+const ZONES = [[[0, 11, 8, 9]], [[0, 16, 6.5, 5.5]], [[0, 31, 5.6, 6]], [[0, 52, 11.5, 9.5]], [[0, 77, 9.5, 9.5]], [[0, 97, 12, 8]], [[-22.5, 60, 6, 15], [22.5, 60, 6, 15]], [[-32.2, 102, 5, 12], [32.2, 102, 5, 12]], [[-9.2, 136, 8, 26], [9.2, 136, 8, 26]], [[-10, 187, 7, 11], [10, 187, 7, 11]]];
+/* tête, visage, gorge, poitrine, ventre, bassin, bras, mains, jambes, pieds ; puis le rythme du cœur */
+const EMOTIONS = {
+  repos: [[.06, .04, .06, .2, .08, .04, .03, .02, .02, .02], 58],
+  colere: [[.7, .5, .55, .95, .22, .04, .82, .95, .1, .12], 112],
+  peur: [[.4, .3, .4, 1, .4, .08, .1, .16, .03, .16], 128],
+  anxiete: [[.3, .2, .42, .92, .55, .08, .02, .1, -.12, .05], 96],
+  tristesse: [[.12, .5, .66, .72, .06, -.1, -.6, -.56, -.8, -.72], 56],
+  honte: [[.3, .95, .3, .3, .16, -.06, -.42, -.36, -.62, -.56], 90],
+  degout: [[.18, .42, .95, .42, .72, .1, .04, .2, -.12, -.06], 74],
+  joie: [[.85, .6, .75, .95, .74, .6, .78, .8, .72, .7], 84],
+  amour: [[.6, .5, .66, 1, .84, .6, .55, .48, .1, .05], 78],
 };
-lance.addEventListener('click', () => { if (debut) { debut = 0; air.V.champ = .4; consigne.textContent = ''; mot = ''; lance.textContent = 'Souffler une fois'; } else { debut = performance.now(); lance.textContent = 'Arrêter'; } reveille(); });
+const semeCorps = (() => { let s; return () => { if (s) return s; /* un semis régulier, à peine dérangé, gardé dans la silhouette */
+  const c = document.createElement('canvas'), x = c.getContext('2d'), p = new Path2D(SIL), r = alea(7), pas = 1.72, X = [], Y = [], Z = [], R = [], H = []; c.width = c.height = 4;
+  for (let j = 0, y = 1; y < 199; y += pas * .866, j++) for (let a = -37 + (j % 2) * pas / 2; a < 37; a += pas) { const u = a + (r() - .5) * pas * .5, v = y + (r() - .5) * pas * .5; if (x.isPointInPath(p, u, v)) { X.push(u); Y.push(v); Z.push(ZONES.map(l => l.reduce((m, [cx, cy, sx, sy]) => m + Math.exp(-(((u - cx) / sx) ** 2 + ((v - cy) / sy) ** 2) * .62), 0))); R.push(.44 + r() * .2); H.push(r() * TAU); } }
+  return s = { n: X.length, X, Y, Z, R, H, p }; }; })();
+class Corps extends Toile {
+  constructor(c) { super(c); this.a = EMOTIONS.repos[0].slice(); this.but = 'repos'; this.bpm = 58; this.ph = 0; this.cible = null; this.cadre = { bas: 200, haut: 0, place: .92 }; this.vivant = true; }
+  choisit(k) { this.but = EMOTIONS[k] ? k : 'repos'; }
+  pose() { const { bas, haut, place } = this.cadre; this.e = Math.min(this.h * place / (bas - haut), this.w * .94 / 76); this.ox = this.w * (this.cadre.x || .5); this.oy = this.h * (this.cadre.y || .5) - (bas + haut) / 2 * this.e; }
+  avance(dt) { const [but, bpm] = EMOTIONS[this.but]; for (let i = 0; i < 10; i++) vers(this.a, i, but[i], 3.2, dt); vers(this, 'bpm', bpm, 2, dt); this.ph = (this.ph + dt * this.bpm / 60) % 1; }
+  peint(dt) {
+    this.avance(dt); const { x, e, ox, oy, a, ph } = this, S = semeCorps(), bat = calme ? 0 : Math.exp(-5.5 * ph), souffle = calme ? 0 : Math.sin(this.t * 1.15), N = 26, seaux = Array.from({ length: N }, () => []);
+    x.globalCompositeOperation = 'lighter';
+    ZONES.forEach((l, i) => { const v = a[i] * (i === 3 ? 1 + .3 * bat : 1); if (Math.abs(v) < .05) return; for (const [cx, cy, sx, sy] of l) { x.save(); x.translate(ox + cx * e, oy + cy * e); x.scale(sx * e / 20, sy * e / 20); lumiere(x, 0, 0, 58, Math.min(1, Math.abs(v)) * (v > 0 ? .5 : .36), v > 0 ? BRAISE : GLACE); x.restore(); } });
+    const c = this.cible; if (c) lumiere(x, ox + c.x * e, oy + c.y * e, (16 + 16 * c.k) * e, (.35 + .5 * c.k) * c.a, LUM);
+    x.globalCompositeOperation = 'source-over'; const onde = ph * 78, force = Math.max(0, a[3]) * .34 * (1 - ph);
+    for (let i = 0; i < S.n; i++) {
+      const z = S.Z[i], X = S.X[i], Y = S.Y[i]; let v = 0; for (let k = 0; k < 10; k++) v += a[k] * z[k];
+      if (!calme && this.vivant) { const d = Math.hypot(X + 2, Y - 50) - onde; if (d > -14 && d < 14) v += force * Math.exp(-d * d / 26) * (v < 0 ? .3 : 1); v += .05 * Math.sin(this.t * 1.7 + S.H[i]); }
+      if (c) v += 1.1 * c.a * (.4 + .6 * c.k) * Math.exp(-((X - c.x) ** 2 + (Y - c.y) ** 2) / (46 + 190 * c.k));
+      seaux[Math.round((borne(v, -1, 1) + 1) / 2 * (N - 1))].push(i);
+    }
+    seaux.forEach((l, n) => { if (!l.length) return; const v = n / (N - 1) * 2 - 1, f = Math.abs(v), k = doux(f / .22);
+      x.fillStyle = rgba(mele(TON.point, v > 0 ? rampe(TON.chaud, (f - .1) / .85) : rampe(TON.froid, f), k), entre(.5, 1, borne(f * 2.2))); x.beginPath();
+      for (const i of l) { const Y = S.Y[i], X = S.X[i] * (1 + .012 * souffle * Math.exp(-(((Y - 56) / 18) ** 2))), r = S.R[i] * (1 + .62 * f) * e * (v < 0 ? 1 - .1 * f : 1), px = ox + X * e, py = oy + Y * e; x.moveTo(px + r, py); x.arc(px, py, r, 0, TAU); } x.fill(); });
+  }
+}
+/* sur l'ouverture, les émotions passent l'une après l'autre */
+class CorpsPasse extends Corps {
+  constructor(c, f) { super(c); this.mot = $('.nomme', f); this.L = [['colere', 'Colère'], ['tristesse', 'Tristesse'], ['joie', 'Joie'], ['peur', 'Peur'], ['amour', 'Amour'], ['honte', 'Honte']]; this.i = -1; this.reste = 0; this.cadre = { bas: 200, haut: 0, place: .96 }; }
+  pose() { const large = this.w > 900, bas = large ? 0 : Math.min(this.h * .46, 400); this.cadre = { bas: 200, haut: 0, place: large ? .86 : (this.h - bas - 54) / this.h, x: large ? .74 : .5, y: large ? .52 : (54 + (this.h - bas - 54) / 2) / this.h }; super.pose(); if (this.mot) { this.mot.style.left = ox(this, 44) + 'px'; this.mot.style.top = this.oy + 58 * this.e + 'px'; } }
+  avance(dt) { this.reste -= calme ? 0 : dt; if (this.i < 0 || this.reste <= 0) { this.i = (this.i + 1) % this.L.length; this.reste = 3.4; this.choisit(this.L[this.i][0]); if (this.mot) { this.mot.classList.remove('la'); setTimeout(() => { this.mot.textContent = this.L[this.i][1]; this.mot.classList.add('la'); }, calme ? 0 : 260); } } super.avance(dt); }
+}
+const ox = (o, X) => o.ox + X * o.e;
+SCHEMAS.corps = Corps; SCHEMAS.ouvertureCorps = CorpsPasse;
 
-$$('[data-legal]').forEach(b => b.addEventListener('click', () => { const l = $('#legal'); l.hidden = b.closest('.pied') ? !l.hidden : false; if (!l.hidden) { l.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); l.focus({ preventScroll: true }); } }));
+/* ---------- toucher l'endroit, puis respirer avec lui ---------- */
+class CorpsTouche extends Corps {
+  constructor(c, f) {
+    super(c); this.f = f; this.dire = $('.consigne', f); this.debut = 0; this.vivant = false; const d = this.dire.textContent;
+    const P = e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left - this.ox) / this.e, y = (e.clientY - r.top - this.oy) / this.e; if (Math.abs(x) > 44 || y < -6 || y > 206) return; this.pointe(borne(x, -35, 35), borne(y, 3, 197)); };
+    c.addEventListener('click', P); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.pointe(0, 52); } }); this.depart = d;
+  }
+  pointe(x, y) { this.cible = { x, y, k: 0, a: 1 }; this.debut = performance.now(); this.anime = true; this.mot = ''; this.redessine(); }
+  parle(m) { if (m !== this.mot) { this.mot = m; this.dire.textContent = m; } }
+  avance(dt) {
+    super.avance(dt); if (!this.cible || !this.debut) return; const s = (performance.now() - this.debut) / 1000, u = s % 10, n = s / 10 | 0;
+    if (n >= 3) { this.debut = 0; this.anime = false; this.cible.k = .35; this.cible.a = .55; this.parle('Regarde encore. Est-ce que ça a bougé ?'); return; }
+    this.cible.k = u < 4 ? doux(u / 4) : 1 - doux((u - 4) / 6); this.cible.a = 1 - .13 * (n + u / 10); this.parle(u < 4 ? 'Inspire vers cet endroit' : ['Souffle, plus longtemps', 'Souffle encore', 'Une dernière fois, souffle'][n]);
+  }
+}
+SCHEMAS.corpsTouche = CorpsTouche;
+
+/* ---------- une émotion dans le temps, vécue de trois façons ---------- */
+class Vague extends Toile {
+  constructor(c) { super(c); this.k = [0, 0, 0]; this.L = ['repousse', 'raconte', 'observe']; this.i = 0; this.u = 0; }
+  choisit(k, main) { this.i = Math.max(0, this.L.indexOf(k)); if (main) this.u = 0; }
+  f(m, u) {
+    if (m === 2) { const a = u / .19; return .95 * a * Math.exp(1 - a); }
+    if (m === 0) return (1 - Math.exp(-u / .045)) * (.6 + .018 * Math.sin(u * 46) + .014 * Math.sin(u * 87 + 1));
+    let v = 0; for (const [c, h] of [[.13, .9], [.36, .84], [.59, .93], [.82, .88]]) { const a = (u - c + .1) / .1; if (a > 0) v = Math.max(v, h * a * Math.exp(1 - a)); } return Math.max(v, u > .13 ? .3 : 0);
+  }
+  peint(dt) {
+    this.u = calme ? 1 : (this.u + dt / 6.2) % 1.28; const { x, w, h } = this, g = 6, d = w - 6, b = h - 26, H = b - 26, n = 150, k = this.i, u = Math.min(1, this.u), P = (m, a) => [g + (d - g) * a, b - H * this.f(m, a)];
+    for (let i = 0; i < 3; i++) vers(this.k, i, i === k ? 1 : 0, 5, dt);
+    x.strokeStyle = rgba(TON.trait, .28); x.lineWidth = 1; x.beginPath(); x.moveTo(g, b + .5); x.lineTo(d, b + .5); x.stroke();
+    if (this.k[0] > .02) { const y = b - H * .66; x.setLineDash([5, 6]); x.strokeStyle = rgba(TON.trait, .6 * this.k[0]); x.beginPath(); x.moveTo(g + (d - g) * .05, y); x.lineTo(d, y); x.stroke(); x.setLineDash([]); }
+    for (let m = 0; m < 3; m++) { x.beginPath(); for (let i = 0; i <= n; i++) x.lineTo(...P(m, i / n)); x.strokeStyle = rgba(TON.trait, m === k ? .26 : .13); x.lineWidth = 1.4; x.stroke(); }
+    const G = x.createLinearGradient(0, b - H, 0, b); G.addColorStop(0, rgba(TON.chaud[1], .5)); G.addColorStop(1, rgba(TON.chaud[1], .02));
+    x.beginPath(); x.moveTo(g, b); for (let i = 0; i <= n * u; i++) x.lineTo(...P(k, i / n)); const [ex, ey] = P(k, u); x.lineTo(ex, ey); x.lineTo(ex, b); x.closePath(); x.fillStyle = G; x.fill();
+    x.beginPath(); for (let i = 0; i <= n * u; i++) x.lineTo(...P(k, i / n)); x.lineTo(ex, ey); x.strokeStyle = rgba(TON.chaud[1]); x.lineWidth = 3; x.lineJoin = x.lineCap = 'round'; x.stroke();
+    lumiere(x, ex, ey, 24, .9); x.fillStyle = '#FFF8E6'; x.beginPath(); x.arc(ex, ey, 4.5, 0, TAU); x.fill();
+  }
+}
+SCHEMAS.vague = Vague;
+
+/* ---------- la mer d'énergie : des points portés par la houle ---------- */
+class Mer extends Toile {
+  constructor(c, f) {
+    super(c); this.k = this.but = .55; this.ronds = []; const zone = c.closest('.ouverture') || c, r = alea(11); this.P = [];
+    for (let j = 0; j < 46; j++) { const z = 1.25 * Math.pow(13, j / 45), n = Math.round(entre(30, 74, j / 45)); for (let i = 0; i < n; i++) this.P.push([(i + (j % 2) * .5 + (r() - .5) * .5) / n - .5, z * (1 + (r() - .5) * .05), r() * TAU]); }
+    zone.addEventListener('pointerdown', e => { const b = c.getBoundingClientRect(), X = e.clientX - b.left, Y = e.clientY - b.top, z = this.haut * this.f / Math.max(8, Y - this.hz); if (z > .8 && z < 14) { this.ronds.push([(X - this.cx) * z / this.f, z, this.t]); if (this.ronds.length > 5) this.ronds.shift(); } });
+  }
+  pose() { const large = this.w > 900 && this.c.closest('.ouverture'); this.large = large; this.hz = large ? this.h * .36 : this.c.closest('.ouverture') ? (this.h - 392) * .62 + 30 : this.h * .16; this.cx = this.w * (large ? .72 : .5); this.f = Math.min(this.h * .62, 620); this.haut = 1.18; }
+  y(X, z) {
+    const t = this.t, k = this.k; let y = .20 * Math.sin(X * 1.5 + t * .9) * Math.cos(z * .9 - t * .75) + .13 * Math.sin(X * 2.6 - z * 1.5 + t * 1.25) + .07 * (1.5 - k) * Math.sin(X * 5.2 + z * 3.4 - t * 2.1);
+    for (const [a, b, d] of this.ronds) { const age = t - d, q = Math.hypot(X - a, z - b) - age * 1.7; y += .3 * Math.exp(-age * .9) * Math.exp(-q * q * 9) * Math.min(1, age * 5); } return y * entre(.75, 1.15, k);
+  }
+  peint(dt) {
+    vers(this, 'k', this.but, 1.4, dt); this.ronds = this.ronds.filter(r => this.t - r[2] < 5); const { x, w, h, f, cx, hz, haut, k } = this, N = 18, S = Array.from({ length: N }, () => []), zt = 3.1;
+    const yt = this.y(0, zt) + .1, tx = cx, ty = hz + (haut - yt) * f / zt; x.globalCompositeOperation = 'lighter'; if (!this.sansToi) { lumiere(x, tx, ty, f * .3, .34 + .1 * Math.sin(this.t * 1.5)); lumiere(x, tx, ty, f * .075, 1); } x.globalCompositeOperation = 'source-over';
+    for (const [u, z, a] of this.P) {
+      const X = u * (w * 1.16) * z / f + (u * w - 0) * 0 + (w / 2 - cx) * z / f, y = this.y(X, z), sx = cx + X * f / z, sy = hz + (haut - y) * f / z; if (sy > h + 4 || sx < -4 || sx > w + 4) continue;
+      const loin = borne((z - 1.25) / 13), d = Math.hypot(X, (z - zt) * .8), v = borne((y + .16) / .5), l = borne(v * v * .85 + .9 * Math.exp(-d * d * .85) + .1 * Math.sin(this.t * 2 + a)); if (this.large && sx < w * .5 && (a / TAU) > (sx / w - .36) / .14) continue; S[Math.round(borne(l) * (N - 1))].push(sx, sy, entre(1.7, .6, Math.pow(loin, .45)) * (.75 + .6 * v), 0);
+    }
+    S.forEach((l, n) => { if (!l.length) return; const v = n / (N - 1); x.fillStyle = rgba(mele(TON.point, TON.lum, doux(v * 1.15)), entre(.24, 1, v)); x.beginPath(); for (let i = 0; i < l.length; i += 4) { const r = l[i + 2]; x.moveTo(l[i] + r, l[i + 1]); x.arc(l[i], l[i + 1], r, 0, TAU); } x.fill(); });
+    if (!this.sansToi) { x.fillStyle = '#FFF9EA'; x.beginPath(); x.arc(tx, ty, 4.2, 0, TAU); x.fill(); }
+  }
+}
+SCHEMAS.mer = Mer;
+
+/* ---------- trois rythmes, dispersés puis accordés ---------- */
+class Rythmes extends Toile {
+  constructor(c) { super(c); this.k = this.but = 0; }
+  choisit(k) { this.but = k === 'accorde' ? 1 : 0; }
+  peint(dt) {
+    vers(this, 'k', this.but, 1.7, dt); const { x, w, h, k } = this, t = this.t, B = 6.6, rang = h / 3, om = TAU / B, D = w / 340 * 8.4, g = TON.trait, coul = mele(TON.chaud[0], TON.lum, k), T = i => t - D + D * i / w;
+    const phi = s => om * s + (1 - k) * (1.1 * Math.sin(s * .83) + .7 * Math.sin(s * 1.9 + 2)), souffle = s => entre(.42 + .2 * Math.sin(s * .7), 1, k) * Math.sin(phi(s)), batt = s => s * entre(1.55, 1.05, k) + k * .3 * Math.sin(om * s - .5) + (1 - k) * (.28 * Math.sin(s * 1.37) + .17 * Math.sin(s * 3.1 + 1));
+    const pic = (p, c, l, a) => a * Math.exp(-(((p - c) / l) ** 2)), coeur = s => { const p = ((batt(s) % 1) + 1) % 1; return pic(p, .24, .035, .13) - pic(p, .44, .013, .2) + pic(p, .475, .016, 1) - pic(p, .51, .014, .28) + pic(p, .74, .055, .2); };
+    const tete = s => entre(.34 * Math.sin(s * 21) + .3 * Math.sin(s * 33.7 + 1) + .22 * Math.sin(s * 47.3) + .2 * Math.sin(s * 12.9 + 2), (.36 + .3 * (1 + Math.sin(om * s)) / 2) * 1.35 * Math.sin(om * 10 * s), doux(k));
+    if (k > .3) { for (let n = Math.floor(T(0) / B); n < T(w) / B + 1; n++) { const s = (n + .25) * B, i = (s - T(0)) / D * w; if (i < 0 || i > w) continue; const G = x.createLinearGradient(0, 0, 0, h); G.addColorStop(0, rgba(TON.lum, 0)); G.addColorStop(.5, rgba(TON.lum, .34 * doux((k - .3) / .6))); G.addColorStop(1, rgba(TON.lum, 0)); x.fillStyle = G; x.fillRect(i - 14, 0, 28, h); } }
+    [[tete, .3], [coeur, .62], [souffle, .33]].forEach(([fn, A], r) => {
+      const y0 = rang * (r + (r === 1 ? .74 : .6)); x.beginPath(); for (let i = 0; i <= w; i += 1.5) x.lineTo(i, y0 - fn(T(i)) * rang * A); const G = x.createLinearGradient(0, 0, w, 0); G.addColorStop(0, rgba(coul, 0)); G.addColorStop(.22, rgba(coul, .95)); G.addColorStop(1, rgba(coul, 1)); x.strokeStyle = G; x.lineWidth = r === 2 ? 2.8 : 2; x.lineJoin = 'round'; x.stroke();
+      const e = y0 - fn(T(w - 3)) * rang * A; lumiere(x, w - 3, e, 13, .7 * k + .2);
+    });
+  }
+}
+SCHEMAS.rythmes = Rythmes;
+
+/* ---------- la radio : la chaîne change le son, l'émotion règle le volume ---------- */
+class Radio extends Toile {
+  constructor(c) { super(c); this.k = this.but = 0; this.v = this.vol = .5; this.ph = 0; }
+  choisit(k) { this.but = k === 'abondance' ? 1 : 0; }
+  regle(v) { this.vol = v / 100; }
+  peint(dt) {
+    vers(this, 'k', this.but, 2.6, dt); vers(this, 'v', this.vol, 7, dt); const { x, w, h, k, v } = this; if (!calme) this.ph += dt * entre(1.3, 5.6, k); const n = entre(1.7, 8.2, k) * Math.max(1, w / 520), A = h * entre(.05, .42, v), c = mele(TON.chaud[0], TON.lum, k), m = h / 2;
+    for (let j = 3; j >= 0; j--) {
+      x.beginPath(); for (let i = 0; i <= w; i += 2) { const u = i / w, y = m + A * (1 - j * .2) * Math.pow(Math.sin(Math.PI * u), .8) * Math.sin(u * TAU * n - this.ph + j * .34) * (.7 + .3 * Math.sin(u * 8 - this.ph * .28 + j)); x.lineTo(i, y); }
+      x.strokeStyle = rgba(c, j ? .3 - j * .07 : 1); x.lineWidth = j ? 1.4 : 2.8; x.lineJoin = 'round'; if (!j) { x.save(); x.globalAlpha = .16 + .2 * v; x.lineWidth = 11; x.stroke(); x.restore(); } x.stroke();
+    }
+  }
+}
+SCHEMAS.radio = Radio;
+
+/* ---------- les horloges : qui donne le rythme ? ---------- */
+class Horloges extends Toile {
+  constructor(c) { super(c); this.mode = 0; this.age = 0; this.m = 0; }
+  choisit(k, main) { this.mode = k === 'toi' ? 1 : 0; if (main) this.age = 0; }
+  peint(dt) {
+    this.age += calme ? 9 : dt; vers(this, 'm', this.mode, 2.2, dt); const { x, w, h, t, m } = this, n = w < 560 ? 5 : 7, c = (n - 1) / 2, L = h * .74, y0 = 12, pas = Math.min((w - 2 * (L * .33 + 18)) / (n - 1), L * .82), D = [2.3, -1.6, 1.2, -2.1, 1.8, -1.1, 2.7], d = Math.exp(-Math.max(0, this.age - .5) * .55), s = 1 - d, chef = this.mode ? c : 0;
+    x.strokeStyle = rgba(TON.trait, .45); x.lineWidth = 2; x.beginPath(); x.moveTo(w / 2 - pas * c - 30, y0); x.lineTo(w / 2 + pas * c + 30, y0); x.stroke();
+    const tempo = this.mode ? 2.3 : 3.7, dur = th => this.mode ? th : th + .09 * Math.sin(t * 13);
+    for (let i = 0; i < n; i++) {
+      const lui = i === chef, moi = i === c, th = (lui ? .33 : .24 + .08 * s) * Math.sin(t * tempo + (lui ? 0 : D[i] * d)) * (1) + (this.mode ? 0 : .02 * Math.sin(t * 11 + i)), X0 = w / 2 + (i - c) * pas, X = X0 + L * Math.sin(th), Y = y0 + L * Math.cos(th), k = lui ? 1 : s * .8, base = moi ? TON.lum : TON.point, but = this.mode ? TON.lum : TON.chaud[0], C = mele(base, but, moi && !this.mode ? s : k);
+      x.strokeStyle = rgba(C, lui || moi ? .95 : .55); x.lineWidth = lui || moi ? 2.2 : 1.5; x.beginPath(); x.moveTo(X0, y0); x.lineTo(X, Y); x.stroke(); if (k > .45) lumiere(x, X, Y, lui ? 38 : 26, lui ? .9 : (k - .4) * .9, this.mode ? LUM : BRAISE);
+      x.fillStyle = rgba(mele(C, [255, 250, 236], lui ? .45 : .12)); x.beginPath(); x.arc(X, Y, lui ? 10 : moi ? 9 : 7, 0, TAU); x.fill();
+      if (moi) { x.strokeStyle = rgba(TON.lum, .95); x.lineWidth = 1.6; x.beginPath(); x.arc(X, Y, 14, 0, TAU); x.stroke(); }
+    }
+  }
+}
+SCHEMAS.horloges = Horloges;
+
+/* ---------------------------------------------------------------- Synabz : le personnage et ses centres */
+const { energie, neuf } = window.YOGI;
+class Yogi extends Toile {
+  constructor(c, f) { super(c); this.S = neuf(); this.V = neuf(); for (const o of [this.S, this.V]) Object.assign(o, { champ: .3, lueur: .6, monte: 1, fleurs: 0, couronne: 0 }); addEventListener('yogi', () => this.redessine()); }
+  suit(dt) {
+    const { S, V } = this; for (const k of ['champ', 'fleurs', 'lueur', 'couronne', 'monte']) vers(S, k, V[k], k === 'champ' ? 1.7 : 2.6, dt);
+    for (let i = 0; i < 7; i++) { vers(S.ouvert, i, V.ouvert[i], V.ouvert[i] ? 2.8 : 4.5, dt); vers(S.taille, i, V.taille[i], 3, dt); } for (let i = 0; i < 4; i++) vers(S.noeud, i, V.noeud[i], 3, dt);
+  }
+  assis(x, X, Y, e, boucles) { const t = calme ? 4 : this.t; x.save(); x.translate(X, Y); x.scale(e, e); x.translate(0, -330); energie(x, this.S, [(t / 9) % 1, (t / 9 + .5) % 1], t, 1 / e, boucles); x.restore(); }
+  peint(dt) { this.suit(dt); const e = Math.min(this.w / 860, this.h / 1060); this.assis(this.x, this.w / 2, this.h * .56, e, 20); }
+}
+/* l'ouverture : l'état bas, puis tout s'ouvre, au-dessus de la mer */
+class Vibre extends Mer {
+  constructor(c, f) { super(c, f); this.sansToi = true; this.y0 = new Yogi(document.createElement('canvas')); toiles.splice(toiles.indexOf(this.y0), 1); addEventListener('yogi', () => this.redessine()); this.age = calme ? 6 : 0; this.k = this.but = 0; this.etat(calme ? 7 : 0); (c.closest('.ouverture') || c).addEventListener('pointerdown', () => { if (this.age > 11.5 || this.age < 1) this.age = 1; }); }
+  etat(n) { const V = this.y0.V; this.but = n / 7; for (let i = 0; i < 7; i++) { V.ouvert[i] = i < n ? 1 : 0; V.taille[i] = i === 6 ? .86 : .6; } [2, 4, 5, 6].forEach((c, i) => { V.noeud[i] = n >= c ? 0 : 1; }); Object.assign(V, { champ: .12 + .13 * n, lueur: .34 + .095 * n, monte: Math.max(1, n), fleurs: n > 6 ? 1 : 0, couronne: 0 }); }
+  peint(dt) {
+    if (!calme) this.age = (this.age + dt) % 14.5; const a = this.age, n = a < 1.1 || a > 12.6 ? 0 : Math.min(7, 1 + ((a - 1.1) / .52 | 0)); if (n !== this.n) { this.n = n; if (!calme) this.etat(n); } this.y0.t = this.t; this.y0.suit(dt); super.peint(dt);
+    const { x, w, h } = this, g = this.large, libre = h - 392, e = g ? h / 1130 : Math.min(libre / 800, w / 760), X = this.cx, Y = g ? h * .45 : 52 + Math.max(0, libre - 800 * e) * .45 + 400 * e; x.save(); const flotte = calme ? 0 : 5 * Math.sin(this.t * 1.1); this.y0.assis(x, X, Y + flotte, e, 20); x.restore();
+  }
+}
+SCHEMAS.vibre = Vibre;
+/* un centre à la fois : ce qui serre, puis ce qui s'ouvre */
+class Centres extends Yogi {
+  constructor(c, f) { super(c, f); this.L = ['racine', 'sacre', 'plexus', 'coeur', 'gorge', 'oeil', 'couronne']; this.i = 0; this.age = 9; this.n = [-1, 0, 0, 1, 2, 3, -1]; }
+  choisit(k) { this.i = Math.max(0, this.L.indexOf(k)); this.age = calme ? 9 : 0; }
+  peint(dt) {
+    this.age += dt; const V = this.V, i = this.i, ouvert = this.age > 1.15; for (let j = 0; j < 7; j++) { V.ouvert[j] = j < i || (j === i && ouvert) ? 1 : 0; V.taille[j] = j === i ? 1.16 : .46; } for (let j = 0; j < 4; j++) V.noeud[j] = !ouvert && this.n[i] === j ? 1 : 0;
+    Object.assign(V, { champ: .16 + (ouvert ? .115 * (i + 1) : .07 * i), lueur: ouvert ? 1 : .62, monte: ouvert ? i + 1 : Math.max(1, i) }); super.peint(dt);
+  }
+}
+SCHEMAS.centres = Centres;
+/* souffler une fois : quatre secondes pour inspirer, huit pour souffler */
+class Souffle extends Yogi {
+  constructor(c, f) {
+    super(c, f); this.dire = $('.consigne', f); this.b = $('button', f); this.debut = 0; for (const o of [this.S, this.V]) { Object.assign(o, { champ: .4, monte: 7, lueur: .85, fleurs: 1 }); o.ouvert = [1, 1, 1, 1, 1, 1, 1]; o.taille = [.46, .46, .46, .46, .46, .46, .5]; }
+    this.b.addEventListener('click', () => { if (this.debut) this.arrete('', 'Souffler une fois'); else { this.debut = performance.now(); this.anime = true; this.b.textContent = 'Arrêter'; this.redessine(); } });
+  }
+  arrete(m, b) { this.debut = 0; this.anime = false; this.V.champ = .4; this.dire.textContent = m; this.b.textContent = b; }
+  peint(dt) {
+    if (this.debut) { const s = (performance.now() - this.debut) / 1000; if (s >= 12) this.arrete('Et là, qui décide ?', 'Encore une fois'); else { this.S.champ = this.V.champ = entre(.34, 1.06, s < 4 ? doux(s / 4) : 1 - doux((s - 4) / 8)); const m = s < 4 ? 'Inspire' : 'Souffle'; if (this.dire.textContent !== m) this.dire.textContent = m; } } super.peint(dt);
+  }
+}
+SCHEMAS.souffle = Souffle;
+$$('[data-legal]').forEach(b => b.addEventListener('click', () => { const d = $('#legal'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }));
+$('#legal').addEventListener('click', e => { if (e.target.id === 'legal' || e.target.closest('[data-ferme]')) { const d = $('#legal'); if (d.close) d.close(); else d.removeAttribute('open'); } });
+
+/* ---------------------------------------------------------------- la fin du guide : une question, puis un moment */
+const mailConnu = () => ESSAI ? '' : memoire.lit(SITE + '-mail');
+function avance(etape, question) { const mail = mailConnu(); if (!mail) return; try { fetch(ENVOI, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, etape, question }) }).catch(() => {}); } catch (e) {} }
+(() => {
+  const Q = $$('.questions button'), V = $('#vers'), A = $('#appel'); let choisie = '';
+  const adresse = q => { const u = new URL(A.dataset.lien), mail = mailConnu(), mot = lien.get('mot'); if (mot) u.searchParams.set('utm_term', mot.slice(0, 30)); if (mail) u.searchParams.set('email', mail); u.searchParams.set('a1', `${document.title.split(' | ')[0]}. La question qui me reste en tête, « ${q} »`); return u.href; };
+  Q.forEach(b => b.addEventListener('click', () => { const neuve = choisie !== (choisie = b.textContent.trim()); Q.forEach(x => x.setAttribute('aria-pressed', x === b)); $('.questions').classList.add('choisi'); V.hidden = false; A.href = adresse(choisie); if (neuve) avance('question', choisie); setTimeout(() => V.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' }), 60); }));
+  A.addEventListener('click', () => avance('appel', choisie));
+})();
+
+/* ---------------------------------------------------------------- tout démarre ici */
+$$('[data-schema]').forEach(monte);
+const connu = memoire.lit(SITE + '-mail'); if (connu && !ESSAI) F.adresse.value = connu;
+if (!ESSAI && memoire.lit(GUIDE)) ouvre(false);
 
 })();
+
 </script>
 </body>
 </html>

@@ -649,9 +649,12 @@ class Toile {
     new ResizeObserver(() => this.taille()).observe(c);
     new IntersectionObserver(e => { this.vue = e[e.length - 1].isIntersecting; if (this.vue) { this.sale = true; marche(); } }, { rootMargin: '60px' }).observe(c);
   }
-  taille() { const w = this.c.clientWidth, h = this.c.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!w || !h || (w === this.w && h === this.h)) return; this.w = w; this.h = h; this.d = d; this.c.width = Math.round(w * d); this.c.height = Math.round(h * d); if (this.pose) this.pose(); this.sale = true; marche(); }
+  taille() { const w = this.c.clientWidth, h = this.c.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!w || !h || (w === this.w && h === this.h)) return; this.w = w; this.h = h; this.d = d; this.c.width = Math.round(w * d); this.c.height = Math.round(h * d); this.mesure(); if (this.pose) this.pose(); this.sale = true; marche(); }
+  /* sur l'ouverture, la place libre au-dessus du titre */
+  mesure() { const z = this.c.closest('.ouverture'), t = z && $('h1', z); this.libre = t ? t.getBoundingClientRect().top - z.getBoundingClientRect().top : this.h; }
   redessine() { this.sale = true; marche(); }
 }
+if (document.fonts) document.fonts.ready.then(() => toiles.forEach(o => { if (!o.w || !o.c.closest('.ouverture')) return; const l = o.libre; o.mesure(); if (Math.abs(l - o.libre) > 2) { if (o.pose) o.pose(); o.redessine(); } }));
 function marche() { if (!tourne) { tourne = true; dernier = performance.now(); requestAnimationFrame(tour); } }
 function tour(n) {
   const dt = borne((n - dernier) / 1000, 0, .05); dernier = n; let vivant = false;
@@ -826,7 +829,7 @@ class Mer extends Toile {
     for (let j = 0; j < 46; j++) { const z = 1.25 * Math.pow(13, j / 45), n = Math.round(entre(30, 74, j / 45)); for (let i = 0; i < n; i++) this.P.push([(i + (j % 2) * .5 + (r() - .5) * .5) / n - .5, z * (1 + (r() - .5) * .05), r() * TAU]); }
     zone.addEventListener('pointerdown', e => { const b = c.getBoundingClientRect(), X = e.clientX - b.left, Y = e.clientY - b.top, z = this.haut * this.f / Math.max(8, Y - this.hz); if (z > .8 && z < 14) { this.ronds.push([(X - this.cx) * z / this.f, z, this.t]); if (this.ronds.length > 5) this.ronds.shift(); } });
   }
-  pose() { const large = this.w > 900 && this.c.closest('.ouverture'); this.large = large; this.hz = large ? this.h * (this.sansToi ? .36 : .3) : (this.h - 392) * (this.sansToi ? .62 : .2) + (this.sansToi ? 30 : 48); this.zt = this.sansToi ? 3.1 : large ? 3 : 4.3; this.gros = this.sansToi ? 1 : 1.55; this.cx = this.w * (large ? .72 : .5); this.f = Math.min(this.h * .62, 620); this.haut = 1.18; }
+  pose() { const large = this.w > 900 && this.c.closest('.ouverture'); this.large = large; this.hz = large ? this.h * (this.sansToi ? .36 : .3) : this.libre * (this.sansToi ? .62 : .2) + (this.sansToi ? 30 : 48); this.zt = this.sansToi ? 3.1 : large ? 3 : 4.3; this.gros = this.sansToi ? 1 : 1.55; this.cx = this.w * (large ? .72 : .5); this.f = Math.min(this.h * .62, 620); this.haut = 1.18; }
   y(X, z) {
     const t = this.t, k = this.k; let y = .20 * Math.sin(X * 1.5 + t * .9) * Math.cos(z * .9 - t * .75) + .13 * Math.sin(X * 2.6 - z * 1.5 + t * 1.25) + .07 * (1.5 - k) * Math.sin(X * 5.2 + z * 3.4 - t * 2.1);
     for (const [a, b, d] of this.ronds) { const age = t - d, q = Math.hypot(X - a, z - b) - age * 1.7; y += .3 * Math.exp(-age * .9) * Math.exp(-q * q * 9) * Math.min(1, age * 5); } return y * entre(.75, 1.15, k) * this.gros;
@@ -1011,7 +1014,7 @@ class Maison extends Toile {
 /* sur l'ouverture, les volets se ferment l'un après l'autre */
 class MaisonOuvre extends Maison {
   constructor(c, f) { super(c, f); this.age = calme ? 5 : 0; }
-  E0() { const g = this.w > 900; return g ? { X: this.w * .745, S: this.h * .72, e: Math.min(this.h / 330, this.w / 625) } : { X: this.w / 2, S: this.h - 392 + 6, e: Math.min((this.h - 392 - 62) / 172, this.w / 318) }; }
+  E0() { const g = this.w > 900; return g ? { X: this.w * .745, S: this.h * .72, e: Math.min(this.h / 330, this.w / 625) } : { X: this.w / 2, S: this.libre - 6, e: Math.min((this.libre - 74) / 172, this.w / 330, 2.1) }; }
   vit(dt) { this.age = calme ? 5 : (this.age + dt) % 13; const n = this.age > 11 ? 0 : Math.max(0, Math.min(6, (this.age - .9) / 1.25 | 0)), O = [3, 1, 5, 0, 2, 4]; for (let i = 0; i < 6; i++) this.but[O[i]] = i < n ? 1 : 0; }
 }
 SCHEMAS.ouvertureMaison = MaisonOuvre;
@@ -1034,9 +1037,9 @@ class Point extends Toile {
     super(c); this.g = 0; this.but = 0; this.age = 0; const r = alea(17); this.r = r; this.N = Array.from({ length: 760 }, () => [r(), r(), 0, 0, r() * TAU, .7 + r() * 1.1]); const z = c.closest('.ouverture');
     if (z) { z.addEventListener('pointerdown', e => { if (!e.target.closest('form,a,button')) this.tient = true; }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) z.addEventListener(n, () => { this.tient = false; }); }
   }
-  pose() { const g = this.w > 900; this.cx = this.w * (g ? .72 : .5); this.cy = g ? this.h * .48 : (this.h - 392) * .5 + 40; this.pret = false; }
+  pose() { const g = this.w > 900; this.cx = this.w * (g ? .72 : .5); this.cy = g ? this.h * .48 : this.libre * .5 + 34; this.pret = false; }
   peint(dt) {
-    const { x, w, h, cx, cy, t, N } = this, haut = w > 900 ? h : h - 330; if (!this.pret) { N.forEach(p => { p[2] = (p[0] * 1.1 - .05) * w; p[3] = p[1] * haut; }); this.pret = true; } this.age = (this.age + dt) % 10.5; this.but = calme ? .8 : this.tient || (this.age > 3 && this.age < 8.2) ? 1 : 0; vers(this, 'g', this.but, this.but ? 1.5 : 1.1, dt);
+    const { x, w, h, cx, cy, t, N } = this, haut = w > 900 ? h : this.libre + 56; if (!this.pret) { N.forEach(p => { p[2] = (p[0] * 1.1 - .05) * w; p[3] = p[1] * haut; }); this.pret = true; } this.age = (this.age + dt) % 10.5; this.but = calme ? .8 : this.tient || (this.age > 3 && this.age < 8.2) ? 1 : 0; vers(this, 'g', this.but, this.but ? 1.5 : 1.1, dt);
     const g = this.g, S = Array.from({ length: 10 }, () => []), k = Math.min(w, 620) / 390; lumiere(x, cx, cy, 120 * k, .16 + .42 * g); lumiere(x, cx, cy, 40, .4 + .6 * g);
     for (const p of N) {
       const a = Math.sin(p[3] * .011 + t * .5) * 2.2 + Math.cos(p[2] * .009 - t * .33) * 2.4 + p[4] * .25, v = 34 * p[5]; let X = Math.cos(a) * v, Y = Math.sin(a) * v * .8; const dx = cx - p[2], dy = cy - p[3], d = Math.hypot(dx, dy) + .01, r0 = (15 + 30 * (p[5] - .7)) * k;
@@ -1099,7 +1102,7 @@ SCHEMAS.progres = Progres;
 /* ---------- le filtre : presque tout s'arrête, un point passe ---------- */
 class Filtre extends Toile {
   constructor(c) { super(c); const r = alea(53); this.r = r; this.N = Array.from({ length: 620 }, () => [r(), r(), .5 + r() * .8, r()]); this.L = []; this.att = .6; }
-  pose() { const g = this.w > 900; this.g = g; this.x0 = g ? this.w * .46 : 0; this.larg = this.w - this.x0; this.my = g ? this.h * .6 : (this.h - 392) * .74 + 30; }
+  pose() { const g = this.w > 900; this.g = g; this.x0 = g ? this.w * .46 : 0; this.larg = this.w - this.x0; this.my = g ? this.h * .6 : this.libre * .74 + 24; }
   peint(dt) {
     const { x, w, t, my, x0, larg } = this, S = Array.from({ length: 8 }, () => []); this.att -= dt; if (this.att < 0) { this.att = 1.9; this.L.push([x0 + larg * (.2 + .6 * this.r()), my, 0]); }
     for (const p of this.N) { if (!calme) p[1] += dt * .27 * p[2]; const v = p[1], X = x0 + (p[0] + .012 * Math.sin(t * 1.4 + p[3] * 9)) * larg, Y = v * my; if (v >= 1) { p[1] = v - 1 - .1 * p[3]; p[0] = this.r(); } const pres = borne((v - .86) / .14), a = borne(v / .16) * (1 - pres); if (a > .02 && Y > -5) S[Math.round(a * 7)].push(X, Y + pres * 3, .9 + p[2]); }

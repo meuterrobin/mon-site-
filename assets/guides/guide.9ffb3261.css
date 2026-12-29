@@ -104,9 +104,20 @@ canvas[tabindex]{cursor:pointer}
 .pratique img{display:block;width:100%;height:auto;border-radius:18px;margin-top:1.8rem}
 .pratique .petit{margin-top:.8rem!important}
 .fin{padding-top:4.4rem;padding-bottom:4.6rem}
-.fin ul{margin:1.5rem 0 1.7rem;border-top:1px solid var(--trait)}
-.fin li{padding:1.05rem 0;border-bottom:1px solid var(--trait);font:430 1.4rem/1.26 var(--serif);letter-spacing:-.01em;color:var(--mousse);text-wrap:balance}
-.fin a{color:var(--sapin);font-weight:600}
+.questions{margin-top:1.4rem;border-top:1px solid var(--trait)}
+.questions button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:64px;padding:.95rem 0;border-bottom:1px solid var(--trait);text-align:left;font:430 1.4rem/1.24 var(--serif);letter-spacing:-.01em;color:var(--sapin);transition:color .25s,opacity .25s}
+.questions button::after{content:"";flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.6px var(--mousse);transition:background .2s,box-shadow .2s}
+.questions button[aria-pressed=true]::after{background:var(--mousse) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7.5 13.4l3.8 3.8 7.4-8.2' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:none}
+.questions.choisi button[aria-pressed=false]{opacity:.5}
+.vers{margin:1.6rem calc(var(--marge)*-1) 0;padding:1.7rem var(--marge) 1.8rem;background:var(--sapin);color:#F3F1E6}
+.moi{display:flex;align-items:center;gap:1rem}
+.moi img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+.moi p{font-size:1rem;line-height:1.4;color:#C9D9CD}
+.moi b{display:block;font:430 1.3rem/1.2 var(--serif);color:#F6F3E8}
+.vers h3{margin-top:1.3rem;font-size:1.75rem;color:var(--or)}
+.vers h3+p{margin-top:.55rem}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:1.25rem;padding:0 1.5rem;border-radius:15px;background:var(--or);color:#14281F!important;font-weight:650;font-size:1.12rem;text-decoration:none}
+.vers .petit{margin-top:.9rem;text-align:center}
 .pied{border-top:1px solid var(--trait);padding:1.5rem var(--marge) calc(1.7rem + env(safe-area-inset-bottom));font-size:.97rem;color:var(--second)}
 .pied div{max-width:calc(37rem - 44px);margin:0 auto;display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;align-items:center}
 .pied a{display:inline-flex;align-items:center;min-height:40px}
@@ -127,6 +138,21 @@ canvas[tabindex]{cursor:pointer}
   .partie{padding-top:6.2rem}
   .retenir{font-size:1.6rem}.question{font-size:1.75rem}
   .pied div{max-width:calc(44rem - 80px)}
+  .vers{border-radius:26px;margin-inline:-40px}
+  .btn{display:inline-flex}
+  .vers .petit{text-align:left}
 }
 @media (max-height:640px) and (max-width:979px){h1{font-size:2.35rem}.promesse{font-size:1.05rem}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* un curseur à glisser */
+.glisse{display:block;margin-top:1.1rem}
+.glisse span{display:flex;justify-content:space-between;gap:1rem;font-size:1rem}
+.glisse input{appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.glisse input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--or) var(--v,50%),rgba(220,232,222,.26) var(--v,50%))}
+.glisse input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--or) var(--v,50%),rgba(220,232,222,.26) var(--v,50%))}
+.glisse input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#FFF8E6;box-shadow:0 0 0 5px rgba(240,217,160,.28)}
+.glisse input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#FFF8E6;box-shadow:0 0 0 5px rgba(240,217,160,.28)}
+.jour .glisse input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--mousse) var(--v,50%),var(--trait) var(--v,50%))}
+.jour .glisse input::-moz-range-track{background:linear-gradient(90deg,var(--mousse) var(--v,50%),var(--trait) var(--v,50%))}
+.jour .glisse input::-webkit-slider-thumb{background:var(--sapin);box-shadow:0 0 0 5px rgba(63,110,83,.2)}
+.jour .glisse input::-moz-range-thumb{background:var(--sapin);box-shadow:0 0 0 5px rgba(63,110,83,.2)}

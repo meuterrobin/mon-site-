@@ -47,6 +47,7 @@ function monte(f) {
   const nom = f.dataset.schema, c = $('canvas', f), o = SCHEMAS[nom] ? new SCHEMAS[nom](c, f) : null, B = $$('.choix button', f), T = $$('.dit > *', f);
   const choisit = (k, main) => { B.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); T.forEach(p => { const oui = p.dataset.k === k; p.classList.toggle('la', oui); p.setAttribute('aria-hidden', !oui); }); if (o && o.choisit) o.choisit(k, main); if (o && o.redessine) o.redessine(); };
   B.forEach(b => b.addEventListener('click', () => choisit(b.dataset.k, true))); if (B.length) choisit((B.find(b => b.getAttribute('aria-pressed') === 'true') || B[0]).dataset.k, false);
+  const R = $('input[type=range]', f); if (R) { const lu = () => { R.style.setProperty('--v', (R.value - R.min) / (R.max - R.min) * 100 + '%'); if (o && o.regle) o.regle(+R.value); if (o && o.redessine) o.redessine(); }; R.addEventListener('input', lu); lu(); }
   f.schema = o; if (o) o.choix = choisit; return o;
 }
 
@@ -190,6 +191,93 @@ class Vague extends Toile {
   }
 }
 SCHEMAS.vague = Vague;
+
+/* ---------- la mer d'énergie : des points portés par la houle ---------- */
+class Mer extends Toile {
+  constructor(c, f) {
+    super(c); this.k = this.but = .55; this.ronds = []; const zone = c.closest('.ouverture') || c, r = alea(11); this.P = [];
+    for (let j = 0; j < 46; j++) { const z = 1.25 * Math.pow(13, j / 45), n = Math.round(entre(30, 74, j / 45)); for (let i = 0; i < n; i++) this.P.push([(i + (j % 2) * .5 + (r() - .5) * .5) / n - .5, z * (1 + (r() - .5) * .05), r() * TAU]); }
+    zone.addEventListener('pointerdown', e => { const b = c.getBoundingClientRect(), X = e.clientX - b.left, Y = e.clientY - b.top, z = this.haut * this.f / Math.max(8, Y - this.hz); if (z > .8 && z < 14) { this.ronds.push([(X - this.cx) * z / this.f, z, this.t]); if (this.ronds.length > 5) this.ronds.shift(); } });
+  }
+  pose() { const large = this.w > 900 && this.c.closest('.ouverture'); this.large = large; this.hz = large ? this.h * .36 : this.c.closest('.ouverture') ? (this.h - 392) * .62 + 30 : this.h * .16; this.cx = this.w * (large ? .72 : .5); this.f = Math.min(this.h * .62, 620); this.haut = 1.18; }
+  y(X, z) {
+    const t = this.t, k = this.k; let y = .20 * Math.sin(X * 1.5 + t * .9) * Math.cos(z * .9 - t * .75) + .13 * Math.sin(X * 2.6 - z * 1.5 + t * 1.25) + .07 * (1.5 - k) * Math.sin(X * 5.2 + z * 3.4 - t * 2.1);
+    for (const [a, b, d] of this.ronds) { const age = t - d, q = Math.hypot(X - a, z - b) - age * 1.7; y += .3 * Math.exp(-age * .9) * Math.exp(-q * q * 9) * Math.min(1, age * 5); } return y * entre(.75, 1.15, k);
+  }
+  peint(dt) {
+    vers(this, 'k', this.but, 1.4, dt); this.ronds = this.ronds.filter(r => this.t - r[2] < 5); const { x, w, h, f, cx, hz, haut, k } = this, N = 18, S = Array.from({ length: N }, () => []), zt = 3.1;
+    const yt = this.y(0, zt) + .1, tx = cx, ty = hz + (haut - yt) * f / zt; x.globalCompositeOperation = 'lighter'; if (!this.sansToi) { lumiere(x, tx, ty, f * .3, .34 + .1 * Math.sin(this.t * 1.5)); lumiere(x, tx, ty, f * .075, 1); } x.globalCompositeOperation = 'source-over';
+    for (const [u, z, a] of this.P) {
+      const X = u * (w * 1.16) * z / f + (u * w - 0) * 0 + (w / 2 - cx) * z / f, y = this.y(X, z), sx = cx + X * f / z, sy = hz + (haut - y) * f / z; if (sy > h + 4 || sx < -4 || sx > w + 4) continue;
+      const loin = borne((z - 1.25) / 13), d = Math.hypot(X, (z - zt) * .8), v = borne((y + .16) / .5), l = borne(v * v * .85 + .9 * Math.exp(-d * d * .85) + .1 * Math.sin(this.t * 2 + a)); if (this.large && sx < w * .5 && (a / TAU) > (sx / w - .36) / .14) continue; S[Math.round(borne(l) * (N - 1))].push(sx, sy, entre(1.7, .6, Math.pow(loin, .45)) * (.75 + .6 * v), 0);
+    }
+    S.forEach((l, n) => { if (!l.length) return; const v = n / (N - 1); x.fillStyle = rgba(mele(TON.point, TON.lum, doux(v * 1.15)), entre(.24, 1, v)); x.beginPath(); for (let i = 0; i < l.length; i += 4) { const r = l[i + 2]; x.moveTo(l[i] + r, l[i + 1]); x.arc(l[i], l[i + 1], r, 0, TAU); } x.fill(); });
+    if (!this.sansToi) { x.fillStyle = '#FFF9EA'; x.beginPath(); x.arc(tx, ty, 4.2, 0, TAU); x.fill(); }
+  }
+}
+SCHEMAS.mer = Mer;
+
+/* ---------- trois rythmes, dispersés puis accordés ---------- */
+class Rythmes extends Toile {
+  constructor(c) { super(c); this.k = this.but = 0; }
+  choisit(k) { this.but = k === 'accorde' ? 1 : 0; }
+  peint(dt) {
+    vers(this, 'k', this.but, 1.7, dt); const { x, w, h, k } = this, t = this.t, B = 6.6, rang = h / 3, om = TAU / B, D = w / 340 * 8.4, g = TON.trait, coul = mele(TON.chaud[0], TON.lum, k), T = i => t - D + D * i / w;
+    const phi = s => om * s + (1 - k) * (1.1 * Math.sin(s * .83) + .7 * Math.sin(s * 1.9 + 2)), souffle = s => entre(.42 + .2 * Math.sin(s * .7), 1, k) * Math.sin(phi(s)), batt = s => s * entre(1.55, 1.05, k) + k * .3 * Math.sin(om * s - .5) + (1 - k) * (.28 * Math.sin(s * 1.37) + .17 * Math.sin(s * 3.1 + 1));
+    const pic = (p, c, l, a) => a * Math.exp(-(((p - c) / l) ** 2)), coeur = s => { const p = ((batt(s) % 1) + 1) % 1; return pic(p, .24, .035, .13) - pic(p, .44, .013, .2) + pic(p, .475, .016, 1) - pic(p, .51, .014, .28) + pic(p, .74, .055, .2); };
+    const tete = s => entre(.34 * Math.sin(s * 21) + .3 * Math.sin(s * 33.7 + 1) + .22 * Math.sin(s * 47.3) + .2 * Math.sin(s * 12.9 + 2), (.36 + .3 * (1 + Math.sin(om * s)) / 2) * 1.35 * Math.sin(om * 10 * s), doux(k));
+    if (k > .3) { for (let n = Math.floor(T(0) / B); n < T(w) / B + 1; n++) { const s = (n + .25) * B, i = (s - T(0)) / D * w; if (i < 0 || i > w) continue; const G = x.createLinearGradient(0, 0, 0, h); G.addColorStop(0, rgba(TON.lum, 0)); G.addColorStop(.5, rgba(TON.lum, .34 * doux((k - .3) / .6))); G.addColorStop(1, rgba(TON.lum, 0)); x.fillStyle = G; x.fillRect(i - 14, 0, 28, h); } }
+    [[tete, .3], [coeur, .62], [souffle, .33]].forEach(([fn, A], r) => {
+      const y0 = rang * (r + (r === 1 ? .74 : .6)); x.beginPath(); for (let i = 0; i <= w; i += 1.5) x.lineTo(i, y0 - fn(T(i)) * rang * A); const G = x.createLinearGradient(0, 0, w, 0); G.addColorStop(0, rgba(coul, 0)); G.addColorStop(.22, rgba(coul, .95)); G.addColorStop(1, rgba(coul, 1)); x.strokeStyle = G; x.lineWidth = r === 2 ? 2.8 : 2; x.lineJoin = 'round'; x.stroke();
+      const e = y0 - fn(T(w - 3)) * rang * A; lumiere(x, w - 3, e, 13, .7 * k + .2);
+    });
+  }
+}
+SCHEMAS.rythmes = Rythmes;
+
+/* ---------- la radio : la chaîne change le son, l'émotion règle le volume ---------- */
+class Radio extends Toile {
+  constructor(c) { super(c); this.k = this.but = 0; this.v = this.vol = .5; this.ph = 0; }
+  choisit(k) { this.but = k === 'abondance' ? 1 : 0; }
+  regle(v) { this.vol = v / 100; }
+  peint(dt) {
+    vers(this, 'k', this.but, 2.6, dt); vers(this, 'v', this.vol, 7, dt); const { x, w, h, k, v } = this; if (!calme) this.ph += dt * entre(1.3, 5.6, k); const n = entre(1.7, 8.2, k) * Math.max(1, w / 520), A = h * entre(.05, .42, v), c = mele(TON.chaud[0], TON.lum, k), m = h / 2;
+    for (let j = 3; j >= 0; j--) {
+      x.beginPath(); for (let i = 0; i <= w; i += 2) { const u = i / w, y = m + A * (1 - j * .2) * Math.pow(Math.sin(Math.PI * u), .8) * Math.sin(u * TAU * n - this.ph + j * .34) * (.7 + .3 * Math.sin(u * 8 - this.ph * .28 + j)); x.lineTo(i, y); }
+      x.strokeStyle = rgba(c, j ? .3 - j * .07 : 1); x.lineWidth = j ? 1.4 : 2.8; x.lineJoin = 'round'; if (!j) { x.save(); x.globalAlpha = .16 + .2 * v; x.lineWidth = 11; x.stroke(); x.restore(); } x.stroke();
+    }
+  }
+}
+SCHEMAS.radio = Radio;
+
+/* ---------- les horloges : qui donne le rythme ? ---------- */
+class Horloges extends Toile {
+  constructor(c) { super(c); this.mode = 0; this.age = 0; this.m = 0; }
+  choisit(k, main) { this.mode = k === 'toi' ? 1 : 0; if (main) this.age = 0; }
+  peint(dt) {
+    this.age += calme ? 9 : dt; vers(this, 'm', this.mode, 2.2, dt); const { x, w, h, t, m } = this, n = w < 560 ? 5 : 7, c = (n - 1) / 2, L = h * .74, y0 = 12, pas = Math.min((w - 2 * (L * .33 + 18)) / (n - 1), L * .82), D = [2.3, -1.6, 1.2, -2.1, 1.8, -1.1, 2.7], d = Math.exp(-Math.max(0, this.age - .5) * .55), s = 1 - d, chef = this.mode ? c : 0;
+    x.strokeStyle = rgba(TON.trait, .45); x.lineWidth = 2; x.beginPath(); x.moveTo(w / 2 - pas * c - 30, y0); x.lineTo(w / 2 + pas * c + 30, y0); x.stroke();
+    const tempo = this.mode ? 2.3 : 3.7, dur = th => this.mode ? th : th + .09 * Math.sin(t * 13);
+    for (let i = 0; i < n; i++) {
+      const lui = i === chef, moi = i === c, th = (lui ? .33 : .24 + .08 * s) * Math.sin(t * tempo + (lui ? 0 : D[i] * d)) * (1) + (this.mode ? 0 : .02 * Math.sin(t * 11 + i)), X0 = w / 2 + (i - c) * pas, X = X0 + L * Math.sin(th), Y = y0 + L * Math.cos(th), k = lui ? 1 : s * .8, base = moi ? TON.lum : TON.point, but = this.mode ? TON.lum : TON.chaud[0], C = mele(base, but, moi && !this.mode ? s : k);
+      x.strokeStyle = rgba(C, lui || moi ? .95 : .55); x.lineWidth = lui || moi ? 2.2 : 1.5; x.beginPath(); x.moveTo(X0, y0); x.lineTo(X, Y); x.stroke(); if (k > .45) lumiere(x, X, Y, lui ? 38 : 26, lui ? .9 : (k - .4) * .9, this.mode ? LUM : BRAISE);
+      x.fillStyle = rgba(mele(C, [255, 250, 236], lui ? .45 : .12)); x.beginPath(); x.arc(X, Y, lui ? 10 : moi ? 9 : 7, 0, TAU); x.fill();
+      if (moi) { x.strokeStyle = rgba(TON.lum, .95); x.lineWidth = 1.6; x.beginPath(); x.arc(X, Y, 14, 0, TAU); x.stroke(); }
+    }
+  }
+}
+SCHEMAS.horloges = Horloges;
+
+/* ---------------------------------------------------------------- la fin du guide : une question, puis un moment */
+const mailConnu = () => ESSAI ? '' : memoire.lit(SITE + '-mail');
+function avance(etape, question) { const mail = mailConnu(); if (!mail) return; try { fetch(ENVOI, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, etape, question }) }).catch(() => {}); } catch (e) {} }
+(() => {
+  const Q = $$('.questions button'), V = $('#vers'), A = $('#appel'); let choisie = '';
+  const adresse = q => { const u = new URL(A.dataset.lien), mail = mailConnu(), mot = lien.get('mot'); if (mot) u.searchParams.set('utm_term', mot.slice(0, 30)); if (mail) u.searchParams.set('email', mail); u.searchParams.set('a1', `${document.title.split(' | ')[0]}. La question qui me reste en tête, « ${q} »`); return u.href; };
+  Q.forEach(b => b.addEventListener('click', () => { const neuve = choisie !== (choisie = b.textContent.trim()); Q.forEach(x => x.setAttribute('aria-pressed', x === b)); $('.questions').classList.add('choisi'); V.hidden = false; A.href = adresse(choisie); if (neuve) avance('question', choisie); setTimeout(() => V.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' }), 60); }));
+  A.addEventListener('click', () => avance('appel', choisie));
+})();
+
 /* ---------------------------------------------------------------- tout démarre ici */
 $$('[data-schema]').forEach(monte);
 const connu = memoire.lit(SITE + '-mail'); if (connu && !ESSAI) F.adresse.value = connu;

@@ -619,6 +619,7 @@ function idee(t, e) {
   if (Pv > 1.28 && Pv < 2.42) { const vient = doux(borne((Pv - 1.3) / .22)), dedans = doux(borne((Pv - 1.8) / .22)), [cx, cy] = A.point(0, .67); x = entre(entre(bord, cote, vient), cx, dedans); y = entre(y0 + (calme ? 0 : 4 * Math.sin(t * .8)), cy, dedans) - Math.sin(Math.PI * dedans) * T * .05; k = dedans; o = pas(1.32, 1.43, Pv) * (1 - pas(2.29, 2.4, Pv)); }
   else if (Pv > 2.74 && Pv < 3.32) { [x, y] = A.point(0, .62); c1 = pas(2.8, 2.93, Pv) * (1 - pas(3.18, 3.3, Pv)); } /* la peur qui se cache derrière */
   else if (Pv > 8.02) { const c = calme ? .3 : (t * .125) % 1; x = entre(W / 2 - Math.min(T * .95, W / 2 + A1.l / 2), W / 2 + Math.min(T * .95, W / 2 + A1.l / 2), c); y = y0 + T * .035 * Math.sin(c * 11); o = pas(8.02, 8.16, Pv) * pas(0, .14, c) * (1 - pas(.86, 1, c)); }
+  if (T < 118) o = c1 = 0;
   [[A1, o * (1 - pas(.35, .75, k))], [B1, o * pas(.45, .85, k)], [C1, c1]].forEach(([b, v]) => { if (v > .004) b.m.style.transform = `translate3d(${(x - b.l / 2).toFixed(1)}px,${(y - b.h / 2).toFixed(1)}px,0) scale(${(.86 + .14 * v).toFixed(3)})`; if (v !== b.vu) { b.vu = v; b.m.style.opacity = v.toFixed(3); } });
 }
 
@@ -639,7 +640,7 @@ function image(ms) {
   if (tactile && !prise && Pa !== null) force = borne(force + borne((P - Pa) * .85, -.09, .09), -1, 1); Pa = P;
   const e = lis(Math.max(0, Pv)), enJeu = Pv >= 4.12 && Pv < 4.82; lumiere += (lumiereBut - lumiere) * (1 - Math.exp(-dt * .9));
   if (lumiere > .003) { const k = lumiere * (1 - pas(.5, 1, Pv)); e.pelote *= 1 - .9 * k; e.vif = Math.max(e.vif, .9 * k); e.seve = Math.max(e.seve, k * .9); e.pens *= 1 - k; }
-  if (Pv < .4 && e.T < 118) e.pens = 0; if (e.T < 170) e.gains = 0;
+  if (e.T < 118) e.pens = 0; /* arbre trop petit, téléphone couché : pas de pensées, elles se marcheraient dessus */ if (e.T < 170) e.gains = 0;
   if (enJeu) { e.fouillis = entre(.75, 1.1, borne((jeu.n - 3) / 8)); e.pelote = jeu.etat === 3 ? entre(.12, .6, borne(jeu.n / 9)) : entre(.55, 1, borne((jeu.n - 4) / 7)); e.vif = jeu.etat === 3 ? .5 * (1 - borne(jeu.n / 10)) : 0; e.pv = e.pelote; const c = 1 - Math.exp(-dt * 2.2); jeu.pl = entre(jeu.pl ?? e.pelote, e.pelote, c); jeu.fo = entre(jeu.fo ?? e.fouillis, e.fouillis, c); jeu.vi = entre(jeu.vi ?? 0, e.vif, c); e.pelote = jeu.pl; e.fouillis = jeu.fo; e.vif = jeu.vi; } else { jeu.pl = e.pelote; jeu.fo = e.fouillis; jeu.vi = 0; }
   const sol = e.sol + Math.min(0, rf.bottom - H); e.sol = sol;
   if (A) {

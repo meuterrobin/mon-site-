@@ -164,6 +164,7 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
   .recit{margin-top:0}
   .guides ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(36px,5vw,72px)}
 }
+@media (min-width:1400px) and (min-height:850px){html{font-size:119%}.cadre,footer{max-width:58rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.invite::after{animation:none}*{transition-duration:.01s!important}}
 .ins{white-space:nowrap}
 </style>
@@ -555,7 +556,7 @@ function image(ms) {
   const P = -rf.top / H; if (Pv < -8 || calme || Math.abs(P - Pv) > 1.6) Pv = P; else Pv += (P - Pv) * (1 - Math.exp(-dt * 11));
   const e = lis(Math.max(0, Pv)), enJeu = Pv >= 2.42 && Pv < 3.14; lumiere += (lumiereBut - lumiere) * (1 - Math.exp(-dt * .9));
   if (lumiere > .003) { const k = lumiere * (1 - pas(.5, 1, Pv)); e.pelote *= 1 - .9 * k; e.vif = Math.max(e.vif, .9 * k); e.seve = Math.max(e.seve, k * .9); e.pens *= 1 - k; }
-  if (Pv < .4 && e.T < 150) e.pens = 0;
+  if (Pv < .4 && e.T < 150) e.pens = 0; if (e.T < 170) e.gains = 0;
   if (enJeu) { e.fouillis = entre(.75, 1.1, borne((jeu.n - 3) / 8)); e.pelote = jeu.etat === 3 ? entre(.12, .6, borne(jeu.n / 9)) : entre(.55, 1, borne((jeu.n - 4) / 7)); e.vif = jeu.etat === 3 ? .5 * (1 - borne(jeu.n / 10)) : 0; e.pv = e.pelote; const c = 1 - Math.exp(-dt * 2.2); jeu.pl = entre(jeu.pl ?? e.pelote, e.pelote, c); jeu.fo = entre(jeu.fo ?? e.fouillis, e.fouillis, c); jeu.vi = entre(jeu.vi ?? 0, e.vif, c); e.pelote = jeu.pl; e.fouillis = jeu.fo; e.vif = jeu.vi; } else { jeu.pl = e.pelote; jeu.fo = e.fouillis; jeu.vi = 0; }
   const sol = e.sol + Math.min(0, rf.bottom - H); e.sol = sol;
   if (A) {

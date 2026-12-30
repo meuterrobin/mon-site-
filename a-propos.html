@@ -118,6 +118,10 @@
 .ic-foot-legal a:hover{color:#14362B}
 @media (min-width:860px){.ic-foot-in{flex-direction:row;flex-wrap:wrap;justify-content:space-between;text-align:left}.ic-foot-legal{flex-basis:100%;padding-top:18px;border-top:1px solid #ebe8e2}}
 </style></footer><div class="tweaks-panel"><h4>Tweaks</h4><div class="tweaks-row"><label>Page</label><div class="opt-btns"><button class="">Accueil</button><button class="">Test</button><button class="">Guide</button><button class="active">À propos</button><button class="">Formations</button></div></div><div class="tweaks-row"><label>Teinte du fond</label><div class="opt-btns"><button class="">apple</button><button class="">warm</button><button class="active">cool</button><button class="">neutral</button></div></div></div></div></div>
+<script>
+/* ces pages ont une nouvelle version : on les ouvre, au lieu de l'ancienne gardée dans l'application */
+(()=>{const neuf=/^\/(test(\/[^/]*)?|mentions-legales)?\/?$/;for(const n of ['pushState','replaceState']){const f=history[n];history[n]=function(s,t,u){try{const a=u==null?null:new URL(u,location.href);if(a&&a.origin===location.origin&&a.pathname!==location.pathname&&neuf.test(a.pathname)){document.documentElement.style.visibility='hidden';location.assign(a.href);return}}catch(e){}return f.apply(this,arguments)}}addEventListener('pageshow',e=>{if(e.persisted)location.reload()})})();
+</script>
 <script src="/assets/react-18.3.1.min.js"></script>
 <script src="/assets/react-dom-18.3.1.min.js"></script>
 <script src="/assets/app.0fe54b6b.js"></script>

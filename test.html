@@ -171,6 +171,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem}footer nav a{line-height
 footer p{margin-top:.5rem;font-size:.88rem;line-height:1.45}
 .ins{white-space:nowrap}
 .sans3d .scene::before{content:"";position:absolute;inset:66px 0 auto;height:26%;background:url(/assets/accueil/logo.svg) center/contain no-repeat}
+/* sans 3D, les étiquettes n'ont pas d'arbre où se poser, les cinq piliers sont détaillés plus bas */
+.sans3d .zones{display:none}.sans3d.fini .scene::before{height:auto;bottom:18px}
 @media (max-height:640px){.conseil{margin-bottom:.1rem}.reponses{gap:6px;margin-top:.5rem}.reponses button{min-height:41px;font-size:1rem}.scene{min-height:520px}}
 @media (min-width:760px){
   body{font-size:1.15rem}:root{--marge:32px}

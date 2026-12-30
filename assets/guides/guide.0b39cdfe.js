@@ -56,12 +56,28 @@ function monte(f) {
 }
 
 /* ---------- l'adresse mail ouvre le guide ---------- */
-const GUIDE = document.body.dataset.guide, SITE = document.documentElement.dataset.site, ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
+const GUIDE = document.body.dataset.guide, PAGE = GUIDE, SITE = document.documentElement.dataset.site, ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
 const lien = new URLSearchParams(location.search), ESSAI = lien.has('essai'); /* avec ?essai dans l'adresse, la page se referme à chaque visite */
 const memoire = { lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, ecrit(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+/* on compte les passages par jour, sans cookie et sans rien garder sur la personne. ?moi une fois dans l'adresse, et ce navigateur ne compte plus */
+const COMPTEUR = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-visites', dejaCompte = new Set(); if (lien.has('moi')) memoire.ecrit(SITE + '-moi', '1');
+const muet = ESSAI || navigator.webdriver || !!memoire.lit(SITE + '-moi') || ((performance.getEntriesByType('navigation')[0] || {}).type || 'navigate') !== 'navigate';
+const origine = (() => {
+  const l = k => (lien.get(k) || '').toLowerCase(), c = l('de') + ' ' + l('utm_content') + ' ' + l('utm_medium'), s = l('utm_source'), r = document.referrer; if (location.hash === '#lire') return 'accueil';
+  for (const k of ['bio', 'story', 'video', 'mail', 'partage', 'youtube', 'tiktok', 'facebook']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
+  if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
+})();
+function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { navigator.sendBeacon ? navigator.sendBeacon(COMPTEUR, t) : fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true }).catch(() => {}); } catch (e) {} }
+setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
 const F = $('#formulaire'), etat = $('#etat'), bouton = $('button[type=submit]', F); let ratees = 0, garde = '';
+/* la case des cinq mails : le prénom apparaît quand on la coche, et les cinq points s'allument une fois l'adresse valable */
+const heureIci = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(), phrase = e => e.textContent.replace(/\s+/g, ' ').trim(), jourMeme = () => new Date().toDateString();
+const offre = $('#offre'); function bascule() { if (offre) offre.classList.toggle('oui', F.suite.checked); }
+function appelle() { if (!offre || offre.vue || F.suite.checked) return; offre.vue = true; offre.classList.add('appelle'); setTimeout(() => offre.classList.remove('appelle'), 1700); }
+const lesMails = () => F.suite.checked ? { accord: true, accord_texte: phrase($('.case', F)), prenom: F.prenom ? F.prenom.value.trim() : '', fuseau: heureIci } : { accord: false, fuseau: heureIci };
+if (offre) F.suite.addEventListener('change', bascule);
 function ouvre(anime) {
-  document.body.classList.add('ouvert'); F.hidden = true; $('#guide').hidden = false; $('#entrer').hidden = false; document.dispatchEvent(new CustomEvent('ouvert', { detail: anime })); marche(); suitLecture();
+  document.body.classList.add('ouvert'); compte('ouvert'); F.hidden = true; $('#guide').hidden = false; $('#entrer').hidden = false; document.dispatchEvent(new CustomEvent('ouvert', { detail: anime })); marche(); suitLecture();
   if (anime) { document.activeElement && document.activeElement.blur(); setTimeout(() => $('#guide').scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }), calme ? 0 : 950); }
 }
 /* une faute de frappe dans gmail.com ou hotmail.com : on propose la bonne adresse, sans l'imposer */
@@ -80,24 +96,24 @@ async function envoie() {
   if (bon) { garde = mail; dit(`Tu voulais dire ${bon}\u00a0? `); const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Oui, corriger'; b.addEventListener('click', () => { F.adresse.value = bon; envoie(); }); etat.append(b); return; }
   bouton.disabled = true; dit('Un instant…'); let r = null, j = null;
   try {
-    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, accord: F.suite.checked, accord_texte: $('.case span', F).textContent.trim(),
+    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, ...lesMails(),
       mot: lien.get('mot') || '', plateforme: lien.get('plateforme') || '', video: lien.get('video') || '', site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) }); /* ?essai avec une adresse @exemple.com : tout le trajet, sans rien enregistrer */
     j = await r.json();
   } catch (e) { /* pas de réseau */ }
   bouton.disabled = false;
-  if (r && r.ok && j && j.ok) { dit(''); if (!ESSAI) { memoire.ecrit(GUIDE, '1'); memoire.ecrit(SITE + '-mail', mail); } ouvre(true); return; }
+  if (r && r.ok && j && j.ok) { dit(''); if (!ESSAI) { memoire.ecrit(GUIDE, '1'); memoire.ecrit(SITE + '-mail', mail); if (F.suite.checked) memoire.ecrit(SITE + '-suite', jourMeme()); } ouvre(true); return; }
   if (r && r.status === 422) { dit(j && j.message || FAUTE); F.adresse.focus(); return; }
   if (!ESSAI && ++ratees > 1) { ouvre(true); return; } /* si le service est en panne, on ne retient pas la personne plus de deux fois */
   dit(j && j.message || "Ça n’a pas marché. Réessaie dans un instant.");
 }
-F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); F.adresse.addEventListener('input', () => dit(''));
+F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); F.adresse.addEventListener('input', () => { dit(''); if (/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(F.adresse.value.trim())) appelle(); });
 
 /* ---------- où on en est dans la lecture ---------- */
 let lecture = false;
 function suitLecture() {
-  if (lecture) return; lecture = true; const P = $$('.partie'), ou = $('#ou'), fil = $('#fil'), L = $$('.plan a'), H = $('.haut'), O = $('.ouverture');
+  if (lecture) return; lecture = true; const P = $$('.partie'), ou = $('#ou'), fil = $('#fil'), L = $$('.plan a'), H = $('.haut'), O = $('.ouverture'), Z = $('#fin');
   const lit = () => {
-    const y = innerHeight * .42; let i = -1; P.forEach((p, k) => { if (p.getBoundingClientRect().top < y) i = k; });
+    const y = innerHeight * .42; let i = -1; P.forEach((p, k) => { if (p.getBoundingClientRect().top < y) i = k; }); if (i >= 0) compte('partie' + (i + 1)); if (Z && Z.getBoundingClientRect().top < innerHeight * .8) compte('fin');
     const g = $('#guide').getBoundingClientRect(), k = borne((y - g.top) / Math.max(1, g.height - innerHeight * .5)); fil.style.transform = `scaleX(${k})`;
     H.classList.toggle('clair', O.getBoundingClientRect().bottom < 62); ou.textContent = i < 0 ? '' : `Partie ${i + 1} sur ${P.length}`; L.forEach((a, n) => a.classList.toggle('ici', n === i));
   };
@@ -518,7 +534,7 @@ SCHEMAS.cernes = Cernes;
 
 /* ---------------------------------------------------------------- la fin du guide : une question, puis un moment */
 const mailConnu = () => ESSAI ? '' : memoire.lit(SITE + '-mail');
-function avance(etape, question) { const mail = mailConnu(); if (!mail) return; try { fetch(ENVOI, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, etape, question }) }).catch(() => {}); } catch (e) {} }
+function avance(etape, question) { compte(etape); const mail = mailConnu(); if (!mail) return; try { fetch(ENVOI, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, etape, question }) }).catch(() => {}); } catch (e) {} }
 (() => {
   const Q = $$('.questions button'), V = $('#vers'), A = $('#appel'); let choisie = '';
   const adresse = q => { const u = new URL(A.dataset.lien), mail = mailConnu(), mot = lien.get('mot'); if (mot) u.searchParams.set('utm_term', mot.slice(0, 30)); if (mail) u.searchParams.set('email', mail); u.searchParams.set('a1', `${document.title.split(' | ')[0]}. La question qui me reste en tête, « ${q} »`); return u.href; };
@@ -526,9 +542,35 @@ function avance(etape, question) { const mail = mailConnu(); if (!mail) return; 
   A.addEventListener('click', () => avance('appel', choisie));
 })();
 
+/* la personne vient d'un message privé ou d'un mail : elle n'a qu'à y répondre */
+{ const E = $('#ecrire'), ou = lien.get('mot') ? 'mon message privé' : lien.get('de') === 'mail' ? 'mon mail' : ''; if (E && ou) E.textContent = `Tu préfères écrire\u00a0? Réponds simplement à ${ou}.`; }
+/* ceux qui n'avaient pas coché la case peuvent demander les cinq mails une fois le guide lu. Ceux qui l'ont cochée aujourd'hui voient quand le premier arrive */
+const relance = $('#relance'), demain = $('#demain');
+function lesCinq() {
+  if (!relance) return; const quand = memoire.lit(SITE + '-suite'), mail = ESSAI ? '' : memoire.lit(SITE + '-mail'), choisi = ESSAI ? F.suite.checked : !!quand;
+  relance.hidden = choisi || !(mail || ESSAI); demain.hidden = !(choisi && (ESSAI || quand === jourMeme())); if (!demain.hidden) demain.textContent = 'Demain à 7\u00a0h, tu reçois le premier des cinq mails.';
+}
+if (relance) {
+  document.addEventListener('ouvert', lesCinq); const M = $('#matins'), envoi = $('button', M);
+  M.addEventListener('submit', async e => {
+    e.preventDefault(); envoi.disabled = true; let j = null; const texte = phrase($('h3', relance)) + ' ' + phrase($('p', relance)) + ' ' + phrase($('.petit', relance));
+    if (ESSAI) j = { ok: true }; else try { j = await (await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail: memoire.lit(SITE + '-mail'), etape: 'suite', accord_texte: texte.slice(0, 300), prenom: M.prenom.value.trim(), fuseau: heureIci }) })).json(); } catch (x) { /* pas de réseau */ }
+    envoi.disabled = false; if (!j || !j.ok) { demain.hidden = false; demain.textContent = 'Ça n’a pas marché. Réessaie dans un instant.'; return; }
+    if (!ESSAI) memoire.ecrit(SITE + '-suite', jourMeme()); relance.hidden = true; demain.hidden = false; demain.textContent = 'C’est noté. Le premier arrive demain à 7\u00a0h.'; demain.classList.add('neuf');
+  });
+}
+/* envoyer le guide à quelqu'un : le partage du téléphone, sinon le lien copié */
+const partage = $('#partage');
+if (partage) partage.addEventListener('click', async () => {
+  const url = location.origin + location.pathname + '?de=partage';
+  try { if (navigator.share) await navigator.share({ title: document.title.split(' | ')[0], text: 'J’ai pensé à toi en lisant ça.', url }); else { await navigator.clipboard.writeText(url); partage.textContent = 'Lien copié'; } } catch (e) { if (!e || e.name !== 'AbortError') partage.textContent = url.replace('https://', ''); }
+});
+
 /* ---------------------------------------------------------------- tout démarre ici */
 $$('[data-schema]').forEach(monte);
 const connu = memoire.lit(SITE + '-mail'); if (connu && !ESSAI) F.adresse.value = connu;
-if (!ESSAI && memoire.lit(GUIDE)) ouvre(false);
+/* #lire : la personne vient de laisser son adresse sur la page d'accueil, elle entre directement */
+const entree = location.hash === '#lire'; if (entree) history.replaceState(null, '', location.pathname + location.search);
+if (entree || (!ESSAI && memoire.lit(GUIDE))) ouvre(entree);
 
 })();

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://innerclarity.io/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -19,5 +19,35 @@
     <loc>https://innerclarity.io/a-propos</loc>
     <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innerclarity.io/regulation</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://innerclarity.io/concentration</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://innerclarity.io/filtre</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://innerclarity.io/carte</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://innerclarity.io/habitudes</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://innerclarity.io/vibration</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

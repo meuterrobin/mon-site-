@@ -115,6 +115,29 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
 .case input:checked{border-color:var(--or);background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.6l4 4 8-9' fill='none' stroke='%231A1540' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
 .petit{padding-left:.35rem;font-size:1.05rem;line-height:1.4;color:#B7B1E2}
 .petit+.petit{margin-top:.6rem}
+/* les cinq mails : une carte à cocher, cinq points posés sur son bord, un par matin */
+.offre{position:relative;margin-top:1.05rem;border:1.5px solid rgba(143,132,218,.62);border-radius:21px;background:rgba(74,61,176,.2);transition:border-color .3s,background .3s}
+.offre .case{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:.3rem .75rem;min-height:0;margin:0;padding:.85rem 1rem .9rem}
+.offre .titre{grid-column:1/-1;font:600 1.5rem/1.15 var(--serif);letter-spacing:-.01em;color:var(--dore)}
+.offre .case input{margin-top:.12rem}
+.offre .case span{font-size:1.1rem;line-height:1.32;color:#DAD6F8}
+.perles{position:absolute;top:-6.5px;right:20px;display:flex;gap:9px;pointer-events:none}
+.perles i{width:12px;height:12px;border-radius:50%;background:#1A1649;box-shadow:inset 0 0 0 1.5px #8F84DA;transition:background .25s,box-shadow .25s}
+.perles i:nth-child(2){transition-delay:.08s}.perles i:nth-child(3){transition-delay:.16s}.perles i:nth-child(4){transition-delay:.24s}.perles i:nth-child(5){transition-delay:.32s}
+.offre.oui{border-color:var(--or);background:rgba(96,80,196,.3)}
+.oui .perles i{background:#F6DD9F;box-shadow:0 0 0 3px rgba(227,191,114,.22),0 0 11px 1px rgba(246,221,159,.6)}
+.offre .prenom{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility 0s .3s}
+.offre .prenom>div{min-height:0;overflow:hidden}
+.offre.oui .prenom{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s}
+.offre .prenom input,.relance input{display:block;width:calc(100% - 1.6rem);height:48px;margin:3px .8rem .85rem;padding:0 1.05rem;border:0;border-radius:999px;background:#F7F5FF;font:400 1.12rem/1.2 var(--sans);color:#1A1540;outline:0;appearance:none}
+.offre .prenom input::placeholder,.relance input::placeholder{color:#645E95;opacity:1}
+.offre .prenom input:focus,.relance input:focus{box-shadow:0 0 0 3px var(--or)}
+.offre.appelle{animation:appel 1.7s ease}
+.offre.appelle .perles i{animation:perle .75s ease both}.offre.appelle .perles i:nth-child(2){animation-delay:.16s}.offre.appelle .perles i:nth-child(3){animation-delay:.32s}.offre.appelle .perles i:nth-child(4){animation-delay:.48s}.offre.appelle .perles i:nth-child(5){animation-delay:.64s}
+@keyframes appel{35%{border-color:var(--or)}}
+@keyframes perle{45%{background:#F6DD9F;box-shadow:0 0 0 3px rgba(227,191,114,.22),0 0 11px 1px rgba(246,221,159,.6)}}
+@media (prefers-reduced-motion:reduce){.offre,.offre *{animation:none!important;transition:none!important}}
+.offre+*{margin-top:.8rem}.offre~.petit{margin-top:.8rem}
 .guide .btn.grand{margin-top:.4rem}
 
 /* ---------- science et spiritualité ---------- */
@@ -255,10 +278,14 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
   <form id="formulaire" novalidate>
     <div class="rang"><label class="hors" for="adresse">Ton adresse mail</label><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ton adresse mail" required aria-describedby="etat"><button type="submit">Lire le guide</button></div>
     <p class="etat" id="etat" role="status"></p>
-    <label class="case"><input type="checkbox" name="suite"><span>Je veux aussi tes prochains mails</span></label>
+    <div class="offre" id="offre">
+      <label class="case"><b class="titre">Et ce qui la fait baisser ?</b> <input type="checkbox" name="suite"><span>Je veux les 5 mails qui l’expliquent, un par matin, puis de tes nouvelles de temps en temps.</span></label>
+      <span class="perles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <div class="prenom"><div><input name="prenom" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="Ton prénom" aria-label="Ton prénom"></div></div>
+    </div>
     <p class="hors" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
-    <p class="petit">Gratuit, 4 minutes de lecture. Il s’ouvre ici et t’arrive aussi par mail. Sans la case, tu ne reçois rien d’autre. <button type="button" id="savoir" aria-expanded="false" aria-controls="donnees">En savoir plus</button></p>
-    <p class="petit" id="donnees" hidden>Ton adresse est gardée par Robin Meuter chez Supabase, en Europe, et c’est Resend qui envoie les mails. Avec la case, tu reçois aussi mes prochains mails, et tu arrêtes quand tu veux. Tu peux demander à la voir ou à l’effacer en m’écrivant à <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Le détail est dans les mentions légales, en bas de la page.</p>
+    <p class="petit">Gratuit, 4 minutes de lecture. Le guide t’arrive aussi par mail. <button type="button" id="savoir" aria-expanded="false" aria-controls="donnees">En savoir plus</button></p>
+    <p class="petit" id="donnees" hidden>Ton adresse est gardée par Robin Meuter chez Supabase, en Europe, et c’est Resend qui envoie les mails. Sans la case, tu reçois seulement le guide. Avec la case, tu reçois aussi les cinq mails, puis de temps en temps une idée, une pratique ou une invitation à travailler avec moi. Tu arrêtes quand tu veux. Tu peux demander à la voir ou à l’effacer en m’écrivant à <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Le détail est dans les mentions légales, en bas de la page.</p>
   </form>
   <a class="btn grand" id="reprendre" href="/vibration/#lire" hidden>Reprendre le guide</a>
 </section>
@@ -308,7 +335,7 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
   <nav aria-label="Liens du site"><a href="#guide">Le guide</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" id="voir-legal" aria-expanded="false" aria-controls="legal">Mentions légales</button></nav>
   <div class="legal" id="legal" hidden>
     <p>Ce site est édité par Robin Meuter, Pesche (Couvin), Belgique, numéro d’entreprise 0770.470.703. Contact <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Hébergement Hostinger International Ltd.</p>
-    <p>Quand tu laisses ton adresse mail pour lire le guide, elle est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le réseau d’où tu viens. Elle sert à t’envoyer ce guide. Si tu choisis une question à la fin du guide, elle est gardée aussi, pour préparer notre échange. Si tu coches la case, ton adresse sert aussi à t’envoyer mes prochains mails, et tu peux arrêter quand tu veux. Les mails partent par Resend, une société américaine, qui reçoit pour cela ton adresse et le texte du mail. Ton adresse est gardée jusqu’à ce que tu demandes de l’effacer. Ton navigateur la retient aussi, pour ne pas te la redemander. Les visites sont comptées par jour, sans cookie et sans rien garder qui permette de te reconnaître.</p>
+    <p>Quand tu laisses ton adresse mail pour lire le guide, elle est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le réseau d’où tu viens. Elle sert à t’envoyer ce guide. Si tu choisis une question à la fin du guide, elle est gardée aussi, pour préparer notre échange. Si tu demandes les cinq mails, ton adresse sert aussi à te les envoyer, puis à t’écrire de temps en temps, avec une idée, une pratique ou une invitation à travailler avec moi. Tu peux arrêter quand tu veux. Ton prénom et ton fuseau horaire servent à t’appeler par ton nom et à t’écrire le matin. Les mails partent par Resend, une société américaine, qui reçoit pour cela ton adresse et le texte du mail. Ton adresse est gardée jusqu’à ce que tu demandes de l’effacer. Ton navigateur la retient aussi, pour ne pas te la redemander. Les visites sont comptées par jour, sans cookie et sans rien garder qui permette de te reconnaître.</p>
     <p>Tu peux demander à voir, à corriger ou à effacer tes données en m’écrivant. Tu peux aussi te plaindre auprès de l'<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">Autorité de protection des données</a>. Quand tu réserves un appel, c’est Calendly qui reçoit ton nom et ton adresse mail, pour que je puisse t’envoyer le lien.</p>
     <p>L’accompagnement ne remplace pas un suivi médical ou psychologique.</p>
     <p>Anatomie adaptée de Z-Anatomy et BodyParts3D, CC BY-SA 4.0.</p>
@@ -830,14 +857,20 @@ function mieux(m) {
 }
 const dit = t => { etat.textContent = t; }, FAUTE = 'Vérifie ton adresse mail, il manque quelque chose.';
 const reseau = () => { const s = (lien.get('utm_source') || '').toLowerCase(), r = document.referrer; return /^(ig|instagram)/.test(s) || /instagram\.com/.test(r) ? 'instagram' : /^(fb|facebook)/.test(s) || /facebook\.com/.test(r) ? 'facebook' : ''; };
-function entrer(mail) { if (!ESSAI) { memoire.ecrit(GUIDE, '1'); if (mail) memoire.ecrit('synabz-mail', mail); } corde.eclat = 1; corde.touche(2.2); setTimeout(() => { location.href = PORTE; }, calme ? 0 : 620); }
+/* la case des cinq mails : le prénom apparaît quand on la coche, et les cinq points s'allument une fois l'adresse valable */
+const heureIci = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(), phrase = e => e.textContent.replace(/\s+/g, ' ').trim(), jourMeme = () => new Date().toDateString();
+const offre = $('#offre'); function bascule() { if (offre) offre.classList.toggle('oui', F.suite.checked); }
+function appelle() { if (!offre || offre.vue || F.suite.checked) return; offre.vue = true; offre.classList.add('appelle'); setTimeout(() => offre.classList.remove('appelle'), 1700); }
+const lesMails = () => F.suite.checked ? { accord: true, accord_texte: phrase($('.case', F)), prenom: F.prenom ? F.prenom.value.trim() : '', fuseau: heureIci } : { accord: false, fuseau: heureIci };
+F.suite.addEventListener('change', () => { bascule(); if (F.suite.checked) { corde.touche(1.6); reveille(); } });
+function entrer(mail) { if (!ESSAI) { memoire.ecrit(GUIDE, '1'); if (mail) { memoire.ecrit('synabz-mail', mail); if (F.suite.checked) memoire.ecrit('synabz-suite', jourMeme()); } } corde.eclat = 1; corde.touche(2.2); setTimeout(() => { location.href = PORTE; }, calme ? 0 : 620); }
 async function envoie() {
   const mail = F.adresse.value.trim(); if (!JUSTE.test(mail)) { dit(FAUTE); F.adresse.focus(); return; }
   const bon = mail !== garde && mieux(mail);
   if (bon) { garde = mail; dit(`Tu voulais dire ${bon}\u00a0? `); const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Oui, corriger'; b.addEventListener('click', () => { F.adresse.value = bon; envoie(); }); etat.append(b); return; }
   envoyer.disabled = true; dit('Un instant…'); let r = null, j = null;
   try {
-    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, accord: F.suite.checked, accord_texte: $('.case span', F).textContent.trim(), mot: 'ACCUEIL', plateforme: reseau(), site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) });
+    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, ...lesMails(), mot: 'ACCUEIL', plateforme: reseau(), site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) });
     j = await r.json();
   } catch (e) { /* pas de réseau */ }
   if (r && r.ok && j && j.ok) { entrer(mail); return; }
@@ -847,13 +880,13 @@ async function envoie() {
   dit(j && j.message || 'Ça n’a pas marché. Réessaie dans un instant.');
 }
 F.addEventListener('submit', e => { e.preventDefault(); envoie(); });
-F.adresse.addEventListener('input', () => { dit(''); corde.touche(1); }); for (const e of ['focus', 'blur']) F.adresse.addEventListener(e, reveille);
+F.adresse.addEventListener('input', () => { dit(''); corde.touche(1); if (JUSTE.test(F.adresse.value.trim())) appelle(); }); for (const e of ['focus', 'blur']) F.adresse.addEventListener(e, reveille);
 $('#savoir').onclick = e => { const d = $('#donnees'); d.hidden = !d.hidden; e.currentTarget.setAttribute('aria-expanded', !d.hidden); };
 
 /* une personne qui a déjà le guide le reprend où elle veut, et l'en-tête lui propose directement l'appel */
 const tete = $('.haut'), bloc = $('#guide'); let attente = 0; $$('[data-appel]').forEach(a => a.addEventListener('click', () => compte('appel')));
 function situe() { const r = bloc.getBoundingClientRect(), passe = r.bottom < innerHeight * .45, devant = !lu && !passe && r.top < innerHeight * .62; tete.classList.toggle('pendant', devant); clearTimeout(attente); if (devant) attente = setTimeout(() => compte('bloc'), 700); tete.classList.toggle('apres', lu || passe); }
-function accueille() { lu = !ESSAI && !!memoire.lit(GUIDE); F.hidden = lu; $('#reprendre').hidden = !lu; const v = $('#vers-guide'); v.href = lu ? PORTE : '#guide'; const m = memoire.lit('synabz-mail'); if (m && !lu && !ESSAI && !F.adresse.value) F.adresse.value = m; envoyer.disabled = false; dit(''); situe(); reveille(); }
+function accueille() { lu = !ESSAI && !!memoire.lit(GUIDE); F.hidden = lu; $('#reprendre').hidden = !lu; const v = $('#vers-guide'); v.href = lu ? PORTE : '#guide'; const m = memoire.lit('synabz-mail'); if (m && !lu && !ESSAI && !F.adresse.value) F.adresse.value = m; envoyer.disabled = false; bascule(); dit(''); situe(); reveille(); }
 addEventListener('pageshow', accueille); addEventListener('scroll', situe, { passive: true }); addEventListener('resize', situe); accueille();
 
 $$('[data-lotus]').forEach(e => { e.innerHTML = lotusSVG(+e.dataset.lotus); });

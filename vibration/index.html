@@ -1198,7 +1198,9 @@ function avance(etape, question) { const mail = mailConnu(); if (!mail) return; 
 /* ---------------------------------------------------------------- tout démarre ici */
 $$('[data-schema]').forEach(monte);
 const connu = memoire.lit(SITE + '-mail'); if (connu && !ESSAI) F.adresse.value = connu;
-if (!ESSAI && memoire.lit(GUIDE)) ouvre(false);
+/* #lire : la personne vient de laisser son adresse sur la page d'accueil, elle entre directement */
+const entree = location.hash === '#lire'; if (entree) history.replaceState(null, '', location.pathname + location.search);
+if (entree || (!ESSAI && memoire.lit(GUIDE))) ouvre(entree);
 
 })();
 

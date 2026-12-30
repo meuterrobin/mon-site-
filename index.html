@@ -58,6 +58,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .marque{font:600 1.75rem/1.5 var(--serif);color:var(--dore)}
 .pastille{display:inline-flex;align-items:center;min-height:44px;padding:0 1.05rem .12rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--or);font-weight:500;font-size:1.06rem;color:var(--dore);background:rgba(20,18,53,.5)}
 .pastille:hover{background:rgba(227,191,114,.2)}
+/* avant le guide, l'en-tête y mène. Devant le guide il se tait. Après, il mène à l'appel */
+.suivant{display:grid;justify-items:end}
+.suivant .pastille{grid-area:1/1;transition:opacity .35s,visibility .35s,background .2s}
+.haut:not(.apres) .suivant>:last-child,.haut.apres .suivant>:first-child,.haut.pendant .suivant>*{opacity:0;visibility:hidden}
 
 /* ---------- les scènes qui avancent avec le défilement ---------- */
 .film{position:relative}
@@ -87,6 +91,31 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
 .barre{position:relative;width:100%;max-width:21rem;height:5px;margin-top:20px;border-radius:5px;background:var(--filet,#37326B)}
 .barre::before{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(90deg,#5B50B4,#A394E0 45%,#F3D592);clip-path:inset(0 calc(100% - var(--v,0)*100%) 0 0 round 5px)}
 .barre b{position:absolute;top:50%;left:calc(var(--v,0)*100%);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#FFFDF4;box-shadow:0 0 0 6px rgba(227,191,114,.26),0 0 calc(10px + var(--v,0)*34px) calc(var(--v,0)*9px) rgba(243,213,146,.75)}
+
+/* ---------- le guide ---------- */
+.guide{padding:clamp(4.6rem,17vw,6.4rem) var(--marge) clamp(2.4rem,8vw,4.5rem);text-align:center}
+.guide h2{max-width:16ch;margin:0 auto}
+.annonce{text-wrap:balance;max-width:26rem;margin:.85rem auto 0;font-size:1.3rem;line-height:1.36;color:var(--lavande)}
+#corde{display:block;width:calc(100% + 2*var(--marge));height:clamp(158px,43vw,236px);margin:.5rem calc(var(--marge)*-1) .7rem}
+.guide form{max-width:30rem;margin:0 auto;text-align:left}
+.hors{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rang{display:flex;gap:5px;padding:5px;border-radius:999px;background:#F7F5FF}
+.rang:focus-within{box-shadow:0 0 0 3px var(--or)}
+.rang input{flex:1;min-width:0;height:52px;margin:0;border:0;background:none;padding:0 0 0 1.15rem;font:400 1.17rem/1.2 var(--sans);color:#1A1540;outline:0;border-radius:999px;appearance:none}
+.rang input::placeholder{color:#645E95;opacity:1}
+.rang button{flex:none;height:52px;padding:0 1.2rem .1rem;border-radius:999px;background:linear-gradient(180deg,#F3D592,#DDB35F);color:#1A1540;font-weight:700;font-size:1.17rem;white-space:nowrap;transition:filter .25s}
+@media (max-width:429px){.rang input{font-size:1.08rem;padding-left:1.05rem}.rang button{font-size:1.1rem;padding:0 1rem .1rem}}
+.rang button:hover{filter:brightness(1.07)}
+.rang button[disabled]{opacity:.65}
+.etat{font-weight:500;color:var(--dore)}
+.etat:not(:empty){padding:.55rem 0 .1rem 1.15rem}
+.etat button,.petit button{font-weight:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:.22em;padding:.5rem 0;margin:-.5rem 0}
+.case{display:flex;align-items:center;gap:.75rem;min-height:50px;margin-top:.35rem;padding-left:.35rem;line-height:1.3;cursor:pointer}
+.case input{appearance:none;flex:none;width:25px;height:25px;margin:0;border-radius:7px;border:1.5px solid #8F84DA;background:rgba(255,255,255,.05);cursor:pointer}
+.case input:checked{border-color:var(--or);background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.6l4 4 8-9' fill='none' stroke='%231A1540' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.petit{padding-left:.35rem;font-size:1.05rem;line-height:1.4;color:#B7B1E2}
+.petit+.petit{margin-top:.6rem}
+.guide .btn.grand{margin-top:.4rem}
 
 /* ---------- science et spiritualité ---------- */
 .lien{padding:clamp(3.2rem,12vw,7rem) var(--marge) clamp(3rem,11vw,7rem);text-align:center}
@@ -127,6 +156,7 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
 .appel{padding:clamp(3rem,12vw,7rem) var(--marge) clamp(2.4rem,9vw,5rem);text-align:center}
 .appel h2{max-width:17ch;margin:0 auto}
 .appel p{max-width:31rem;margin:1.1rem auto 0}
+.appel .ou-bien{margin-top:1.2rem;text-wrap:balance;color:var(--second)}
 .btn.grand{min-height:62px;font-size:1.28rem;margin-top:1.8rem;padding-inline:2.1rem}
 
 .pied{padding:1rem var(--marge) 1.6rem;text-align:center;overflow:hidden}
@@ -188,7 +218,7 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
 <body>
 <header class="haut">
   <a class="marque" href="#debut">Synabz</a>
-  <a class="pastille" href="https://calendly.com/meuter-robin/30min?utm_source=synabz" target="_blank" rel="noopener">Réserver un appel</a>
+  <div class="suivant"><a class="pastille" href="#guide">Lire le guide</a><a class="pastille" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=accueil&utm_content=entete" data-appel="entete" target="_blank" rel="noopener">Réserver un appel</a></div>
 </header>
 
 <main id="debut">
@@ -216,6 +246,21 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
       <div class="mot jauge" data-de=".12" data-a="99"><span class="nom">Ton état vibratoire</span><div class="barre"><b></b></div></div>
     </div>
   </div>
+</section>
+
+<section class="guide" id="guide" aria-labelledby="titre-guide">
+  <h2 id="titre-guide">Comment élever ta&nbsp;vibration&nbsp;?</h2>
+  <p class="annonce">Ton corps émet en permanence. Ce guide te montre comment choisir ce qu’il émet.</p>
+  <canvas id="corde" aria-hidden="true"></canvas>
+  <form id="formulaire" novalidate>
+    <div class="rang"><label class="hors" for="adresse">Ton adresse mail</label><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ton adresse mail" required aria-describedby="etat"><button type="submit">Lire le guide</button></div>
+    <p class="etat" id="etat" role="status"></p>
+    <label class="case"><input type="checkbox" name="suite"><span>Je veux aussi tes prochains mails</span></label>
+    <p class="hors" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
+    <p class="petit">Gratuit, 4 minutes de lecture. Sans la case, ton adresse sert seulement à ouvrir ce guide. <button type="button" id="savoir" aria-expanded="false" aria-controls="donnees">En savoir plus</button></p>
+    <p class="petit" id="donnees" hidden>Ton adresse est gardée par Robin Meuter chez Supabase, en Europe. Avec la case, tu reçois aussi mes mails, et tu arrêtes quand tu veux. Tu peux demander à la voir ou à l’effacer en m’écrivant à <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Le détail est dans les mentions légales, en bas de la page.</p>
+  </form>
+  <a class="btn grand" id="reprendre" href="/vibration/#lire" hidden>Reprendre le guide</a>
 </section>
 
 <section class="lien" id="lien">
@@ -252,17 +297,19 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
 <section class="appel" id="appel">
   <h2>Et toi, quel chemin tu choisis&nbsp;?</h2>
   <p>Trente minutes en visio, gratuites. On regarde ce qui te bloque, tu repars avec une première piste, et tu décides de la suite tranquillement.</p>
-  <a class="btn grand" href="https://calendly.com/meuter-robin/30min?utm_source=synabz" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
+  <a class="btn grand" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=accueil&utm_content=bas" data-appel="bas" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
+  <p class="ou-bien">Ou commence par <a href="#guide" id="vers-guide">le guide</a>, quatre minutes de lecture.</p>
 </section>
 
 </main>
 
 <footer class="pied">
   <div class="signature" aria-hidden="true"><span>Synabz</span><b></b><span class="reflet">Synabz</span></div>
-  <nav aria-label="Liens du site"><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" id="voir-legal" aria-expanded="false" aria-controls="legal">Mentions légales</button></nav>
+  <nav aria-label="Liens du site"><a href="#guide">Le guide</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" id="voir-legal" aria-expanded="false" aria-controls="legal">Mentions légales</button></nav>
   <div class="legal" id="legal" hidden>
     <p>Ce site est édité par Robin Meuter, Pesche (Couvin), Belgique, numéro d’entreprise 0770.470.703. Contact <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Hébergement Hostinger International Ltd.</p>
-    <p>Cette page ne garde aucune donnée sur toi. Quand tu réserves un appel, c’est Calendly qui reçoit ton nom et ton adresse mail, pour que je puisse t’envoyer le lien.</p>
+    <p>Quand tu laisses ton adresse mail pour lire le guide, elle est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le réseau d’où tu viens. Si tu choisis une question à la fin du guide, elle est gardée aussi, pour préparer notre échange. Si tu coches la case, ton adresse sert aussi à t’envoyer mes mails, et tu peux arrêter quand tu veux. Elle est gardée jusqu’à ce que tu demandes de l’effacer. Ton navigateur la retient aussi, pour ne pas te la redemander.</p>
+    <p>Tu peux demander à voir, à corriger ou à effacer tes données en m’écrivant. Tu peux aussi te plaindre auprès de l'<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">Autorité de protection des données</a>. Quand tu réserves un appel, c’est Calendly qui reçoit ton nom et ton adresse mail, pour que je puisse t’envoyer le lien.</p>
     <p>L’accompagnement ne remplace pas un suivi médical ou psychologique.</p>
     <p>Anatomie adaptée de Z-Anatomy et BodyParts3D, CC BY-SA 4.0.</p>
   </div>
@@ -722,6 +769,82 @@ deux.dessus = (ctx, x, y, e, w, h) => {
   const X = coupe / 100 * w, l = ctx.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(227,191,114,0)'); l.addColorStop(.1, '#F3D592'); l.addColorStop(1, OR); ctx.fillStyle = l; ctx.fillRect(X - .9, 0, 1.8, h);
   const yy = h - 23; ctx.beginPath(); ctx.arc(X, yy, 19, 0, TAU); ctx.fillStyle = '#F3D592'; ctx.fill(); ctx.strokeStyle = '#1A1540'; ctx.lineWidth = 2.2; ctx.beginPath(); for (const s of [-1, 1]) { ctx.moveTo(X + s * 5, yy - 5); ctx.lineTo(X + s * 10, yy); ctx.lineTo(X + s * 5, yy + 5); } ctx.stroke();
 };
+
+/* ------------------------------------------------------------------ le guide : une corde qui vibre, une adresse, et la porte s'ouvre */
+const GUIDE = 'synabz-vibration', ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
+const lien = new URLSearchParams(location.search), ESSAI = lien.has('essai'), PORTE = ESSAI ? '/vibration/?essai#lire' : '/vibration/#lire';
+const memoire = { lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, ecrit(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+const F = $('#formulaire'), etat = $('#etat'), envoyer = $('button[type=submit]', F), JUSTE = /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/; let ratees = 0, garde = '', lu = false;
+
+/* au repos une seule grande onde violette. Elle se divise à mesure qu'on s'approche, puis qu'on écrit, jusqu'à sept ondes dorées */
+class Corde extends Toile {
+  constructor(c) { super(c); this.n = 1; this.poids = [1, 0, 0, 0, 0, 0, 0]; this.ph = [0, 1, 2, 3, 4, 5, 6].map(k => k * 1.7); this.chocs = []; this.eclat = 0; }
+  but() {
+    const r = this.c.getBoundingClientRect(), k = borne((innerHeight * .98 - r.top) / (innerHeight * .5)); if (lu) return 1 + Math.round(k * 6); const v = F.adresse.value.trim(), vue = 1 + Math.round(k * 2);
+    return JUSTE.test(v) ? 7 : Math.max(vue, document.activeElement === F.adresse ? 4 + Math.min(2, Math.floor(v.length / 6)) : v ? 4 : 1);
+  }
+  avance(dt) {
+    let b = vers(this, 'n', this.but(), 2.1, dt); for (let k = 0; k < 7; k++) { this.poids[k] = doux(borne(1 - Math.abs(this.n - 1 - k))); if (!calme) this.ph[k] += dt * (1.75 + .5 * k); }
+    this.chocs = this.chocs.filter(q => (q.t += dt / q.d) < 1); if (vers(this, 'eclat', 0, 1.5, dt) || this.chocs.length) b = true; return b;
+  }
+  touche(force) { if (!calme) this.chocs.push({ t: 0, d: force > 1 ? .8 : 1.15, f: force }); if (this.chocs.length > 9) this.chocs.shift(); reveille(); }
+  peint(t) {
+    if (!this.w) return; const { ctx, w, h, large } = this, m = h / 2, v = borne((this.n - 1) / 6), or = doux(borne((this.n - 3.15) / .8)), Q = large ? 300 : 170, W = this.poids; this.debut();
+    const amp = k => h * (.4 - .021 * k), teinte = (a, x = 0) => `rgba(${Math.round(entre(entre(158, 246, or), 255, x))},${Math.round(entre(entre(140, 212, or), 250, x))},${Math.round(entre(entre(252, 142, or), 244, x))},${a})`;
+    const S = new Float32Array(Q + 1), V = new Float32Array(Q + 1); let force = 0;
+    for (let i = 0; i <= Q; i++) for (let k = 0; k < 7; k++) if (W[k] > .001) { const s = W[k] * amp(k) * Math.sin((k + 1) * Math.PI * i / Q); S[i] += s; V[i] += s * (calme ? .96 : Math.cos(this.ph[k])); }
+    for (const q of this.chocs) for (const c of [-1, 1]) for (let i = 0; i <= Q; i++) { const d = i / Q - (.5 + c * q.t * .56), g = Math.exp(-d * d * 420); if (g > .01) V[i] += c * q.f * h * .085 * g * Math.sin(d * 95) * Math.sin(Math.PI * Math.min(1, q.t * 1.15)); }
+    const trace = (T, k = 1) => { ctx.beginPath(); for (let i = 0; i <= Q; i++) { const x = i / Q * w, y = m - T[i] * k; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } };
+    /* la lumière dans chaque ventre, puis toutes les positions que la corde vient de prendre */
+    const L = ctx.createLinearGradient(0, 0, 0, h); L.addColorStop(0, teinte(.16 + .1 * v)); L.addColorStop(.5, teinte(.02)); L.addColorStop(1, teinte(.16 + .1 * v)); ctx.fillStyle = L; ctx.beginPath(); for (let i = 0; i <= Q; i++) ctx.lineTo(i / Q * w, m - S[i]); for (let i = Q; i >= 0; i--) ctx.lineTo(i / Q * w, m + S[i]); ctx.fill('evenodd');
+    if (W[6] > .02) for (let k = 0; k < 7; k++) { const x = (k + .5) / 7 * w, R = Math.max(w / 14 * 1.5, h * .4), g = ctx.createRadialGradient(x, m, 0, x, m, R), f = doux(borne(W[6] * 2.2 - k * .17)); g.addColorStop(0, `rgba(${CENTRES[k].halo},${.5 * f})`); g.addColorStop(.5, `rgba(${CENTRES[k].halo},${.2 * f})`); g.addColorStop(1, `rgba(${CENTRES[k].halo},0)`); ctx.save(); ctx.beginPath(); for (let i = 0; i <= Q; i++) ctx.lineTo(i / Q * w, m - S[i]); for (let i = Q; i >= 0; i--) ctx.lineTo(i / Q * w, m + S[i]); ctx.clip('evenodd'); ctx.fillStyle = g; ctx.fillRect(x - R, m - R, 2 * R, 2 * R); ctx.restore(); }
+    ctx.lineJoin = 'round'; ctx.lineWidth = large ? 1.2 : .9; for (const c of [1, .93, .78, .57, .31, 0]) for (const s of c ? [1, -1] : [1]) { trace(S, c * s); ctx.strokeStyle = teinte(.1 + .3 * c * c * c + .12 * this.eclat); ctx.stroke(); }
+    /* la corde maintenant */
+    for (const [ep, a] of [[large ? 15 : 10, .1], [large ? 7 : 4.8, .2 + .2 * this.eclat], [large ? 2.6 : 2, 1]]) { trace(V); ctx.strokeStyle = teinte(a, a === 1 ? .35 + .5 * this.eclat : 0); ctx.lineWidth = ep; ctx.stroke(); }
+    const lum = (x, y, r, a) => { for (const [im, k] of [[LUEUR, or], [LUNE, 1 - or]]) if (k * a > .02) { ctx.globalAlpha = Math.min(1, k * a); ctx.drawImage(im, x - r, y - r, r * 2, r * 2); } ctx.globalAlpha = 1; };
+    /* les points qui ne bougent jamais, et la lumière qui court */
+    for (let k = 0; k < 7; k++) if (W[k] > .03) for (let j = 0; j <= k + 1; j++) lum(j / (k + 1) * w, m, (large ? 15 : 11) * (1 + this.eclat), W[k] * .95);
+    if (!calme) for (let k = 0; k < 3; k++) { const u = (t * (.06 + .05 * v) + k / 3) % 1, i = Math.round(u * Q); lum(u * w, m - V[i], large ? 17 : 12, .9 * borne(Math.min(u, 1 - u) * 12)); }
+  }
+}
+const corde = new Corde($('#corde'));
+
+/* une faute de frappe dans gmail.com ou hotmail.com : on propose la bonne adresse, sans l'imposer */
+const PROCHES = ['gmail.com', 'hotmail.com', 'hotmail.fr', 'hotmail.be', 'outlook.com', 'outlook.fr', 'outlook.be', 'icloud.com', 'yahoo.com', 'yahoo.fr', 'skynet.be', 'telenet.be', 'laposte.net', 'orange.fr', 'wanadoo.fr'];
+const CONNUS = /^((hotmail|outlook|yahoo|live|orange|gmx|msn)\.(com|[a-z]{2})|(ymail|mail|email|me|mac|proton|protonmail|aol)\.[a-z]{2,3}|free\.fr|sfr\.fr|bbox\.fr|voo\.be|proximus\.be|pm\.me)$/;
+function ecart(a, b) { let l = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); l = n; } return l[b.length]; }
+function mieux(m) {
+  const k = m.lastIndexOf('@'), d = m.slice(k + 1).toLowerCase(); if (d.length < 6 || PROCHES.includes(d) || (CONNUS.test(d) && !/\.co$/.test(d))) return '';
+  if (/^gmail\./.test(d)) return m.slice(0, k + 1) + 'gmail.com';
+  const p = PROCHES.map(x => [ecart(d, x), x]).sort((a, b) => a[0] - b[0])[0]; return p[0] <= 2 ? m.slice(0, k + 1) + p[1] : '';
+}
+const dit = t => { etat.textContent = t; }, FAUTE = 'Vérifie ton adresse mail, il manque quelque chose.';
+const reseau = () => { const s = (lien.get('utm_source') || '').toLowerCase(), r = document.referrer; return /^(ig|instagram)/.test(s) || /instagram\.com/.test(r) ? 'instagram' : /^(fb|facebook)/.test(s) || /facebook\.com/.test(r) ? 'facebook' : ''; };
+function entrer(mail) { if (!ESSAI) { memoire.ecrit(GUIDE, '1'); if (mail) memoire.ecrit('synabz-mail', mail); } corde.eclat = 1; corde.touche(2.2); setTimeout(() => { location.href = PORTE; }, calme ? 0 : 620); }
+async function envoie() {
+  const mail = F.adresse.value.trim(); if (!JUSTE.test(mail)) { dit(FAUTE); F.adresse.focus(); return; }
+  const bon = mail !== garde && mieux(mail);
+  if (bon) { garde = mail; dit(`Tu voulais dire ${bon}\u00a0? `); const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Oui, corriger'; b.addEventListener('click', () => { F.adresse.value = bon; envoie(); }); etat.append(b); return; }
+  envoyer.disabled = true; dit('Un instant…'); let r = null, j = null;
+  try {
+    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, accord: F.suite.checked, accord_texte: $('.case span', F).textContent.trim(), mot: 'ACCUEIL', plateforme: reseau(), site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) });
+    j = await r.json();
+  } catch (e) { /* pas de réseau */ }
+  if (r && r.ok && j && j.ok) { entrer(mail); return; }
+  envoyer.disabled = false;
+  if (r && r.status === 422) { dit(j && j.message || FAUTE); F.adresse.focus(); return; }
+  if (++ratees > 1) { entrer(''); return; } /* si le service est en panne, on ne retient pas la personne plus de deux fois */
+  dit(j && j.message || 'Ça n’a pas marché. Réessaie dans un instant.');
+}
+F.addEventListener('submit', e => { e.preventDefault(); envoie(); });
+F.adresse.addEventListener('input', () => { dit(''); corde.touche(1); }); for (const e of ['focus', 'blur']) F.adresse.addEventListener(e, reveille);
+$('#savoir').onclick = e => { const d = $('#donnees'); d.hidden = !d.hidden; e.currentTarget.setAttribute('aria-expanded', !d.hidden); };
+
+/* une personne qui a déjà le guide le reprend où elle veut, et l'en-tête lui propose directement l'appel */
+const tete = $('.haut'), bloc = $('#guide');
+function situe() { const r = bloc.getBoundingClientRect(), passe = r.bottom < innerHeight * .45, devant = !lu && !passe && r.top < innerHeight * .62; tete.classList.toggle('pendant', devant); tete.classList.toggle('apres', lu || passe); }
+function accueille() { lu = !ESSAI && !!memoire.lit(GUIDE); F.hidden = lu; $('#reprendre').hidden = !lu; const v = $('#vers-guide'); v.href = lu ? PORTE : '#guide'; const m = memoire.lit('synabz-mail'); if (m && !lu && !ESSAI && !F.adresse.value) F.adresse.value = m; envoyer.disabled = false; dit(''); situe(); reveille(); }
+addEventListener('pageshow', accueille); addEventListener('scroll', situe, { passive: true }); addEventListener('resize', situe); accueille();
 
 $$('[data-lotus]').forEach(e => { e.innerHTML = lotusSVG(+e.dataset.lotus); });
 const vu = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); vu.unobserve(e.target); } }), { rootMargin: '0px 0px -20% 0px' }); $$('.fil').forEach(e => vu.observe(e));

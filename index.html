@@ -70,7 +70,7 @@ main{position:relative;z-index:1}
 @media (pointer:coarse){.film{--pas:1.2}}
 .pas-a-pas{scroll-snap-type:y mandatory}
 .halte{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
-.scene{position:sticky;top:0;height:var(--vh);overflow:hidden;touch-action:pan-y}
+.scene{position:sticky;top:0;height:var(--vh);overflow:hidden;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .scene,.accueil h1,.valeur,.invite{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .accueil{position:absolute;z-index:3;inset:0 0 auto;height:var(--vh);min-height:530px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:calc(72px + env(safe-area-inset-top)) var(--marge) calc(10px + env(safe-area-inset-bottom));pointer-events:none}
 .accueil a,.accueil button,.accueil input{pointer-events:auto}
@@ -78,7 +78,7 @@ main{position:relative;z-index:1}
 .porte{width:100%;max-width:29rem;margin-top:auto}
 .valeur{font-weight:700;font-size:1.32rem;line-height:1.2;letter-spacing:-.028em;text-wrap:balance}
 .effort{margin:.3rem auto .75rem;max-width:27rem;font-size:1rem;line-height:1.36;color:var(--doux);text-wrap:balance}
-.invite{display:inline-flex;align-items:center;gap:.6rem;margin-top:.9rem;min-height:44px;padding:0 1.2rem 0 1rem;border-radius:99px;background:rgba(143,207,165,.16);color:var(--creme);font-weight:700;font-size:1.02rem;letter-spacing:-.012em;pointer-events:auto}
+.invite{display:inline-flex;align-items:center;gap:.6rem;margin-top:.7rem;min-height:44px;padding:0 1rem;background:none;color:var(--creme);font-weight:600;font-size:1rem;letter-spacing:-.012em;pointer-events:auto}
 .fleches{flex:none;width:20px;height:25px;overflow:visible;fill:none;stroke:var(--or);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .fleches path{animation:descend 1.5s ease-in-out infinite}
 .fleches path+path{animation-delay:.18s}
@@ -113,18 +113,21 @@ main{position:relative;z-index:1}
 .mot h2{max-width:22ch;margin:0 auto}
 .mot p{margin:.6rem auto 0;max-width:35rem;line-height:1.44;color:var(--doux);text-wrap:balance}
 .mot .passage{font-weight:600;color:var(--creme)}
+.mot .fais{font-weight:700;color:var(--or)} /* en orange, ce qu'il y a à faire */
+.sans3d .fais{display:none}
 .doigt{display:none}
 @media (hover:none){.souris{display:none}.doigt{display:inline}}
 .pensees span,.gains span{position:absolute;left:0;top:0;white-space:nowrap;padding:.26rem .7rem .32rem;border-radius:999px;font-weight:600;font-size:.98rem;line-height:1.2;letter-spacing:-.01em;background:var(--creme);color:var(--encre);opacity:0;will-change:transform,opacity;user-select:none;-webkit-user-select:none}
-/* la consigne du moment, toujours au même endroit. Verte, on glisse. Orange, c'est à toi de jouer */
-.geste{position:absolute;z-index:4;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 1.2rem 0 1rem;border-radius:99px;transform:translateX(-50%);background:rgba(143,207,165,.16);color:var(--creme);font-weight:700;font-size:1.02rem;letter-spacing:-.012em;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
-.geste.la{opacity:1;visibility:visible}
-.geste.agir{background:linear-gradient(90deg,#FFD79B calc(var(--v,0)*100%),var(--or) calc(var(--v,0)*100% + 1px));color:var(--encre);box-shadow:0 6px 22px rgba(0,0,0,.32)}
-.agir .fleches{display:none}.agir .doigte{display:block;fill:var(--encre)}.agir .doigte path{animation:balance 1.15s ease-in-out infinite}
-@keyframes balance{0%,100%{transform:translateX(-5px) rotate(-5deg)}50%{transform:translateX(5px) rotate(5deg)}}
-.attente{display:none;flex:none;width:23px;height:23px;fill:none;stroke:rgba(16,40,29,.24);stroke-width:4;transform:rotate(-90deg)}
-.tour{stroke:var(--encre);stroke-dasharray:var(--v,0) 1}
-.patience .doigte{display:none}.patience .attente{display:block}.geste.patience{background:var(--or)}
+/* pour continuer : une petite main sur le côté, là où est le pouce, sans rien autour. Elle dort pendant qu'on lit, se réveille quand on peut passer à la suite, et s'efface dès qu'on touche l'écran */
+.geste{position:absolute;z-index:4;right:4px;top:0;width:48px;height:74px;padding:0;background:none;color:var(--creme);font-weight:600;font-size:.94rem;line-height:1.2;letter-spacing:-.012em;white-space:nowrap;text-align:right;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.geste.la{opacity:.5;visibility:visible}.geste.la.eveil{opacity:1}
+.geste svg{position:absolute;right:13px;bottom:5px;width:24px;height:28px;transition:fill .5s,stroke .5s}
+.geste:not(.eveil) .doigte{fill:var(--feuille)}.geste:not(.eveil) .fleches{stroke:var(--feuille)}
+.geste span{position:absolute;right:47px;bottom:2px;opacity:0;transition:opacity .4s}.geste.mots span{opacity:1}
+.geste path{animation:none!important}.geste.eveil .doigte path{animation:glisse 2.2s ease-in-out infinite!important}.geste.eveil .fleches path{animation:coule 2.2s ease-in-out infinite!important}.geste.eveil .fleches path+path{animation-delay:.14s!important}
+@keyframes glisse{0%{transform:none;opacity:1}14%{transform:translateY(5px);opacity:1}52%{transform:translateY(-50px);opacity:1}64%{transform:translateY(-60px);opacity:0}65%{transform:translateY(12px);opacity:0}88%,100%{transform:none;opacity:1}}
+@keyframes coule{0%{transform:none;opacity:1}45%{transform:translateY(7px);opacity:0}46%{transform:translateY(-7px);opacity:0}85%,100%{transform:none;opacity:1}}
+.sonde{position:absolute;left:0;top:0;width:0;height:env(safe-area-inset-bottom);visibility:hidden}
 .main{position:absolute;z-index:3;left:0;top:0;width:62px;height:73px;margin:-8px 0 0 -25px;opacity:0;pointer-events:none;will-change:transform,opacity}
 .main svg{position:relative;display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 9px rgba(0,0,0,.42))}
 .main path{fill:var(--creme);stroke:var(--encre);stroke-width:2.4;stroke-linejoin:round}.main .plis{fill:none;stroke-width:2;stroke-linecap:round}
@@ -186,7 +189,7 @@ footer nav a{display:inline-block;line-height:42px;text-decoration:none}
 footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
 
 .sans3d .scene::before{content:"";position:absolute;inset:23% 0 auto;height:33%;background:url(/assets/accueil/logo.svg) center/contain no-repeat}
-@media (max-height:710px) and (max-width:999px){.accueil{padding-top:62px}.mot p{font-size:1.03rem;line-height:1.38}.petit{font-size:.85rem;margin-top:.4rem}.valeur{font-size:1.2rem}.effort{font-size:.94rem;margin:.2rem auto .55rem}.invite{margin-top:.55rem;min-height:40px}}
+@media (max-height:710px) and (max-width:999px){.accueil{padding-top:62px}.mot p{font-size:1.03rem;line-height:1.38}.petit{font-size:.85rem;margin-top:.4rem}.valeur{font-size:1.2rem}.effort{font-size:.94rem;margin:.2rem auto .55rem}.invite{margin-top:.4rem;min-height:40px}}
 @media (min-width:460px){.ample{display:inline;white-space:pre}}
 @media (min-width:760px){
   body{font-size:1.17rem}
@@ -198,6 +201,7 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
   .effort{font-size:1.12rem;max-width:33rem}
   .mot p{max-width:41rem;font-size:1.2rem}
   .mot h2{max-width:28ch}
+  .geste{right:calc(50% - 20rem)}
   .pensees span,.gains span{font-size:1.1rem}
   .robin .cadre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,2vw,28px);align-items:center}
   .fondu{margin:0 0 0 calc(var(--marge)*-.9);--h:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 3%,rgba(0,0,0,.42) 7%,rgba(0,0,0,.8) 11%,#000 15%,#000 82%,rgba(0,0,0,.8) 87%,rgba(0,0,0,.42) 92%,rgba(0,0,0,.12) 97%,transparent);-webkit-mask-image:var(--v),var(--r),var(--h);mask-image:var(--v),var(--r),var(--h)}
@@ -207,7 +211,7 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
   .guides ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(36px,5vw,72px)}
 }
 @media (min-width:1400px) and (min-height:850px){html{font-size:119%}.cadre,footer{max-width:58rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fleches path,.doigte path{animation:none!important}*{transition-duration:0s!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fleches path,.doigte path,.geste.eveil .fleches path,.geste.eveil .doigte path{animation:none!important}*{transition-duration:0s!important}}
 .ins{white-space:nowrap}
 </style>
 </head>
@@ -254,13 +258,13 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
       <div class="mot" data-de="3.66" data-a="4.12"><h2>À force de tout porter, c’est le brouillard&nbsp;mental.</h2><p>La charge mentale prend toute la place. Tu lis trois fois la même page, tu ouvres dix choses, tu en finis deux. Tu n’arrives plus à te concentrer.</p></div>
       <div class="mot" data-de="4.12" data-a="4.58"><h2>Et malgré tout ce que tu fais, tu perds&nbsp;confiance.</h2><p>On te dit que c’est bien, et toi, tu vois surtout ce qui manque. Tu finis par croire que le problème, c’est toi.</p><p class="passage">Ça aussi, c’est une pensée. Et <span class="ins">celle-là</span> aussi, tu la prends pour toi.</p></div>
       <div class="mot jeu" data-de="4.58" data-a="5.28" id="jeu">
-        <div class="j1"><h2>Alors tu essaies de ne plus y&nbsp;penser.</h2><p><span class="ins">Vas-y</span>, pour voir.</p></div>
-        <div class="j2" hidden><h2>Plus tu les chasses, plus il y en&nbsp;a.</h2><p>C’est ce que tu fais sans arrêt, et c’est ça qui t’épuise. Maintenant, <span class="ins">laisse-les</span>.</p></div>
+        <div class="j1"><h2>Alors tu essaies de ne plus y&nbsp;penser.</h2><p class="fais"><span class="ins">Vas-y</span>, <span class="ins">chasse-les</span> <span class="souris">avec ta souris</span><span class="doigt">du doigt</span>.</p></div>
+        <div class="j2" hidden><h2>Plus tu les chasses, plus il y en&nbsp;a.</h2><p>C’est ce que tu fais sans arrêt, et c’est ça qui t’épuise.</p><p class="fais">Maintenant, ne touche plus à&nbsp;rien.</p></div>
         <div class="j3" hidden><h2>Elles passent toutes&nbsp;seules.</h2><p>Et toi, tu es toujours là, à les regarder.</p><p class="passage">Tu peux les voir, donc tu n’es pas tes pensées.</p><a class="btn" href="#mails">Recevoir les 5 mails</a></div>
       </div>
       <div class="mot" data-de="5.28" data-a="5.74"><h2>Mais dans ta journée, elles t’emportent&nbsp;encore.</h2><p>Tout va vite. Ton cœur accélère, ton ventre se serre, et ton corps croit à un danger. Tu repars avec elles avant même de les avoir vues.</p></div>
       <div class="mot" data-de="5.74" data-a="6.36" data-bas data-seul id="secoue">
-        <div class="j1"><h2>Secoue ton arbre, pour&nbsp;voir.</h2></div>
+        <div class="j1"><h2>Secoue ton arbre, pour&nbsp;voir.</h2><p class="fais"><span class="souris">Avec ta souris</span><span class="doigt">Avec ton doigt</span>, de gauche à&nbsp;droite.</p></div>
         <div class="j2" hidden><h2>Et voilà, il se&nbsp;déracine.</h2><p>Un rien suffit. Une remarque, un imprévu, et toute ta journée est par terre.</p></div>
       </div>
       <div class="mot" data-de="6.36" data-a="6.88" data-bas data-seul><h2>C’est normal, il te manque des&nbsp;racines.</h2><p>Tes pensées, c’est le vent. Personne ne peut l’arrêter. Mais un arbre bien enraciné reste debout, même quand ça souffle fort. Et ça, ça s’apprend.</p><p class="passage">Les 5&nbsp;mails, c’est pour commencer. Dans mon accompagnement, on fait pousser trois&nbsp;racines.</p></div>
@@ -270,7 +274,8 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
       <div class="mot" data-de="8.26" data-a="99" data-bas><h2>Et un jour, la même pensée&nbsp;revient.</h2><p>Tu la vois, et tu la laisses passer. Tu comprends tes fonctionnements, et tu as les outils pour évoluer.</p><p class="passage">Tu penses encore, mais ça ne t’emporte plus.</p></div>
     </div>
     <div class="main" id="main" aria-hidden="true"><svg viewBox="0 0 49 58"><path d="M15.2 33.6V8.7a4.6 4.6 0 0 1 9.2 0v15.6c.8-1.3 2.2-2.1 3.8-2.1 2 0 3.6 1.2 4.2 2.9.8-1 2-1.6 3.4-1.6 2.1 0 3.8 1.4 4.3 3.3.7-.6 1.6-.9 2.6-.9 2.2 0 3.9 1.8 3.9 4v9.600C46.6 49.3 40 56 31.4 56h-3.700c-5 0-9.2-2.2-12-6.300L5.3 34.600c-1.5-2.2-1-5.1 1.1-6.6 2-1.4 4.7-1.1 6.3.7z"/><path class="plis" d="M24.4 24.3v8.2M32.4 25.1v7.6M40.1 26.8v6.3"/></svg></div>
-    <button type="button" class="geste" id="geste"><svg class="fleches" viewBox="0 0 24 30" aria-hidden="true"><path d="M5 5l7 7 7-7"/><path d="M5 15l7 7 7-7"/></svg><svg class="doigte" viewBox="0 0 49 58" aria-hidden="true"><path d="M15.2 33.6V8.7a4.6 4.6 0 0 1 9.2 0v15.6c.8-1.3 2.2-2.1 3.8-2.1 2 0 3.6 1.2 4.2 2.9.8-1 2-1.6 3.4-1.6 2.1 0 3.8 1.4 4.3 3.3.7-.6 1.6-.9 2.6-.9 2.2 0 3.9 1.8 3.9 4v9.600C46.6 49.3 40 56 31.4 56h-3.700c-5 0-9.2-2.2-12-6.300L5.3 34.600c-1.5-2.2-1-5.1 1.1-6.6 2-1.4 4.7-1.1 6.3.7z"/></svg><svg class="attente" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle class="tour" cx="12" cy="12" r="9" pathLength="1"/></svg><span></span></button>
+    <button type="button" class="geste" id="geste" aria-label="Continuer"><svg class="fleches" viewBox="0 0 24 30" aria-hidden="true"><path d="M5 5l7 7 7-7"/><path d="M5 15l7 7 7-7"/></svg><svg class="doigte" viewBox="0 0 49 58" aria-hidden="true"><path d="M15.2 33.6V8.7a4.6 4.6 0 0 1 9.2 0v15.6c.8-1.3 2.2-2.1 3.8-2.1 2 0 3.6 1.2 4.2 2.9.8-1 2-1.6 3.4-1.6 2.1 0 3.8 1.4 4.3 3.3.7-.6 1.6-.9 2.6-.9 2.2 0 3.9 1.8 3.9 4v9.600C46.6 49.3 40 56 31.4 56h-3.700c-5 0-9.2-2.2-12-6.300L5.3 34.600c-1.5-2.2-1-5.1 1.1-6.6 2-1.4 4.7-1.1 6.3.7z"/></svg><span class="souris">Défile<br>vers le bas</span><span class="doigt">Glisse<br>vers le haut</span></button>
+    <i class="sonde" id="sonde" aria-hidden="true"></i>
   </div>
 </section>
 
@@ -588,11 +593,14 @@ relief.onload = plante; relief.onerror = () => corps.classList.add('sans3d'); re
 toile.addEventListener('webglcontextlost', e => { e.preventDefault(); A = null; }); toile.addEventListener('webglcontextrestored', plante);
 const MOTS = $$('#mots .mot').map(m => ({ m, de: +m.dataset.de, a: +m.dataset.a, bas: 'bas' in m.dataset, seul: 'seul' in m.dataset, o: 0, vu: -1 })), GAINS = $$('#gains span').map((m, i) => ({ m, p: [[-.34, .84], [.36, .77], [-.05, .47]][i], l: 0 }));
 let Pa = null, W = 0, H = 0, table = [], P0 = 525, Pv = -9, dernier = 0, tourne = false, force = 0, lumiere = 0, lumiereBut = 0, hautTitre = 0;
+/* en bas des iPhone, la barre blanche prend de la place, et seulement quand celles du navigateur se replient : on la compte dès qu'elle apparaît */
+const sonde = $('#sonde'); let sur = 0;
+function barre() { const v = Math.round(borne(sonde.offsetHeight - Math.max(0, innerHeight - scene.clientHeight), 0, 60)); if (v <= sur) return false; sur = v; scene.style.setProperty('--sur', v + 'px'); return true; }
 /* tout est placé d'après la place que prennent les textes, pour que l'arbre et les mots ne se touchent jamais */
 function mesure() {
-  W = innerWidth; H = scene.clientHeight; if (!H) return; P0 = borne(H * .75, 440, 660);
+  if (innerWidth !== W && sur) { sur = 0; scene.style.removeProperty('--sur'); } barre(); W = innerWidth; H = scene.clientHeight; if (!H) return; P0 = borne(H * .75, 440, 660);
   const change = {}; for (const id of ['jeu', 'secoue']) { const volets = $$('#' + id + '>div'), caches = volets.map(v => v.hidden); volets.forEach(v => { v.hidden = false; }); change[id] = Math.max(...volets.map(v => v.offsetHeight)); volets.forEach((v, i) => { v.hidden = caches[i]; }); }
-  const place = (bas, y) => { const M = MOTS.filter(k => k.bas === bas), libre = k => H - (H < 480 ? 18 : 68) - (change[k.m.id] || k.m.offsetHeight), h = Math.min(y, ...M.filter(k => !k.seul).map(libre)); M.forEach(k => { k.m.style.top = (k.seul ? Math.min(h, libre(k)) : h).toFixed(1) + 'px'; }); return h; }, grand = W >= 760, y1 = place(false, H * (grand ? .7 : .635)), y2 = place(true, H * (grand ? .715 : .67));
+  const fond = H - Math.max(16 + (H < 480 ? 2 : sur), sur + 4), place = (bas, y) => { const M = MOTS.filter(k => k.bas === bas), libre = k => fond - (change[k.m.id] || k.m.offsetHeight), h = Math.min(y, ...M.filter(k => !k.seul).map(libre)); M.forEach(k => { k.y = k.seul ? Math.min(h, libre(k)) : h; k.m.style.top = k.y.toFixed(1) + 'px'; }); return h; }, grand = W >= 760, y1 = place(false, H * (grand ? .7 : .635)), y2 = place(true, H * (grand ? .715 : .67));
   hautTitre = titre.offsetTop + titre.offsetHeight; const s0 = porte.offsetTop - borne(H * .07, 40, 60), s1 = y1 - 46, s2 = y2 * .505, s3 = y2 * .665, large = f => W * .87 / f, court = (T, g) => Math.min(T * .8, (g - 8) / .212);
   const T0 = Math.min(s0 - hautTitre - borne(H * .018, 10, 22), large(1)), T1 = Math.min(s1 - 68, large(1)), POSES = [{ sol: s0, T: T0, R: court(T0, porte.offsetTop - s0) }, { sol: s1, T: T1, R: court(T1, 46) }, { sol: s2, T: Math.min(s2 - 60, large(1)), R: y2 - s2 - 16 }, { sol: s3, T: Math.min(s3 - 62, large(1.12)), R: y2 - s3 - 14 }]; { const s4 = y2 * .7, T4 = Math.min(s4 - 62, W * .455), p = POSES[2]; POSES.push({ sol: s4, T: T4, R: p.R * T4 / p.T * .92 }); } /* la dernière : quand on le secoue, plus grand, et couché il tient dans l'écran */
   let e = { ...BASE }; table = ETAPES.map(([p, i, c]) => { e = { ...e, ...c, ...POSES[i] }; return { p, e }; });
@@ -644,9 +652,10 @@ function pensees(t, dt, e, enJeu) {
     else if (jeu.etat === 2 && t - jeu.touche > ATTENTE) { volet(3); jeu.parti = t; }
     if (jeu.etat === 3 && t - jeu.parti > .55 && jeu.n > 0) { jeu.n--; jeu.parti = t; }
   } else if (Pv < 4.36 || Pv > 5.46) { jeu.n = 4; volet(1); }
+  const laisse = !enJeu ? 0 : jeu.etat === 2 ? borne((t - jeu.touche - .3) / (ATTENTE - .3)) : jeu.etat === 3 ? 1 : 0; /* tant qu'on n'y touche plus, elles pâlissent : on voit que ça marche */
   for (let i = 0; i < PENS.length; i++) {
     const p = PENS[i], la = i < n; if (!la && p.o < .01) { p.o = 0; continue; } const a = p.a + (calme ? 0 : .16 * Math.sin(t * .31 + i * 1.7)), [bx, by] = enJeu || i > 2 ? [cx + Math.cos(a) * Math.min(W / 2 - p.l / 2 - 10, T * .6) * p.rx, cy + Math.sin(a) * T * .35 * p.ry] : [W / 2 + (cx - W / 2) * COTE[i][2] + Math.sign(COTE[i][0]) * Math.max(Math.abs(COTE[i][0]) * T, i ? p.l / 2 + T * .1 : 0) + 5 * Math.sin(t * .4 + i * 2), e.sol - COTE[i][1] * T + 4 * Math.sin(t * .53 + i)];
-    if (p.o < .01) { p.x = entre(cx, bx, .35); p.y = entre(cy, by, .35); p.vx = p.vy = 0; } p.vx += ((bx - p.x) * 9 - p.vx * 4.2) * dt; p.vy += ((by - p.y) * 9 - p.vy * 4.2) * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (!la) p.y -= dt * 26; p.o += ((la ? 1 : 0) - p.o) * (1 - Math.exp(-dt * (la ? 6 : enJeu ? 3 : 9)));
+    if (p.o < .01) { p.x = entre(cx, bx, .35); p.y = entre(cy, by, .35); p.vx = p.vy = 0; } p.vx += ((bx - p.x) * 9 - p.vx * 4.2) * dt; p.vy += ((by - p.y) * 9 - p.vy * 4.2) * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (!la) p.y -= dt * 26; p.o += ((la ? 1 - .5 * laisse : 0) - p.o) * (1 - Math.exp(-dt * (la ? 6 : enJeu ? 3 : 9)));
   }
   for (let k = 0; k < 3; k++) for (let i = 0; i < PENS.length; i++) for (let j = 0; j < i; j++) { const p = PENS[i], q = PENS[j]; if (p.o < .05 || q.o < .05) continue; const dx = p.x - q.x, dy = p.y - q.y, ox = (p.l + q.l) / 2 + 7 - Math.abs(dx), oy = (p.h + q.h) / 2 + 6 - Math.abs(dy); if (ox > 0 && oy > 0) { if (oy < ox) { const s = (dy < 0 ? -1 : 1) * oy * .5; p.y += s; q.y -= s; } else { const s = (dx < 0 ? -1 : 1) * ox * .5; p.x += s; q.x -= s; } } }
   for (const p of PENS) { if (p.o) { p.x = borne(p.x, p.l / 2 + 8, W - p.l / 2 - 8); p.y = borne(p.y, haut + p.h / 2, e.sol - p.h / 2 - 6); p.m.style.transform = `translate3d(${(p.x - p.l / 2).toFixed(1)}px,${(p.y - p.h / 2).toFixed(1)}px,0) scale(${(.8 + .2 * p.o).toFixed(3)})`; } if (p.o !== p.vu) { p.vu = p.o; p.m.style.opacity = p.o.toFixed(3); } }
@@ -663,31 +672,24 @@ function idee(t, e) {
   [[A1, o * (1 - pas(.35, .75, k))], [B1, o * pas(.45, .85, k)], [C1, c1]].forEach(([b, v]) => { if (v > .004) b.m.style.transform = `translate3d(${(x - b.l / 2).toFixed(1)}px,${(y - b.h / 2).toFixed(1)}px,0) scale(${(.86 + .14 * v).toFixed(3)})`; if (v !== b.vu) { b.vu = v; b.m.style.opacity = v.toFixed(3); } });
 }
 
-/* la consigne : une seule à la fois, toujours en bas. D'abord ce qu'il y a à faire, puis comment continuer */
-const G = { m: $('#geste'), mot: $('#geste span'), main: $('#main'), etat: '', dit: '', k: null, depuis: 0, fait: {}, o: 0, ph: 0, arbre: false, v: -1 }, ARRET = k => k.a > 90 ? 8.82 : k.de < .5 ? .56 : (k.de + k.a) / 2;
-const DIRE = tactile ? { suite: 'Glisse vers le haut', pousse: 'Pousse-le du doigt', chasse: 'Chasse-les du doigt', calme: 'Ne touche plus à rien', secoue: 'Secoue-le de gauche à droite', encore: 'Encore, il lâche', tient: 'Secoue-le, il tient' } : { suite: 'Défile vers le bas', pousse: 'Pousse-le avec ta souris', chasse: 'Chasse-les avec ta souris', calme: 'Ne touche plus à rien', secoue: 'Secoue-le de gauche à droite', encore: 'Encore, il lâche', tient: 'Secoue-le, il tient' };
+/* une seule main à la fois, là où le doigt doit aller. Sur l'arbre, elle montre le geste à faire. Sur le côté, elle montre comment continuer */
+const G = { m: $('#geste'), main: $('#main'), etat: '', vu: '', k: null, cle: -1, depuis: 0, lit: 5, su: 0, neuf: false, bouge: -9, o: 0, ph: 0, arbre: false }, ARRET = k => k.a > 90 ? 8.82 : k.de < .5 ? .56 : (k.de + k.a) / 2;
 function guide(t, dt, e, la, enJeu) {
-  if (la !== G.k) { G.k = la; G.depuis = t; G.fait = {}; } const a = t - G.depuis, ici = la ? la.m.id : ''; let q = '', v = 0;
-  if (la && Pv > .3) {
-    q = 'suite'; if (A && !calme && e.T >= 118) {
-      const essai = la === MOTS[0] ? 'pousse' : la === MOTS[MOTS.length - 1] ? 'tient' : ''; if (essai) { if (!G.fait[essai] && (prise ? Math.abs(tire) > 20 : !tactile && a > .8 && Math.abs(force) > .3)) G.fait[essai] = t; if (G.fait[essai] ? t - G.fait[essai] < 1.3 : a < 6.5) q = essai; }
-      if (enJeu) { if (jeu.etat === 1 && a < 11) q = 'chasse'; else if (jeu.etat === 2) { q = 'calme'; v = borne((t - jeu.touche - .25) / (ATTENTE - .25)); } }
-      if (ici === 'secoue') { q = S.tombe ? S.touche ? 'suite' : '' : S.e > .45 ? 'encore' : 'secoue'; v = S.tombe ? 0 : S.e; }
-    }
-  }
-  if (q !== G.etat) { G.etat = q; if (q) { G.mot.textContent = DIRE[q]; const c = G.m.classList; c.toggle('agir', q !== 'suite'); c.toggle('patience', q === 'calme'); } G.m.classList.toggle('la', !!q); }
-  v = Math.round(v * 100) / 100; if (v !== G.v) { G.v = v; G.m.style.setProperty('--v', v); }
-  /* une main montre le geste sur l'arbre, et s'en va dès qu'on y touche */
-  const montre = !calme && a > .7 && (q === 'pousse' || q === 'chasse' || q === 'secoue' || q === 'tient') && !prise && t - doigt.t > 1.5 && !G.fait[q]; G.arbre = q !== 'chasse'; G.o += ((montre ? 1 : 0) - G.o) * (1 - Math.exp(-dt * (montre ? 5 : 14))); if (G.o < .004 && !montre) { if (G.o) { G.o = 0; G.main.style.opacity = 0; } G.ph = -Math.PI / 2; return; }
-  G.ph += dt * (q === 'secoue' ? 6.4 : q === 'chasse' ? 3.1 : 3.6); const large = Math.min(q === 'chasse' ? e.T * .4 : e.T * .3, 118), s = Math.sin(G.ph), x = W / 2 + large * s, y = q === 'chasse' ? e.sol - e.T * (.6 + .12 * Math.cos(G.ph * 2)) : e.sol - e.T * (.47 - .03 * s * s);
+  const ici = la ? la.m.id : '', cle = la ? MOTS.indexOf(la) * 10 + (ici === 'jeu' ? jeu.etat : ici === 'secoue' && S.touche ? 2 : 1) : -1;
+  if (cle !== G.cle) { G.neuf = !!la && la === G.k; if (la && G.k && MOTS.indexOf(la) > MOTS.indexOf(G.k)) G.su++; G.k = la; G.cle = cle; G.depuis = t; if (la) { const n = [...la.m.children].filter(c => !c.hidden).map(c => c.textContent).join(' ').trim().split(/\s+/).length; G.lit = G.neuf ? borne(.8 + n * .12, 1.8, 3.6) : G.su < 2 ? 2 : borne(1 + n * .17, 2.4, 7); } }
+  const a = t - G.depuis; let q = ''; if (la && Pv > .3) { q = 'suite'; if (A && !calme && e.T >= 118) { if (enJeu && jeu.etat < 3 && !(jeu.etat === 1 && a > 11)) q = jeu.etat === 1 ? 'chasse' : ''; else if (ici === 'secoue' && !S.touche) q = S.tombe ? '' : 'secoue'; } }
+  G.etat = q;
+  /* sur le côté, juste au-dessus du texte : elle dort pendant qu'on lit. Les mots viennent seulement au début, et après un geste sur l'arbre */
+  const la2 = q === 'suite' && la.o > .6 && t - G.bouge > .7, eveil = la2 && a > G.lit, vu = !la2 ? '' : !eveil ? 'la' : G.su < 2 || G.neuf ? 'la eveil mots' : 'la eveil'; if (vu !== G.vu) { if (vu && !G.vu) G.m.style.top = (la.y - 80).toFixed(1) + 'px'; G.vu = vu; G.m.className = 'geste ' + vu; }
+  /* sur l'arbre : elle s'en va dès qu'on y touche */
+  const montre = !calme && a > .7 && (q === 'chasse' || q === 'secoue') && !prise && t - doigt.t > 1.5; G.arbre = q !== 'chasse'; G.o += ((montre ? 1 : 0) - G.o) * (1 - Math.exp(-dt * (montre ? 5 : 14))); if (G.o < .004 && !montre) { if (G.o) { G.o = 0; G.main.style.opacity = 0; } G.ph = -Math.PI / 2; return; }
+  G.ph += dt * (q === 'chasse' ? 3.1 : 6.4); const large = Math.min(q === 'chasse' ? e.T * .4 : e.T * .3, 118), s = Math.sin(G.ph), x = W / 2 + large * s, y = q === 'chasse' ? e.sol - e.T * (.6 + .12 * Math.cos(G.ph * 2)) : e.sol - e.T * (.47 - .03 * s * s);
   G.main.style.opacity = G.o.toFixed(3); G.main.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(s * 9).toFixed(1)}deg)`;
 }
 function suivant() { const n = MOTS[MOTS.indexOf(G.k) + 1]; if (n) scrollTo({ top: film.offsetTop + ARRET(n) * H * PAS, behavior: calme ? 'instant' : 'smooth' }); else $('#appel').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); }
-/* et si on touche la consigne elle-même, elle fait le geste à notre place */
-G.m.addEventListener('click', () => {
-  const t = performance.now() / 1000, q = G.etat; G.m.blur(); if (q === 'suite') return suivant();
-  if (q === 'pousse' || q === 'tient') { G.fait[q] = t; force = 1.3; } else if (q === 'chasse') { jeu.n = 9; jeu.touche = t; volet(2); } else if (q === 'secoue' || q === 'encore') { S.tours += 2; S.e = Math.min(1, S.e + .56); S.geste = t; force = S.e > .6 ? -1.3 : 1.3; if (S.e >= 1) lache2(-1); } reveille();
-});
+/* comme dans une story, toucher le texte amène au suivant. Jamais pendant qu'il y a quelque chose à faire sur l'arbre */
+{ let bas = null, defile = -9; const la = () => performance.now() / 1000; addEventListener('scroll', () => { defile = G.bouge = la(); }, { passive: true }); addEventListener('pointerdown', e => { G.bouge = la(); bas = e.isPrimary && la() - defile > .25 ? { x: e.clientX, y: e.clientY, t: la() } : null; }, { passive: true });
+  scene.addEventListener('click', e => { const main = G.m.contains(e.target), touche = tactile && bas && la() - bas.t < .4 && Math.hypot(e.clientX - bas.x, e.clientY - bas.y) < 9 && e.clientY > solEcran + 26 && !e.target.closest('a,button,input'); if (main) G.m.blur(); if ((main || touche) && G.etat === 'suite' && G.k && G.k.o > .9) suivant(); }); }
 
 /* au doigt, un geste amène toujours au texte suivant, sinon un coup rapide en saute la moitié et on perd le fil */
 if (tactile && window.CSS && CSS.supports('scroll-snap-stop', 'always')) {
@@ -773,10 +775,10 @@ for (const F of FORMES) {
 const bloc = $('#mails'); $$('[data-appel]').forEach(a => a.addEventListener('click', () => compte('appel')));
 function situe() { const r = bloc.getBoundingClientRect(), passe = r.bottom < innerHeight * .4, forme = FORMES[1].getBoundingClientRect(), a = $('#appel').getBoundingClientRect(), devant = !inscrit && (scrollY < innerHeight * .3 || (forme.top < innerHeight && forme.bottom > 0)) || (a.top < innerHeight * .8 && a.bottom > 60); tete.classList.toggle('plein', film.getBoundingClientRect().bottom < innerHeight - 24); tete.classList.toggle('pendant', devant); tete.classList.toggle('apres', inscrit || passe); if (r.top < innerHeight * .6 && !passe) compte('bloc'); }
 $('#descends').addEventListener('click', e => { e.currentTarget.blur(); scrollTo({ top: film.offsetTop + .56 * H * PAS, behavior: calme ? 'instant' : 'smooth' }); });
-addEventListener('scroll', () => { reveille(); situe(); }, { passive: true }); addEventListener('resize', () => { if (innerWidth !== W || Math.abs(scene.clientHeight - H) > 1) mesure(); situe(); }); addEventListener('visibilitychange', reveille); if (window.ResizeObserver) new ResizeObserver(() => { if (Pv < .4) mesure(); }).observe(porte);
+addEventListener('scroll', () => { reveille(); situe(); }, { passive: true }); addEventListener('resize', () => { if (innerWidth !== W || Math.abs(scene.clientHeight - H) > 1 || barre()) mesure(); situe(); }); addEventListener('visibilitychange', reveille); if (window.ResizeObserver) { new ResizeObserver(() => { if (Pv < .4) mesure(); }).observe(porte); new ResizeObserver(() => { if (barre()) mesure(); }).observe(sonde); }
 function accueille() { const m = memoire.lit(SITE + '-mail'); if (!ESSAI && memoire.lit(SITE + '-suite')) fait(false); else if (m && !ESSAI) for (const F of FORMES) if (!F.adresse.value) { F.adresse.value = m; $('.prenom', F).classList.add('la'); } situe(); reveille(); }
 addEventListener('pageshow', accueille); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesure); mesure(); accueille();
-window.INNER = { S, get plie() { return A ? A.th : 0; }, va: p => scrollTo({ top: film.offsetTop + p * H * PAS, behavior: 'instant' }) };
+window.INNER = { S, get plie() { return A ? A.th : 0; }, G, jeu, va: p => scrollTo({ top: film.offsetTop + p * H * PAS, behavior: 'instant' }) };
 })();
 
 </script>

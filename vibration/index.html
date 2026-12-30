@@ -388,7 +388,7 @@ dialog button{margin-top:1.1rem;min-height:48px;padding:0 1.4rem;border-radius:9
 <footer class="pied"><div><a href="/">Synabz</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" class="souligne" data-legal>Mentions légales</button></div></footer>
 <dialog id="legal" aria-label="Mentions légales">
   <p>Ce site est édité par Robin Meuter, Pesche (Couvin), Belgique, numéro d’entreprise 0770.470.703. Contact <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Hébergement Hostinger International Ltd.</p>
-  <p>Ton adresse mail est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le mot que tu as commenté, pour t’ouvrir ce guide. Si tu choisis une question à la fin, elle est gardée aussi, pour préparer notre échange. Si tu coches la case, elle sert aussi à t’envoyer mes mails, et tu peux arrêter quand tu veux. Elle est gardée jusqu’à ce que tu demandes de l’effacer. Ton navigateur la retient aussi, pour ne pas te la redemander.</p>
+  <p>Ton adresse mail est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le mot que tu as commenté, pour t’ouvrir ce guide. Si tu choisis une question à la fin, elle est gardée aussi, pour préparer notre échange. Si tu coches la case, elle sert aussi à t’envoyer mes mails, et tu peux arrêter quand tu veux. Elle est gardée jusqu’à ce que tu demandes de l’effacer. Ton navigateur la retient aussi, pour ne pas te la redemander. Les visites sont comptées par jour, sans cookie et sans rien garder qui permette de te reconnaître.</p>
   <p>Tu peux demander à voir, à corriger ou à effacer tes données en m’écrivant. Tu peux aussi te plaindre auprès de l'<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">Autorité de protection des données</a>. Quand tu réserves un appel, c’est Calendly qui reçoit ton nom et ton adresse.</p>
   <p>Ce guide ne remplace pas un suivi médical ou psychologique.</p>
   <button type="button" data-ferme>Fermer</button>
@@ -679,12 +679,22 @@ function monte(f) {
 }
 
 /* ---------- l'adresse mail ouvre le guide ---------- */
-const GUIDE = document.body.dataset.guide, SITE = document.documentElement.dataset.site, ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
+const GUIDE = document.body.dataset.guide, PAGE = GUIDE, SITE = document.documentElement.dataset.site, ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
 const lien = new URLSearchParams(location.search), ESSAI = lien.has('essai'); /* avec ?essai dans l'adresse, la page se referme à chaque visite */
 const memoire = { lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, ecrit(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+/* on compte les passages par jour, sans cookie et sans rien garder sur la personne. ?moi une fois dans l'adresse, et ce navigateur ne compte plus */
+const COMPTEUR = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-visites', dejaCompte = new Set(); if (lien.has('moi')) memoire.ecrit(SITE + '-moi', '1');
+const muet = SITE !== 'synabz' || ESSAI || navigator.webdriver || !!memoire.lit(SITE + '-moi') || ((performance.getEntriesByType('navigation')[0] || {}).type || 'navigate') !== 'navigate';
+const origine = (() => {
+  const l = k => (lien.get(k) || '').toLowerCase(), c = l('de') + ' ' + l('utm_content') + ' ' + l('utm_medium'), s = l('utm_source'), r = document.referrer; if (location.hash === '#lire') return 'accueil';
+  for (const k of ['bio', 'story', 'video', 'mail', 'youtube', 'tiktok']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
+  if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
+})();
+function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { navigator.sendBeacon ? navigator.sendBeacon(COMPTEUR, t) : fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true }).catch(() => {}); } catch (e) {} }
+setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
 const F = $('#formulaire'), etat = $('#etat'), bouton = $('button[type=submit]', F); let ratees = 0, garde = '';
 function ouvre(anime) {
-  document.body.classList.add('ouvert'); F.hidden = true; $('#guide').hidden = false; $('#entrer').hidden = false; document.dispatchEvent(new CustomEvent('ouvert', { detail: anime })); marche(); suitLecture();
+  document.body.classList.add('ouvert'); compte('ouvert'); F.hidden = true; $('#guide').hidden = false; $('#entrer').hidden = false; document.dispatchEvent(new CustomEvent('ouvert', { detail: anime })); marche(); suitLecture();
   if (anime) { document.activeElement && document.activeElement.blur(); setTimeout(() => $('#guide').scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }), calme ? 0 : 950); }
 }
 /* une faute de frappe dans gmail.com ou hotmail.com : on propose la bonne adresse, sans l'imposer */
@@ -718,9 +728,9 @@ F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); F.adresse.
 /* ---------- où on en est dans la lecture ---------- */
 let lecture = false;
 function suitLecture() {
-  if (lecture) return; lecture = true; const P = $$('.partie'), ou = $('#ou'), fil = $('#fil'), L = $$('.plan a'), H = $('.haut'), O = $('.ouverture');
+  if (lecture) return; lecture = true; const P = $$('.partie'), ou = $('#ou'), fil = $('#fil'), L = $$('.plan a'), H = $('.haut'), O = $('.ouverture'), Z = $('#fin');
   const lit = () => {
-    const y = innerHeight * .42; let i = -1; P.forEach((p, k) => { if (p.getBoundingClientRect().top < y) i = k; });
+    const y = innerHeight * .42; let i = -1; P.forEach((p, k) => { if (p.getBoundingClientRect().top < y) i = k; }); if (i >= 0) compte('partie' + (i + 1)); if (Z && Z.getBoundingClientRect().top < innerHeight * .8) compte('fin');
     const g = $('#guide').getBoundingClientRect(), k = borne((y - g.top) / Math.max(1, g.height - innerHeight * .5)); fil.style.transform = `scaleX(${k})`;
     H.classList.toggle('clair', O.getBoundingClientRect().bottom < 62); ou.textContent = i < 0 ? '' : `Partie ${i + 1} sur ${P.length}`; L.forEach((a, n) => a.classList.toggle('ici', n === i));
   };
@@ -1187,7 +1197,7 @@ $('#legal').addEventListener('click', e => { if (e.target.id === 'legal' || e.ta
 
 /* ---------------------------------------------------------------- la fin du guide : une question, puis un moment */
 const mailConnu = () => ESSAI ? '' : memoire.lit(SITE + '-mail');
-function avance(etape, question) { const mail = mailConnu(); if (!mail) return; try { fetch(ENVOI, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, etape, question }) }).catch(() => {}); } catch (e) {} }
+function avance(etape, question) { compte(etape); const mail = mailConnu(); if (!mail) return; try { fetch(ENVOI, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, etape, question }) }).catch(() => {}); } catch (e) {} }
 (() => {
   const Q = $$('.questions button'), V = $('#vers'), A = $('#appel'); let choisie = '';
   const adresse = q => { const u = new URL(A.dataset.lien), mail = mailConnu(), mot = lien.get('mot'); if (mot) u.searchParams.set('utm_term', mot.slice(0, 30)); if (mail) u.searchParams.set('email', mail); u.searchParams.set('a1', `${document.title.split(' | ')[0]}. La question qui me reste en tête, « ${q} »`); return u.href; };

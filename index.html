@@ -18,7 +18,7 @@
 <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/icone-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Tous tes futurs existent déjà, et ta vibration est la clé pour y accéder. Robin t'apprend à comprendre ton énergie et à la développer avec les techniques du yoga et la science des chakras.">
+<meta name="description" content="Libère-toi de tes pensées et élève ta vibration. En 5 mails, Robin t'explique la première étape, comment ton mental fonctionne et comment ton subconscient ferme tes chakras.">
 <meta name="theme-color" content="#141235">
 <link rel="preload" href="fonts/cormorant-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/corps.webp" as="image">
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .btn:hover{filter:brightness(1.07)}
 .btn:active{transform:translateY(1px)}
 
-.haut{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(9px + env(safe-area-inset-top)) var(--marge) 16px;background:linear-gradient(rgba(20,18,53,.92) 30%,rgba(20,18,53,0));pointer-events:none}
+.haut{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(9px + env(safe-area-inset-top)) var(--marge) 24px;background:linear-gradient(rgba(20,18,53,.97) 56%,rgba(20,18,53,0));pointer-events:none}
 .haut a{pointer-events:auto;text-decoration:none}
 .marque{font:600 1.75rem/1.5 var(--serif);color:var(--dore)}
 .pastille{display:inline-flex;align-items:center;min-height:44px;padding:0 1.05rem .12rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--or);font-weight:500;font-size:1.06rem;color:var(--dore);background:rgba(20,18,53,.5)}
@@ -65,7 +65,27 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- les scènes qui avancent avec le défilement ---------- */
 .film{position:relative}
-#film1{height:calc(max(var(--vh),540px)*4.42)}
+#film1{height:calc(max(var(--vh),540px)*5.04)}
+/* l'accueil : la promesse en haut, le dessin au milieu, l'adresse en bas */
+.accueil{position:absolute;z-index:3;top:0;left:0;right:0;height:max(var(--vh),540px);display:flex;flex-direction:column;align-items:center;padding:calc(66px + env(safe-area-inset-top)) var(--marge) calc(10px + env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+.accueil>*{pointer-events:auto}
+.accueil .promesse{pointer-events:none}
+.accueil h1{margin:0 auto}
+.accueil h1 span{white-space:nowrap}
+.accueil .promesse p{max-width:25rem;margin:.55rem auto 0;font-size:1.22rem;line-height:1.34;color:var(--lavande);text-wrap:balance}
+.accueil .porte{width:100%;max-width:27rem;margin-top:auto}
+.accueil .invite{margin-top:.75rem}
+.inscription{width:100%;margin:0 auto;text-align:left}
+.prenom{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility 0s .3s}
+.prenom.la{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s}
+.prenom>div{min-height:0;overflow:hidden}
+.prenom input{display:block;width:calc(100% - 6px);height:50px;margin:9px 3px 3px;padding:0 1.2rem;border:0;border-radius:999px;background:#F7F5FF;font:400 1.12rem/1.2 var(--sans);color:#1A1540;outline:0;appearance:none}
+.prenom input::placeholder{color:#645E95;opacity:1}
+.prenom input:focus{box-shadow:0 0 0 3px var(--or)}
+.inscription .petit{margin-top:.6rem;padding:0;text-align:center;text-wrap:balance;font-size:.98rem;line-height:1.32}
+.recu{text-align:center}
+.recu .fait{font:600 1.7rem/1.1 var(--serif);color:var(--dore);text-wrap:balance}
+.recu .btn{margin-top:.8rem}
 .colle{position:sticky;top:0;height:var(--vh);min-height:540px;overflow:hidden}
 .colle canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .texte{position:absolute;z-index:2;top:62px;left:18px;right:18px;height:calc(var(--vh)*.33 - 54px);min-height:128px}
@@ -78,26 +98,37 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mot i svg,.ensemble i svg{display:block;width:100%;height:100%;overflow:visible}
 .mot.centre h2{font-size:clamp(2.6rem,11.6vw,4rem)}
 .mot.cle h2{font-size:clamp(2.02rem,8.5vw,3.5rem);line-height:1.03}
-h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
-.mot.ouverture p{font-size:1.32rem;color:var(--lavande);margin-top:.7rem}
+h1{font-size:clamp(2.35rem,min(11.6vw,7.4vh),3.6rem);line-height:.96}
+@media (max-width:999px){.accueil h1 span:nth-child(n+2){display:block}.accueil h1 span:first-child{display:block}}
 .quatre span{color:var(--second);transition:color .35s}
 .quatre .la{color:var(--dore);font-weight:500}
-.mot.ouverture .invite{font-size:1.2rem;color:var(--dore);margin:0}
+.invite{font-size:1.12rem;color:var(--dore);margin:0}
 .invite::after{content:"";display:block;width:1.5px;height:22px;margin:7px auto 0;background:var(--or);transform-origin:50% 0;animation:descend 2.6s ease-in-out infinite}
 @keyframes descend{0%{transform:scaleY(0)}55%{transform:none;opacity:1}100%{transform:none;opacity:0}}
-.bas .ouverture{justify-content:flex-end}
 .jauge{justify-content:center!important}
 .jauge .nom{font-size:1.1rem;color:var(--lavande)}
 .barre{position:relative;width:100%;max-width:21rem;height:5px;margin-top:20px;border-radius:5px;background:var(--filet,#37326B)}
 .barre::before{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(90deg,#5B50B4,#A394E0 45%,#F3D592);clip-path:inset(0 calc(100% - var(--v,0)*100%) 0 0 round 5px)}
 .barre b{position:absolute;top:50%;left:calc(var(--v,0)*100%);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#FFFDF4;box-shadow:0 0 0 6px rgba(227,191,114,.26),0 0 calc(10px + var(--v,0)*34px) calc(var(--v,0)*9px) rgba(243,213,146,.75)}
 
-/* ---------- le guide ---------- */
-.guide{padding:clamp(4.6rem,17vw,6.4rem) var(--marge) clamp(2.4rem,8vw,4.5rem);text-align:center}
-.guide h2{max-width:16ch;margin:0 auto}
+/* ---------- les cinq mails ---------- */
+.mails{padding:clamp(4.2rem,15vw,6.4rem) var(--marge) clamp(2.6rem,9vw,4.5rem);text-align:center}
+.mails h2{margin:0 auto;font-size:clamp(2.2rem,10.4vw,4.4rem)}
+.mails h2 span{display:block;white-space:nowrap}
 .annonce{text-wrap:balance;max-width:26rem;margin:.85rem auto 0;font-size:1.3rem;line-height:1.36;color:var(--lavande)}
+.mails .inscription{max-width:27rem;margin-top:2rem}
+.mails .recu{max-width:27rem;margin:2rem auto 0}
+.matins{list-style:none;counter-reset:m;max-width:27rem;margin:.6rem auto 0;padding:0;text-align:left}
+.matins li{counter-increment:m;position:relative;padding:0 0 1.35rem 3.1rem}
+.matins li::before{content:counter(m);position:absolute;left:0;top:.05rem;width:2.05rem;height:2.05rem;border-radius:50%;display:grid;place-items:center;font:600 1.3rem/1 var(--serif);padding-bottom:.12em;color:#1A1540;background:linear-gradient(180deg,#F6DD9F,#DDB35F);box-shadow:0 0 0 5px rgba(227,191,114,.16)}
+.matins li:not(:last-child)::after{content:"";position:absolute;left:1.02rem;top:2.5rem;bottom:-.05rem;width:1.5px;background:linear-gradient(var(--or),rgba(227,191,114,.3))}
+/* la suite du chemin : un cercle encore vide, et une lumière qui monte dedans */
+.matins .ensuite{padding-top:.2rem}
+.matins .ensuite::before{content:"";top:.25rem;background:radial-gradient(circle at 50% 50%,rgba(251,227,174,.95) 0 11%,rgba(227,191,114,.28) 34%,rgba(27,22,73,.9) 62%);box-shadow:inset 0 0 0 1.5px var(--or),0 0 18px 2px rgba(227,191,114,.35)}
+.matins li:nth-last-child(2)::after{background:repeating-linear-gradient(var(--or) 0 4px,transparent 4px 9px)!important}
+.matins h3{font-size:1.62rem;line-height:1.08;text-wrap:balance}
+.matins p{margin-top:.2rem;line-height:1.34}
 #corde{display:block;width:calc(100% + 2*var(--marge));height:clamp(158px,43vw,236px);margin:.5rem calc(var(--marge)*-1) .7rem}
-.guide form{max-width:30rem;margin:0 auto;text-align:left}
 .hors{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .rang{display:flex;gap:5px;padding:5px;border-radius:999px;background:#F7F5FF}
 .rang:focus-within{box-shadow:0 0 0 3px var(--or)}
@@ -110,36 +141,8 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
 .etat{font-weight:500;color:var(--dore)}
 .etat:not(:empty){padding:.55rem 0 .1rem 1.15rem}
 .etat button,.petit button{font-weight:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:.22em;padding:.5rem 0;margin:-.5rem 0}
-.case{display:flex;align-items:center;gap:.75rem;min-height:50px;margin-top:.35rem;padding-left:.35rem;line-height:1.3;cursor:pointer}
-.case input{appearance:none;flex:none;width:25px;height:25px;margin:0;border-radius:7px;border:1.5px solid #8F84DA;background:rgba(255,255,255,.05);cursor:pointer}
-.case input:checked{border-color:var(--or);background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.6l4 4 8-9' fill='none' stroke='%231A1540' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
 .petit{padding-left:.35rem;font-size:1.05rem;line-height:1.4;color:#B7B1E2}
 .petit+.petit{margin-top:.6rem}
-/* les cinq mails : une carte à cocher, cinq points posés sur son bord, un par matin */
-.offre{position:relative;margin-top:1.05rem;border:1.5px solid rgba(143,132,218,.62);border-radius:21px;background:rgba(74,61,176,.2);transition:border-color .3s,background .3s}
-.offre .case{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:.3rem .75rem;min-height:0;margin:0;padding:.85rem 1rem .9rem}
-.offre .titre{grid-column:1/-1;font:600 1.5rem/1.15 var(--serif);letter-spacing:-.01em;color:var(--dore)}
-.offre .case input{margin-top:.12rem}
-.offre .case span{font-size:1.1rem;line-height:1.32;color:#DAD6F8}
-.perles{position:absolute;top:-6.5px;right:20px;display:flex;gap:9px;pointer-events:none}
-.perles i{width:12px;height:12px;border-radius:50%;background:#1A1649;box-shadow:inset 0 0 0 1.5px #8F84DA;transition:background .25s,box-shadow .25s}
-.perles i:nth-child(2){transition-delay:.08s}.perles i:nth-child(3){transition-delay:.16s}.perles i:nth-child(4){transition-delay:.24s}.perles i:nth-child(5){transition-delay:.32s}
-.offre.oui{border-color:var(--or);background:rgba(96,80,196,.3)}
-.oui .perles i{background:#F6DD9F;box-shadow:0 0 0 3px rgba(227,191,114,.22),0 0 11px 1px rgba(246,221,159,.6)}
-.offre .prenom{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility 0s .3s}
-.offre .prenom>div{min-height:0;overflow:hidden}
-.offre.oui .prenom{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s}
-.offre .prenom input,.relance input{display:block;width:calc(100% - 1.6rem);height:48px;margin:3px .8rem .85rem;padding:0 1.05rem;border:0;border-radius:999px;background:#F7F5FF;font:400 1.12rem/1.2 var(--sans);color:#1A1540;outline:0;appearance:none}
-.offre .prenom input::placeholder,.relance input::placeholder{color:#645E95;opacity:1}
-.offre .prenom input:focus,.relance input:focus{box-shadow:0 0 0 3px var(--or)}
-.offre.appelle{animation:appel 1.7s ease}
-.offre.appelle .perles i{animation:perle .75s ease both}.offre.appelle .perles i:nth-child(2){animation-delay:.16s}.offre.appelle .perles i:nth-child(3){animation-delay:.32s}.offre.appelle .perles i:nth-child(4){animation-delay:.48s}.offre.appelle .perles i:nth-child(5){animation-delay:.64s}
-@keyframes appel{35%{border-color:var(--or)}}
-@keyframes perle{45%{background:#F6DD9F;box-shadow:0 0 0 3px rgba(227,191,114,.22),0 0 11px 1px rgba(246,221,159,.6)}}
-@media (prefers-reduced-motion:reduce){.offre,.offre *{animation:none!important;transition:none!important}}
-.offre+*{margin-top:.8rem}.offre~.petit{margin-top:.8rem}
-.guide .btn.grand{margin-top:.4rem}
-
 /* ---------- science et spiritualité ---------- */
 .lien{padding:clamp(3.2rem,12vw,7rem) var(--marge) clamp(3rem,11vw,7rem);text-align:center}
 .lien h2{max-width:15ch;margin:0 auto}
@@ -195,12 +198,10 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
 
 @media (max-height:650px) and (max-width:999px){
   .texte{top:56px}
-  h1{font-size:clamp(2.6rem,12vw,3rem)}
   .mot h2{font-size:clamp(1.9rem,9vw,2.15rem)}
   .mot.centre h2{font-size:clamp(2.1rem,10vw,2.5rem)}
   .mot.cle h2{font-size:clamp(1.7rem,7.9vw,1.95rem)}
   .mot p{font-size:1.1rem;margin-top:.35rem;line-height:1.3}
-  .mot.ouverture p{font-size:1.2rem;margin-top:.5rem}
   .mot i{width:38px;height:38px}
 }
 @media (min-width:640px){
@@ -226,8 +227,14 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
   .mot i{width:70px;height:70px;margin-bottom:.7rem}
   .mot.serre h2{font-size:clamp(2.7rem,4.3vw,5rem);max-width:29vw}
   .mot.serre p{max-width:25.5vw}
-  h1{font-size:clamp(3.3rem,5.2vw,6rem)}
-  .bas .ouverture{justify-content:flex-start}
+  h1{font-size:clamp(3rem,min(4.5vw,8vh),5.2rem)}
+  .accueil{align-items:flex-start;justify-content:center;text-align:left;padding-block:70px 40px}
+  .accueil h1{margin:0}
+  .accueil h1 span{display:block}
+  .accueil .promesse p{margin-left:0;max-width:24rem;font-size:1.3rem}
+  .accueil .porte{margin-top:1.7rem;max-width:26rem}
+  .accueil .inscription .petit,.accueil .recu{text-align:left}
+  .accueil .invite{margin-top:2rem}
   .invite::after{margin-left:0}
   .jauge{justify-content:flex-start!important}
   .robin{max-width:80rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,27rem) 1fr;gap:6rem;align-items:center}
@@ -241,17 +248,30 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
 <body>
 <header class="haut">
   <a class="marque" href="#debut">Synabz</a>
-  <div class="suivant"><a class="pastille" href="#guide">Lire le guide</a><a class="pastille" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=accueil&utm_content=entete" data-appel="entete" target="_blank" rel="noopener">Réserver un appel</a></div>
+  <div class="suivant"><a class="pastille" href="#mails">Les 5 mails</a><a class="pastille" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=accueil&utm_content=entete" data-appel="entete" target="_blank" rel="noopener">Réserver un appel</a></div>
 </header>
 
 <main id="debut">
 
 <section class="film" id="film1" aria-label="Ton état vibratoire choisit ton chemin">
+  <div class="accueil" id="accueil">
+    <div class="promesse"><h1><span>Libère-toi</span> <span>de tes pensées,</span> <span>élève ta vibration.</span></h1>
+    <p>En 5 mails, je t’explique la première étape. Comment ton mental fonctionne, et comment ton subconscient ferme tes chakras.</p></div>
+    <div class="porte"><form class="inscription" data-mot="ACCUEIL" novalidate>
+    <div class="rang"><label class="hors" for="adresse1">Ton adresse mail</label><input id="adresse1" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ton adresse mail" required aria-describedby="etat1"><button type="submit">Les recevoir</button></div>
+    <div class="prenom"><div><input name="prenom" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="Ton prénom" aria-label="Ton prénom"></div></div>
+    <p class="etat" id="etat1" role="status"></p>
+    <p class="hors" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
+    <p class="petit"><span class="accord">Gratuit. Un mail par matin, puis de mes nouvelles de temps en temps. Tu arrêtes quand tu veux.</span></p>
+  </form>
+  <div class="recu" hidden><p class="fait">C’est noté. Le premier mail arrive demain à 7&nbsp;h.</p><a class="btn" href="/vibration/#lire">Lire mon guide en attendant</a></div></div>
+    <p class="invite">Défile vers le bas</p>
+  </div>
   <div class="colle">
     <canvas id="chemin" aria-hidden="true"></canvas>
     <div class="texte">
-      <div class="mot ouverture" data-de="-1" data-a=".12"><h1>Tous tes futurs existent déjà.</h1><p>Ta vibration est la clé pour y accéder.</p></div>
-      <div class="mot" data-de=".12" data-a=".68"><h2>Quand elle monte, ton&nbsp;chemin&nbsp;change.</h2><p>Tu vois des chemins que tu ne voyais pas, et tu oses les prendre.</p></div>
+      <div class="mot" data-de="-.13" data-a=".15"><h2>Tous tes futurs existent&nbsp;déjà.</h2><p>Ta vibration est la clé pour y accéder.</p></div>
+      <div class="mot" data-de=".15" data-a=".68"><h2>Quand elle monte, ton&nbsp;chemin&nbsp;change.</h2><p>Tu vois des chemins que tu ne voyais pas, et tu oses les prendre.</p></div>
       <div class="mot" data-de=".68" data-a="1.08"><h2>C’est la rétrocausalité.</h2><p>On croit que le passé décide de tout. En fait, le futur qui vibre comme toi t’appelle déjà.</p></div>
       <div class="mot serre" data-de="1.08" data-a="1.5"><h2>Ta vibration vient de ton énergie.</h2><p>Elle monte dans ta colonne et forme un champ autour de toi, que sept chakras traversent.</p></div>
       <div class="mot serre" data-de="1.5" data-a="1.98"><h2>Ton inconscient ferme tes chakras.</h2><p class="quatre"><span>Tes peurs</span>, <span>tes souvenirs</span>, <span>tes conditionnements</span> et <span>tes croyances</span> bloquent ton énergie.</p></div>
@@ -265,29 +285,24 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
       <div class="mot cle" data-de="2.96" data-a="99"><h2>J’élève mon état vibratoire, donc je choisis un autre chemin.</h2><p>C’est ça, manifester.</p></div>
     </div>
     <div class="bas">
-      <div class="mot ouverture" data-de="-1" data-a=".12"><p class="invite">Défile vers le bas</p></div>
-      <div class="mot jauge" data-de=".12" data-a="99"><span class="nom">Ton état vibratoire</span><div class="barre"><b></b></div></div>
+      <div class="mot jauge" data-de="-.13" data-a="99"><span class="nom">Ton état vibratoire</span><div class="barre"><b></b></div></div>
     </div>
   </div>
 </section>
 
-<section class="guide" id="guide" aria-labelledby="titre-guide">
-  <h2 id="titre-guide">Comment élever ta&nbsp;vibration&nbsp;?</h2>
-  <p class="annonce">Ton corps émet en permanence. Ce guide te montre comment choisir ce qu’il émet.</p>
+<section class="mails" id="mails" aria-labelledby="titre-mails">
+  <h2 id="titre-mails"><span>La première étape,</span> <span>en cinq matins</span></h2>
+  <p class="annonce">On comprend d’abord ce qui retient ton énergie. Tu n’as rien à préparer, juste à lire.</p>
   <canvas id="corde" aria-hidden="true"></canvas>
-  <form id="formulaire" novalidate>
-    <div class="rang"><label class="hors" for="adresse">Ton adresse mail</label><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ton adresse mail" required aria-describedby="etat"><button type="submit">Lire le guide</button></div>
-    <p class="etat" id="etat" role="status"></p>
-    <div class="offre" id="offre">
-      <label class="case"><b class="titre">Et ce qui la fait baisser ?</b> <input type="checkbox" name="suite"><span>Je veux les 5 mails qui l’expliquent, un par matin, puis de tes nouvelles de temps en temps.</span></label>
-      <span class="perles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <div class="prenom"><div><input name="prenom" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="Ton prénom" aria-label="Ton prénom"></div></div>
-    </div>
+  <ol class="matins"><li><h3>La vraie essence du yoga</h3><p>Et ce ne sont pas les postures.</p></li><li><h3>Pourquoi la même pensée revient toujours</h3><p>Ce que les Yoga Sutras appellent une trace, et nous le subconscient.</p></li><li><h3>Quel chakra ferme ta pensée&nbsp;?</h3><p>Il y en a sept. Tu vas trouver la tienne.</p></li><li><h3>Tu n’es pas tes pensées</h3><p>Une lampe et un miroir sale suffisent à le comprendre.</p></li><li><h3>Comment ta vibration remonte</h3><p>Ton énergie est déjà là, on arrête de la retenir.</p></li><li class="ensuite"><h3>Et ensuite, la deuxième étape</h3><p>Les techniques de circulation énergétique, pour ouvrir le canal central, déployer ton énergie et augmenter ta vibration. Celle-là, on la fait ensemble.</p></li></ol>
+  <form class="inscription" data-mot="ACCUEIL BAS" novalidate>
+    <div class="rang"><label class="hors" for="adresse2">Ton adresse mail</label><input id="adresse2" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ton adresse mail" required aria-describedby="etat2"><button type="submit">Les recevoir</button></div>
+    <div class="prenom"><div><input name="prenom" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="Ton prénom" aria-label="Ton prénom"></div></div>
+    <p class="etat" id="etat2" role="status"></p>
     <p class="hors" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
-    <p class="petit">Gratuit, 4 minutes de lecture. Le guide t’arrive aussi par mail. <button type="button" id="savoir" aria-expanded="false" aria-controls="donnees">En savoir plus</button></p>
-    <p class="petit" id="donnees" hidden>Ton adresse est gardée par Robin Meuter chez Supabase, en Europe, et c’est Resend qui envoie les mails. Sans la case, tu reçois seulement le guide. Avec la case, tu reçois aussi les cinq mails, puis de temps en temps une idée, une pratique ou une invitation à travailler avec moi. Tu arrêtes quand tu veux. Tu peux demander à la voir ou à l’effacer en m’écrivant à <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Le détail est dans les mentions légales, en bas de la page.</p>
+    <p class="petit"><span class="accord">Gratuit. Un mail par matin, puis de mes nouvelles de temps en temps. Tu arrêtes quand tu veux.</span></p>
   </form>
-  <a class="btn grand" id="reprendre" href="/vibration/#lire" hidden>Reprendre le guide</a>
+  <div class="recu" hidden><p class="fait">C’est noté. Le premier mail arrive demain à 7&nbsp;h.</p><a class="btn" href="/vibration/#lire">Lire mon guide en attendant</a></div>
 </section>
 
 <section class="lien" id="lien">
@@ -325,17 +340,17 @@ h1{font-size:clamp(3rem,13vw,5.6rem);line-height:.9}
   <h2>Et toi, quel chemin tu choisis&nbsp;?</h2>
   <p>Trente minutes en visio, gratuites. On regarde ce qui te bloque, tu repars avec une première piste, et tu décides de la suite tranquillement.</p>
   <a class="btn grand" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=accueil&utm_content=bas" data-appel="bas" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
-  <p class="ou-bien">Ou commence par <a href="#guide" id="vers-guide">le guide</a>, quatre minutes de lecture.</p>
+  <p class="ou-bien">Ou commence par <a href="#mails" id="vers-mails">les 5 mails</a>, un par matin.</p>
 </section>
 
 </main>
 
 <footer class="pied">
   <div class="signature" aria-hidden="true"><span>Synabz</span><b></b><span class="reflet">Synabz</span></div>
-  <nav aria-label="Liens du site"><a href="#guide">Le guide</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" id="voir-legal" aria-expanded="false" aria-controls="legal">Mentions légales</button></nav>
+  <nav aria-label="Liens du site"><a href="#mails">Les 5 mails</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" id="voir-legal" aria-expanded="false" aria-controls="legal">Mentions légales</button></nav>
   <div class="legal" id="legal" hidden>
     <p>Ce site est édité par Robin Meuter, Pesche (Couvin), Belgique, numéro d’entreprise 0770.470.703. Contact <a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a>. Hébergement Hostinger International Ltd.</p>
-    <p>Quand tu laisses ton adresse mail pour lire le guide, elle est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le réseau d’où tu viens. Elle sert à t’envoyer ce guide. Si tu choisis une question à la fin du guide, elle est gardée aussi, pour préparer notre échange. Si tu demandes les cinq mails, ton adresse sert aussi à te les envoyer, puis à t’écrire de temps en temps, avec une idée, une pratique ou une invitation à travailler avec moi. Tu peux arrêter quand tu veux. Ton prénom et ton fuseau horaire servent à t’appeler par ton nom et à t’écrire le matin. Les mails partent par Resend, une société américaine, qui reçoit pour cela ton adresse et le texte du mail. Ton adresse est gardée jusqu’à ce que tu demandes de l’effacer. Ton navigateur la retient aussi, pour ne pas te la redemander. Les visites sont comptées par jour, sans cookie et sans rien garder qui permette de te reconnaître.</p>
+    <p>Quand tu demandes les cinq mails, ton adresse est gardée par Robin Meuter chez Supabase, en Europe, avec la date et le réseau d’où tu viens. Elle sert à t’envoyer le guide et les cinq mails, puis à t’écrire de temps en temps, avec une idée, une pratique ou une invitation à travailler avec moi. Tu peux arrêter quand tu veux. Ton prénom et ton fuseau horaire servent à t’appeler par ton nom et à t’écrire le matin. Si tu choisis une question à la fin du guide, elle est gardée aussi, pour préparer notre échange. Les mails partent par Resend, une société américaine, qui reçoit pour cela ton adresse et le texte du mail. Ton adresse est gardée jusqu’à ce que tu demandes de l’effacer. Ton navigateur la retient aussi, pour ne pas te la redemander. Les visites sont comptées par jour, sans cookie et sans rien garder qui permette de te reconnaître.</p>
     <p>Tu peux demander à voir, à corriger ou à effacer tes données en m’écrivant. Tu peux aussi te plaindre auprès de l'<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">Autorité de protection des données</a>. Quand tu réserves un appel, c’est Calendly qui reçoit ton nom et ton adresse mail, pour que je puisse t’envoyer le lien.</p>
     <p>L’accompagnement ne remplace pas un suivi médical ou psychologique.</p>
     <p>Anatomie adaptée de Z-Anatomy et BodyParts3D, CC BY-SA 4.0.</p>
@@ -617,7 +632,7 @@ class Corps extends Toile {
 const DEPART = .27, SOMMET = .97, HAUTE = ['opportunités', 'argent', 'manifestation'], BASSE = ['manque de chance', 'problèmes de santé'];
 class Chemin extends Toile {
   constructor(c) {
-    super(c); this.v = this.vl = DEPART; this.q = 0; this.arrivee = calme ? 1 : -.16; this.S = corpsNeuf(); this.S.champ = .3; this.S.lueur = .55; this.S.monte = 1; graine = 90210;
+    super(c); this.v = this.vl = DEPART; this.q = 0; this.part = 0; this.repos = { q: 0, y: 0 }; this.S = corpsNeuf(); this.S.champ = .3; this.S.lueur = .55; this.S.monte = 1; graine = 90210;
     const U = [.045, .155, .33, .52, .72, .93], der = U.length - 1; this.N = [{ u: 0, p: 0, v: 0, n: -1, e: [] }]; this.A = []; this.F = [];
     const relie = (i, u, n) => { const j = this.N.push({ u, p: 0, v: 0, n, e: [], pere: this.A.length }) - 1; this.A.push({ a: i, b: j, n: n - 1, l: 0, on: false, des: 0 }); this.N[i].e.push(this.A.length - 1); return j; };
     const pousse = (i, n) => {
@@ -645,6 +660,11 @@ class Chemin extends Toile {
     const { w, h, large } = this; this.haut = large ? h * .115 : h * .33 + (h < 650 ? 27 : 17); const bas = large ? h * .96 : h - 134, dispo = bas - this.haut; this.cy = (this.haut + bas) / 2;
     this.HB = large ? Math.min(h * .6, w * .33) : Math.min(dispo * .76, w * .55); this.WX = w * (large ? .545 : .835); this.WY = dispo * (large ? .455 : .475); this.Z = this.HB * (large ? .47 : .43) / (.045 * this.WX);
     this.r0 = w * (large ? .545 : .236); this.r1 = w * (large ? .46 : .108); this.bord = w - (large ? w * .045 : 18);
+    /* à l'arrivée, le personnage tient entre la promesse et l'adresse, quel que soit l'écran */
+    this.repos = { q: 0, y: this.cy }; if (!large) {
+      const a = accueil.getBoundingClientRect().top, p = $('.promesse', accueil).getBoundingClientRect().bottom - a, G = $('.porte', accueil).getBoundingClientRect().top - a - p, H = q => { const e = doux(q); return this.HB * Math.pow(this.Z, -e) * (1 + .5 * e); };
+      let q = 0; while (q < .6 && H(q) > G * .93) q += .01; this.repos = { q, y: p + G * .5 };
+    }
     /* l'écart entre les branches s'adapte à la hauteur de l'écran, pour que les trois mots tiennent toujours */
     const z = this.Z, P = this.N[1], Q = this.N[this.A[P.e[2]].b], x0 = this.r0 + P.u * this.WX * z, x3 = this.r0 + Q.u * this.WX * z, k = x3 - x0, y3 = -Q.v * this.WY * z, B = [x0, x0 + k * .45, x3 - k * .42, x3], C = [0, 0, y3 + Q.pente * this.WY / this.WX * k * .42, y3];
     const val = (T, u) => { const i = 1 - u; return i * i * i * T[0] + 3 * i * i * u * T[1] + 3 * i * u * u * T[2] + u * u * u * T[3]; }; let lo = 0, hi = 1; for (let g = 0; g < 18; g++) { const u = (lo + hi) / 2; if (val(B, u) < this.bord) lo = u; else hi = u; }
@@ -653,7 +673,7 @@ class Chemin extends Toile {
   /* v : l'état vibratoire. actif : le chakra qu'on montre. ouverts : combien sont ouverts. champ : force du champ, sinon elle suit v */
   regle(o) { if (o.v !== this.v) { this.v = o.v; this.choisit(); } this.voulu = o; this.sens = o.sens; Object.assign(this.alV, { rep: 0, axe: 0, haut: 0, mh: 0, mb: 0, deux: 0, appel: 0, or: 1, nom: 1 }, o.al); }
   avance(dt, s) {
-    let b = false; if (this.arrivee < 1 && (corps.complete || temps > 5)) { this.arrivee = Math.min(1, this.arrivee + dt / 2.7); b = true; } if (this.suit && this.suit(dt)) b = true; if (vers(this, 'vl', this.v, this.voulu.vif ? 9 : 2.6, dt)) b = true; const S = this.S, v = this.vl, o = this.voulu;
+    let b = false; if (this.suit && this.suit(dt)) b = true; if (vers(this, 'vl', this.v, this.voulu.vif ? 9 : 2.6, dt)) b = true; const S = this.S, v = this.vl, o = this.voulu;
     if (vers(S, 'champ', o.champ ?? .04 + 1.02 * v, 3, dt)) b = true; if (vers(S, 'lueur', o.lueur ?? .45 + .55 * Math.min(1, v * 1.15), 3, dt)) b = true; const n = o.ouverts ?? Math.floor(v * 7.4); S.monte = o.monte ?? Math.max(1, n);
     for (let i = 0; i < 7; i++) { if (vers(S.ouvert, i, i < n ? 1 : 0, i < n ? 3.2 - (o.actif === 7 ? i * .28 : 0) : 6, dt)) b = true; if (vers(S.taille, i, i === o.actif ? 1.15 : .45, 3.4, dt)) b = true; }
     for (let i = 0; i < 4; i++) if (vers(S.noeud, i, o.noeuds ? o.noeuds[i] : 0, o.noeuds && o.noeuds[i] ? 4 : 5, dt)) b = true;
@@ -665,7 +685,7 @@ class Chemin extends Toile {
   }
   peint(t) {
     if (!this.w) return; const { ctx, w, h, N, A, large } = this, e = doux(borne(this.q)), z = Math.exp(Math.log(this.Z) * (1 - e));
-    const rx = entre(this.r0, this.r1, e), ry = this.cy, X = u => rx + u * this.WX * z, ecart = entre(this.ec, 1, borne(e * 2)), Y = v => ry - v * this.WY * ecart * z, inc = this.WY * ecart / this.WX;
+    const rx = entre(this.r0, this.r1, e), ry = entre(this.repos.y, this.cy, doux(this.part)), X = u => rx + u * this.WX * z, ecart = entre(this.ec, 1, borne(e * 2)), Y = v => ry - v * this.WY * ecart * z, inc = this.WY * ecart / this.WX;
     const bez = a => { const P = N[a.a], Q = N[a.b], x0 = X(P.u), x3 = X(Q.u), y0 = Y(P.v), y3 = Y(Q.v), k = x3 - x0; return [x0, y0, x0 + k * .45, y0 - P.pente * inc * k * .45, x3 - k * .42, y3 + Q.pente * inc * k * .42, x3, y3]; };
     const sur = (B, u) => { const i = 1 - u, b0 = i * i * i, b1 = 3 * i * i * u, b2 = 3 * i * u * u, b3 = u * u * u; return [b0 * B[0] + b1 * B[2] + b2 * B[4] + b3 * B[6], b0 * B[1] + b1 * B[3] + b2 * B[5] + b3 * B[7]]; };
     const trace = a => { const B = bez(a); ctx.beginPath(); ctx.moveTo(B[0], B[1]); ctx.bezierCurveTo(B[2], B[3], B[4], B[5], B[6], B[7]); };
@@ -754,11 +774,14 @@ class Chemin extends Toile {
 /* ------------------------------------------------------------------ le défilement fait avancer l'histoire */
 const PAS = .14, D0 = 1.98, FIN = D0 + 7 * PAS;
 $$('.mot.centre').forEach(m => { const c = +m.dataset.c; m.dataset.de = D0 + c * PAS; m.dataset.a = D0 + (c + 1) * PAS; $('i', m).innerHTML = lotusSVG(c); });
+/* l'accueil occupe le premier écran et s'en va avec le défilement. L'histoire commence quand il est parti */
+const AVANT = .62, accueil = $('#accueil');
 function filme(el, toile, joue) {
-  const colle = $('.colle', el), jauge = $('.jauge', el), lots = ['.texte', '.bas'].map(z => $$(z + ' .mot', el).map(m => ({ m, de: +m.dataset.de, a: +m.dataset.a, o: 0, vu: -1 }))); let P = -1;
+  const colle = $('.colle', el), jauge = $('.jauge', el), lots = ['.texte', '.bas'].map(z => $$(z + ' .mot', el).map(m => ({ m, de: +m.dataset.de, a: +m.dataset.a, o: 0, vu: -1 }))); let P = -9;
   toile.suit = dt => {
-    const n = el.clientHeight / colle.clientHeight - 1, but = borne(-el.getBoundingClientRect().top / colle.clientHeight, 0, n), d = but - P, net = P < 0 || calme; let b = true;
+    const n = el.clientHeight / colle.clientHeight - 1, but = borne(-el.getBoundingClientRect().top / colle.clientHeight, 0, n) - AVANT, d = but - P, net = P < -8 || calme; let b = true;
     if (net || Math.abs(d) < .0008) { b = P !== but; P = but; } else P += d * (1 - Math.exp(-dt * 10));
+    const la0 = accueil.contains(document.activeElement) ? 1 : 1 - borne((P + AVANT - .2) / .3); if (accueil.o !== la0) { accueil.o = la0; accueil.style.opacity = la0; accueil.style.visibility = la0 < .01 ? 'hidden' : 'visible'; }
     joue(P);
     for (const lot of lots) {
       const la = lot.find(k => P >= k.de && P < k.a), autre = lot.some(k => k !== la && k.o > .3);
@@ -773,11 +796,11 @@ function filme(el, toile, joue) {
 }
 const chemin = new Chemin($('#chemin')), MONTEE = [.17, .27, .46, .54, .62, .84, .97], CHUTE = [.97, .6, .46, .27, .06], quatre = $$('.quatre span');
 filme($('#film1'), chemin, P => {
-  chemin.q = P < 1 ? Math.max(borne(chemin.arrivee), borne(P / .2)) : P < 2.3 ? 1 - borne((P - 1.06) / .28) : borne((P - FIN + .02) / .3);
+  chemin.part = borne((P + .44) / .42); chemin.q = P < 1 ? Math.max(chemin.repos.q, chemin.part) : P < 2.3 ? 1 - borne((P - 1.06) / .28) : borne((P - FIN + .02) / .3);
   const c = borne(Math.floor((P - D0) / PAS + 1e-6), 0, 6), n = P < 1.53 ? 0 : P < D0 ? Math.min(4, Math.floor((P - 1.53) / .09 + 1e-6) + 1) : 4, m = doux(borne((P - .02) / .54));
   quatre.forEach((e, i) => e.classList.toggle('la', i < n));
   chemin.regle(
-    P < .68 ? { v: entre(DEPART, SOMMET, m), vif: true, sens: 1, ouverts: Math.floor(m * 7.4), al: { axe: 1, haut: 1, mh: 1, mb: 1 - doux(borne((m - .1) / .3)), rep: P < .12 ? .5 : 0, nom: 0 } } :
+    P < .68 ? { v: entre(DEPART, SOMMET, m), vif: true, sens: 1, ouverts: Math.floor(m * 7.4), al: { axe: 1, haut: 1, mh: 1, mb: 1 - doux(borne((m - .1) / .3)), rep: P < .15 ? .5 : 0, nom: 0 } } :
     P < 1.08 ? { v: SOMMET, sens: -1, al: { axe: 1, mh: 1, appel: 1, nom: 0 } } :
     P < 1.5 ? { v: SOMMET, sens: 1, ouverts: 0, monte: 7, lueur: 1, champ: P < 1.2 ? 0 : 1.05 } :
     P < D0 ? { v: CHUTE[n], sens: 1, ouverts: 0, monte: [7, 5, 3, 2, 1][n], lueur: [1, .8, .55, .3, .1][n], champ: [1.05, .78, .52, .28, .05][n], noeuds: [0, 1, 2, 3].map(i => i < n ? 1 : 0) } :
@@ -797,7 +820,7 @@ deux.dessus = (ctx, x, y, e, w, h) => {
   const yy = h - 23; ctx.beginPath(); ctx.arc(X, yy, 19, 0, TAU); ctx.fillStyle = '#F3D592'; ctx.fill(); ctx.strokeStyle = '#1A1540'; ctx.lineWidth = 2.2; ctx.beginPath(); for (const s of [-1, 1]) { ctx.moveTo(X + s * 5, yy - 5); ctx.lineTo(X + s * 10, yy); ctx.lineTo(X + s * 5, yy + 5); } ctx.stroke();
 };
 
-/* ------------------------------------------------------------------ le guide : une corde qui vibre, une adresse, et la porte s'ouvre */
+/* ------------------------------------------------------------------ les cinq mails : une corde qui vibre, une adresse, et le guide en attendant */
 const GUIDE = 'synabz-vibration', PAGE = 'accueil', SITE = 'synabz', ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
 const lien = new URLSearchParams(location.search), ESSAI = lien.has('essai'), PORTE = ESSAI ? '/vibration/?essai#lire' : '/vibration/#lire';
 const memoire = { lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, ecrit(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
@@ -811,14 +834,14 @@ const origine = (() => {
 })();
 function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { navigator.sendBeacon ? navigator.sendBeacon(COMPTEUR, t) : fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true }).catch(() => {}); } catch (e) {} }
 setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
-const F = $('#formulaire'), etat = $('#etat'), envoyer = $('button[type=submit]', F), JUSTE = /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/; let ratees = 0, garde = '', lu = false;
+const FORMES = $$('.inscription'), BASSE_F = FORMES[1], JUSTE = /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/; let ratees = 0, garde = '', inscrit = false;
 
 /* au repos une seule grande onde violette. Elle se divise à mesure qu'on s'approche, puis qu'on écrit, jusqu'à sept ondes dorées */
 class Corde extends Toile {
   constructor(c) { super(c); this.n = 1; this.poids = [1, 0, 0, 0, 0, 0, 0]; this.ph = [0, 1, 2, 3, 4, 5, 6].map(k => k * 1.7); this.chocs = []; this.eclat = 0; }
   but() {
-    const r = this.c.getBoundingClientRect(), k = borne((innerHeight * .98 - r.top) / (innerHeight * .5)); if (lu) return 1 + Math.round(k * 6); const v = F.adresse.value.trim(), vue = 1 + Math.round(k * 2);
-    return JUSTE.test(v) ? 7 : Math.max(vue, document.activeElement === F.adresse ? 4 + Math.min(2, Math.floor(v.length / 6)) : v ? 4 : 1);
+    const r = this.c.getBoundingClientRect(), k = borne((innerHeight * .98 - r.top) / (innerHeight * .5)); if (inscrit) return 1 + Math.round(k * 6); const v = BASSE_F.adresse.value.trim(), vue = 1 + Math.round(k * 2);
+    return JUSTE.test(v) ? 7 : Math.max(vue, document.activeElement === BASSE_F.adresse ? 4 + Math.min(2, Math.floor(v.length / 6)) : v ? 4 : 1);
   }
   avance(dt) {
     let b = vers(this, 'n', this.but(), 2.1, dt); for (let k = 0; k < 7; k++) { this.poids[k] = doux(borne(1 - Math.abs(this.n - 1 - k))); if (!calme) this.ph[k] += dt * (1.75 + .5 * k); }
@@ -855,38 +878,43 @@ function mieux(m) {
   if (/^gmail\./.test(d)) return m.slice(0, k + 1) + 'gmail.com';
   const p = PROCHES.map(x => [ecart(d, x), x]).sort((a, b) => a[0] - b[0])[0]; return p[0] <= 2 ? m.slice(0, k + 1) + p[1] : '';
 }
-const dit = t => { etat.textContent = t; }, FAUTE = 'Vérifie ton adresse mail, il manque quelque chose.';
+const FAUTE = 'Vérifie ton adresse mail, il manque quelque chose.', phrase = e => e.textContent.replace(/\s+/g, ' ').trim();
 const reseau = () => { const s = (lien.get('utm_source') || '').toLowerCase(), r = document.referrer; return /^(ig|instagram)/.test(s) || /instagram\.com/.test(r) ? 'instagram' : /^(fb|facebook)/.test(s) || /facebook\.com/.test(r) ? 'facebook' : ''; };
-/* la case des cinq mails : le prénom apparaît quand on la coche, et les cinq points s'allument une fois l'adresse valable */
-const heureIci = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(), phrase = e => e.textContent.replace(/\s+/g, ' ').trim(), jourMeme = () => new Date().toDateString();
-const offre = $('#offre'); function bascule() { if (offre) offre.classList.toggle('oui', F.suite.checked); }
-function appelle() { if (!offre || offre.vue || F.suite.checked) return; offre.vue = true; offre.classList.add('appelle'); setTimeout(() => offre.classList.remove('appelle'), 1700); }
-const lesMails = () => F.suite.checked ? { accord: true, accord_texte: phrase($('.case', F)), prenom: F.prenom ? F.prenom.value.trim() : '', fuseau: heureIci } : { accord: false, fuseau: heureIci };
-F.suite.addEventListener('change', () => { bascule(); if (F.suite.checked) { corde.touche(1.6); reveille(); } });
-function entrer(mail) { if (!ESSAI) { memoire.ecrit(GUIDE, '1'); if (mail) { memoire.ecrit('synabz-mail', mail); if (F.suite.checked) memoire.ecrit('synabz-suite', jourMeme()); } } corde.eclat = 1; corde.touche(2.2); setTimeout(() => { location.href = PORTE; }, calme ? 0 : 620); }
-async function envoie() {
-  const mail = F.adresse.value.trim(); if (!JUSTE.test(mail)) { dit(FAUTE); F.adresse.focus(); return; }
-  const bon = mail !== garde && mieux(mail);
-  if (bon) { garde = mail; dit(`Tu voulais dire ${bon}\u00a0? `); const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Oui, corriger'; b.addEventListener('click', () => { F.adresse.value = bon; envoie(); }); etat.append(b); return; }
-  envoyer.disabled = true; dit('Un instant…'); let r = null, j = null;
-  try {
-    r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, ...lesMails(), mot: 'ACCUEIL', plateforme: reseau(), site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) });
-    j = await r.json();
-  } catch (e) { /* pas de réseau */ }
-  if (r && r.ok && j && j.ok) { entrer(mail); return; }
-  envoyer.disabled = false;
-  if (r && r.status === 422) { dit(j && j.message || FAUTE); F.adresse.focus(); return; }
-  if (++ratees > 1) { entrer(''); return; } /* si le service est en panne, on ne retient pas la personne plus de deux fois */
-  dit(j && j.message || 'Ça n’a pas marché. Réessaie dans un instant.');
+const heureIci = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+/* une fois l'adresse laissée, les deux formulaires deviennent la même réponse : quand arrive le premier mail, et le guide en attendant */
+function fait(neuf) {
+  inscrit = true; for (const F of FORMES) { F.hidden = true; const R = F.nextElementSibling; R.hidden = false; $('a', R).href = PORTE; if (!neuf) { $('.fait', R).textContent = 'Tes mails sont en route.'; $('a', R).textContent = 'Reprendre le guide'; } }
+  chemin.mesure();
+  corde.eclat = neuf ? 1 : 0; if (neuf) corde.touche(2.2); reveille();
 }
-F.addEventListener('submit', e => { e.preventDefault(); envoie(); });
-F.adresse.addEventListener('input', () => { dit(''); corde.touche(1); if (JUSTE.test(F.adresse.value.trim())) appelle(); }); for (const e of ['focus', 'blur']) F.adresse.addEventListener(e, reveille);
-$('#savoir').onclick = e => { const d = $('#donnees'); d.hidden = !d.hidden; e.currentTarget.setAttribute('aria-expanded', !d.hidden); };
+for (const F of FORMES) {
+  const etat = $('.etat', F), envoyer = $('button[type=submit]', F), prenom = $('.prenom', F), dit = t => { etat.textContent = t; };
+  /* le prénom se montre dès qu'on commence à écrire son adresse */
+  const montre = () => { if (F.adresse.value.trim()) prenom.classList.add('la'); };
+  async function envoie() {
+    const mail = F.adresse.value.trim(); if (!JUSTE.test(mail)) { dit(FAUTE); F.adresse.focus(); return; }
+    const bon = mail !== garde && mieux(mail);
+    if (bon) { garde = mail; dit(`Tu voulais dire ${bon}\u00a0? `); const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Oui, corriger'; b.addEventListener('click', () => { F.adresse.value = bon; envoie(); }); etat.append(b); return; }
+    envoyer.disabled = true; dit('Un instant…'); let r = null, j = null;
+    try {
+      r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ guide: GUIDE, mail, accord: true, accord_texte: 'Recevoir les 5 mails. ' + phrase($('.accord', F)), prenom: F.prenom.value.trim(), fuseau: heureIci, mot: F.dataset.mot, plateforme: reseau(), site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value }) });
+      j = await r.json();
+    } catch (e) { /* pas de réseau */ }
+    envoyer.disabled = false;
+    if (r && r.ok && j && j.ok) { dit(''); if (!ESSAI) { memoire.ecrit(GUIDE, '1'); memoire.ecrit(SITE + '-mail', mail); memoire.ecrit(SITE + '-suite', new Date().toDateString()); } compte('inscrit'); document.activeElement && document.activeElement.blur(); fait(true); return; }
+    if (r && r.status === 422) { dit(j && j.message || FAUTE); F.adresse.focus(); return; }
+    if (++ratees > 1) { location.href = PORTE; return; } /* si le service est en panne, le guide s'ouvre quand même */
+    dit(j && j.message || 'Ça n’a pas marché. Réessaie dans un instant.');
+  }
+  F.addEventListener('submit', e => { e.preventDefault(); envoie(); });
+  F.adresse.addEventListener('input', () => { dit(''); montre(); if (F === BASSE_F) corde.touche(1); }); F.adresse.addEventListener('change', montre);
+  for (const e of ['focus', 'blur']) F.adresse.addEventListener(e, reveille);
+}
 
-/* une personne qui a déjà le guide le reprend où elle veut, et l'en-tête lui propose directement l'appel */
-const tete = $('.haut'), bloc = $('#guide'); let attente = 0; $$('[data-appel]').forEach(a => a.addEventListener('click', () => compte('appel')));
-function situe() { const r = bloc.getBoundingClientRect(), passe = r.bottom < innerHeight * .45, devant = !lu && !passe && r.top < innerHeight * .62; tete.classList.toggle('pendant', devant); clearTimeout(attente); if (devant) attente = setTimeout(() => compte('bloc'), 700); tete.classList.toggle('apres', lu || passe); }
-function accueille() { lu = !ESSAI && !!memoire.lit(GUIDE); F.hidden = lu; $('#reprendre').hidden = !lu; const v = $('#vers-guide'); v.href = lu ? PORTE : '#guide'; const m = memoire.lit('synabz-mail'); if (m && !lu && !ESSAI && !F.adresse.value) F.adresse.value = m; envoyer.disabled = false; bascule(); dit(''); situe(); reveille(); }
+/* l'en-tête mène aux mails tant qu'on ne les a pas demandés, puis à l'appel. Il se tait quand un formulaire est à l'écran */
+const tete = $('.haut'), bloc = $('#mails'); let attente = 0; $$('[data-appel]').forEach(a => a.addEventListener('click', () => compte('appel')));
+function situe() { const r = bloc.getBoundingClientRect(), passe = r.bottom < innerHeight * .45, devant = !inscrit && !passe && (scrollY < innerHeight * .4 || r.top < innerHeight * .62); tete.classList.toggle('pendant', devant); clearTimeout(attente); if (r.top < innerHeight * .62 && !passe) attente = setTimeout(() => compte('bloc'), 700); tete.classList.toggle('apres', inscrit || passe); }
+function accueille() { const m = memoire.lit(SITE + '-mail'); if (!ESSAI && memoire.lit(SITE + '-suite')) fait(false); else if (m && !ESSAI) for (const F of FORMES) if (!F.adresse.value) { F.adresse.value = m; $('.prenom', F).classList.add('la'); } situe(); reveille(); }
 addEventListener('pageshow', accueille); addEventListener('scroll', situe, { passive: true }); addEventListener('resize', situe); accueille();
 
 $$('[data-lotus]').forEach(e => { e.innerHTML = lotusSVG(+e.dataset.lotus); });

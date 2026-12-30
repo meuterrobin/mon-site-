@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:site_name" content="Inner Clarity">
-<meta property="og:title" content="Tu penses trop, et tu le sais.">
+<meta property="og:title" content="Tu penses trop et tu ne peux pas l’arrêter.">
 <meta property="og:description" content="Mes meilleures pistes pour en sortir, en 5 mails. Celles que j’enseigne aux personnes que j’accompagne.">
 <meta property="og:url" content="https://innerclarity.io/">
 <meta property="og:image" content="https://innerclarity.io/assets/accueil/partage.jpg">
@@ -66,7 +66,7 @@ main{position:relative;z-index:1}
 @media (max-width:379px){.pastille{padding:0 .8rem;font-size:.94rem}.marque{font-size:1.04rem}}
 
 /* ---------- une seule scène, l'arbre au milieu du début à la fin ---------- */
-.film{position:relative;height:calc(var(--vh)*(1 + 8.54*var(--pas,1)))}
+.film{position:relative;height:calc(var(--vh)*(1 + 9*var(--pas,1)))}
 @media (pointer:coarse){.film{--pas:1.2}}
 .pas-a-pas{scroll-snap-type:y mandatory}
 .halte{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
@@ -74,7 +74,7 @@ main{position:relative;z-index:1}
 .scene,.accueil h1,.valeur,.invite{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .accueil{position:absolute;z-index:3;inset:0 0 auto;height:var(--vh);min-height:530px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:calc(72px + env(safe-area-inset-top)) var(--marge) calc(10px + env(safe-area-inset-bottom));pointer-events:none}
 .accueil a,.accueil button,.accueil input{pointer-events:auto}
-.accueil h1{max-width:20ch}
+.accueil h1{max-width:none;font-size:clamp(1.6rem,8.5vw,2.7rem);line-height:1.1}
 .porte{width:100%;max-width:29rem;margin-top:auto}
 .valeur{font-weight:700;font-size:1.32rem;line-height:1.2;letter-spacing:-.028em;text-wrap:balance}
 .effort{margin:.3rem auto .75rem;max-width:27rem;font-size:1rem;line-height:1.36;color:var(--doux);text-wrap:balance}
@@ -169,7 +169,7 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
   body{font-size:1.17rem}
   :root{--marge:clamp(28px,5vw,64px)}
   .accueil{padding-top:78px;padding-bottom:16px}
-  .accueil h1{max-width:none}
+  .accueil h1{max-width:none;font-size:clamp(1.7rem,min(8.3vw,6.4vh),4rem);line-height:1.08}
   .porte{max-width:33rem}
   .valeur{font-size:1.6rem;max-width:none}
   .effort{font-size:1.12rem;max-width:33rem}
@@ -197,10 +197,10 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
 
 <section class="film" id="film" aria-label="Un arbre en forme de cerveau, embrouillé, qui s’éclaircit quand ses racines poussent">
   <div class="accueil" id="accueil">
-    <h1>Tu&nbsp;penses&nbsp;trop, et&nbsp;tu&nbsp;le&nbsp;sais.</h1>
+    <h1>Tu&nbsp;penses&nbsp;trop et&nbsp;tu ne&nbsp;peux&nbsp;pas l’arrêter.</h1>
     <div class="porte" id="porte">
       <p class="valeur">Mes meilleures pistes, en&nbsp;5&nbsp;mails</p>
-      <p class="effort">Celles que j’enseigne aux personnes que j’accompagne. C’est ce que j’ai appris après 2&nbsp;ans de recherches et d’efforts sur l’esprit.</p>
+      <p class="effort">Celles que j’enseigne aux personnes que j’accompagne, après 2&nbsp;ans de méditation et d’apprentissage sur l’esprit.</p>
       <form class="inscription" data-mot="ACCUEIL" novalidate>
       <div class="rang"><label class="hors" for="adresse1">Ton adresse mail</label><input id="adresse1" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ton adresse mail" required aria-describedby="etat1"><button type="submit">Les recevoir</button></div>
       <div class="prenom"><div><input name="prenom" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="Ton prénom" aria-label="Ton prénom"></div></div>
@@ -219,29 +219,30 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
     <div class="mottes" id="mottes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="gains" id="gains" aria-hidden="true"><span>clarté</span><span>confiance</span><span>concentration</span></div>
     <div class="mots" id="mots">
-      <div class="mot" data-de=".42" data-a=".88"><h2>Cet arbre, c’est ton cerveau, toute la&nbsp;journée.</h2><p>Le travail, la maison, les messages, ce qu’il ne faut surtout pas oublier. De l’extérieur, tu gères. À l’intérieur, ça ne s’arrête jamais.</p><p class="defi"><span class="souris">Passe ta souris dessus, un rien le secoue.</span><span class="doigt"><span class="ins">Pousse-le</span> du doigt, un rien le secoue.</span></p></div>
+      <div class="mot" data-de=".42" data-a=".88"><h2>Cet arbre, c’est ton cerveau, toute la&nbsp;journée.</h2><p>Le travail, la maison, les messages, ce qu’il ne faut surtout pas oublier. De l’extérieur, tu gères. À l’intérieur, ça ne s’arrête jamais.</p><p class="passage">Toute ton énergie part dans tes pensées, et ça t’épuise.</p><p class="defi"><span class="souris">Passe ta souris dessus, un rien le secoue.</span><span class="doigt"><span class="ins">Pousse-le</span> du doigt, un rien le secoue.</span></p></div>
       <div class="mot" data-de=".88" data-a="1.34"><h2>Tu analyses tout, tout le&nbsp;temps.</h2><p>Chaque mot, chaque regard, chaque conversation. Tu remarques ce que les autres ne voient pas, et tu imagines déjà la suite.</p><p class="passage">Tu vérifies, tu recommences, et ce n’est jamais assez bien.</p></div>
       <div class="mot" data-de="1.34" data-a="1.8"><h2>Pourtant, au départ, il y a une seule&nbsp;pensée.</h2><p>En réunion, tu parles, et quelqu’un soupire. Tu le remarques, c’est tout. Une pensée dure quelques secondes, puis elle passe.</p></div>
       <div class="mot" data-de="1.8" data-a="2.28"><h2>Sauf que <span class="ins">celle-là</span>, tu la prends pour&nbsp;toi.</h2><p>Tu te dis que tu as dit n’importe quoi, et tu y crois. Tu oublies que c’est juste une pensée.</p><p class="passage">À ce <span class="ins">moment-là</span>, tu t’identifies à elle.</p></div>
-      <div class="mot" data-de="2.28" data-a="2.74"><h2>Alors tu&nbsp;analyses.</h2><p>Tu refais la réunion dans ta tête, tu pèses chaque mot, tu imagines ce qu’ils pensent de toi. Une idée en amène une autre, et tu te fais un film.</p><p class="passage">C’est ça, l’overthinking.</p></div>
-      <div class="mot" data-de="2.74" data-a="3.2"><h2>D’où vient ce besoin de tout&nbsp;analyser&nbsp;?</h2><p>Ta tête croit te protéger. Si tu prévois tout, si tu vérifies tout, si c’est parfait, alors personne ne pourra te juger.</p><p class="passage">Derrière, il y a la peur du regard des autres.</p></div>
-      <div class="mot" data-de="3.2" data-a="3.66"><h2>À force de tout porter, c’est le brouillard&nbsp;mental.</h2><p>La charge mentale prend toute la place. Tu lis trois fois la même page, tu ouvres dix choses, tu en finis deux. Tu n’arrives plus à te concentrer.</p></div>
-      <div class="mot" data-de="3.66" data-a="4.12"><h2>Et malgré tout ce que tu fais, tu perds&nbsp;confiance.</h2><p>On te dit que c’est bien, et toi, tu vois surtout ce qui manque. Tu finis par croire que le problème, c’est toi.</p><p class="passage">Ça aussi, c’est une pensée. Et <span class="ins">celle-là</span> aussi, tu la prends pour toi.</p></div>
-      <div class="mot jeu" data-de="4.12" data-a="4.82" id="jeu">
+      <div class="mot" data-de="2.28" data-a="2.74"><h2>Alors tu&nbsp;analyses.</h2><p>Tu refais la réunion dans ta tête, tu pèses chaque mot, tu imagines ce qu’ils pensent de toi. Une idée en amène une autre, et tu te fais un film.</p><p class="passage">C’est ça, l’overthinking, et ça épuise complètement.</p></div>
+      <div class="mot" data-de="2.74" data-a="3.2"><h2>Mais d’où ça&nbsp;vient&nbsp;?</h2><p>Les Yoga Sutras l’expliquaient déjà il y a seize siècles. Tout ce que tu vis laisse une trace. Elle dort, puis une remarque ou un regard la réveille, et la pensée repart.</p><p class="passage">Dans une journée, il y en a des dizaines qui se réveillent.</p></div>
+      <div class="mot" data-de="3.2" data-a="3.66" id="peur"><h2>Et la plus forte, c’est la peur d’être&nbsp;jugé.</h2><p>Un jour, tu en as souffert, et ta tête a retenu la leçon. Si tu prévois tout, si tu vérifies tout, si c’est parfait, personne ne pourra te juger.</p></div>
+      <div class="mot" data-de="3.66" data-a="4.12"><h2>À force de tout porter, c’est le brouillard&nbsp;mental.</h2><p>La charge mentale prend toute la place. Tu lis trois fois la même page, tu ouvres dix choses, tu en finis deux. Tu n’arrives plus à te concentrer.</p></div>
+      <div class="mot" data-de="4.12" data-a="4.58"><h2>Et malgré tout ce que tu fais, tu perds&nbsp;confiance.</h2><p>On te dit que c’est bien, et toi, tu vois surtout ce qui manque. Tu finis par croire que le problème, c’est toi.</p><p class="passage">Ça aussi, c’est une pensée. Et <span class="ins">celle-là</span> aussi, tu la prends pour toi.</p></div>
+      <div class="mot jeu" data-de="4.58" data-a="5.28" id="jeu">
         <div class="j1"><h2>Alors tu essaies de ne plus y&nbsp;penser.</h2><p><span class="souris"><span class="ins">Chasse-les</span> avec ta souris, pour voir.</span><span class="doigt"><span class="ins">Chasse-les</span> du doigt, pour voir.</span></p></div>
         <div class="j2" hidden><h2>Plus tu les chasses, plus il y en&nbsp;a.</h2><p>C’est ce que tu fais sans arrêt, et c’est ça qui t’épuise. Maintenant, <span class="ins">laisse-les</span>. Ne touche plus à rien.</p></div>
         <div class="j3" hidden><h2>Elles passent toutes&nbsp;seules.</h2><p>Et toi, tu es toujours là, à les regarder.</p><p class="passage">Tu peux les voir, donc tu n’es pas tes pensées.</p><a class="btn" href="#mails">Recevoir les 5 mails</a></div>
       </div>
-      <div class="mot" data-de="4.82" data-a="5.28"><h2>Mais dans ta journée, elles t’emportent&nbsp;encore.</h2><p>Tout va vite. Ton cœur accélère, ton ventre se serre, et ton corps croit à un danger. Tu repars avec elles avant même de les avoir vues.</p></div>
-      <div class="mot" data-de="5.28" data-a="5.9" data-bas data-seul id="secoue">
+      <div class="mot" data-de="5.28" data-a="5.74"><h2>Mais dans ta journée, elles t’emportent&nbsp;encore.</h2><p>Tout va vite. Ton cœur accélère, ton ventre se serre, et ton corps croit à un danger. Tu repars avec elles avant même de les avoir vues.</p></div>
+      <div class="mot" data-de="5.74" data-a="6.36" data-bas data-seul id="secoue">
         <div class="j1"><h2>Secoue ton arbre, pour&nbsp;voir.</h2><p><span class="souris">Passe ta souris dessus, de gauche à droite, plusieurs fois.</span><span class="doigt"><span class="ins">Attrape-le</span> avec ton doigt, et <span class="ins">secoue-le</span> de gauche à droite.</span></p><p class="defi" id="encore">Encore, il commence à lâcher.</p></div>
         <div class="j2" hidden><h2>Et voilà, il se&nbsp;déracine.</h2><p>Un rien suffit. Une remarque, un imprévu, et toute ta journée est par terre.</p></div>
       </div>
-      <div class="mot" data-de="5.9" data-a="6.42" data-bas data-seul><h2>C’est normal, il te manque des&nbsp;racines.</h2><p>Tes pensées, c’est le vent. Personne ne peut l’arrêter. Mais un arbre bien enraciné reste debout, même quand ça souffle fort.</p><p class="passage">Les 5&nbsp;mails, c’est pour commencer. Dans mon accompagnement, on fait pousser trois&nbsp;racines.</p></div>
-      <div class="mot" data-de="6.42" data-a="6.88" data-bas><h2>La première, c’est la&nbsp;respiration.</h2><p>Je t’apprends à calmer ton système nerveux, même entre deux réunions. Ton corps sort de l’alerte, et le brouillard se lève.</p></div>
-      <div class="mot" data-de="6.88" data-a="7.34" data-bas><h2>La deuxième, c’est la pleine&nbsp;conscience.</h2><p>Je t’apprends à observer tes pensées, pour ne plus t’identifier à elles et ne plus en souffrir. Ta concentration revient.</p></div>
-      <div class="mot" data-de="7.34" data-a="7.8" data-bas><h2>La troisième, c’est la&nbsp;visualisation.</h2><p>Je t’apprends à créer de nouveaux chemins neuronaux, et à ne plus entretenir les anciens schémas. Ta confiance revient.</p></div>
-      <div class="mot" data-de="7.8" data-a="99" data-bas><h2>Et un jour, la même pensée&nbsp;revient.</h2><p>Tu la vois, et tu la laisses passer. Tu comprends tes fonctionnements, et tu as les outils pour évoluer.</p><p class="passage">Tu penses encore, mais ça ne t’emporte plus.</p><p class="defi"><span class="ins">Secoue-le</span> encore, il tient.</p></div>
+      <div class="mot" data-de="6.36" data-a="6.88" data-bas data-seul><h2>C’est normal, il te manque des&nbsp;racines.</h2><p>Tes pensées, c’est le vent. Personne ne peut l’arrêter. Mais un arbre bien enraciné reste debout, même quand ça souffle fort. Et ça, ça s’apprend.</p><p class="passage">Les 5&nbsp;mails, c’est pour commencer. Dans mon accompagnement, on fait pousser trois&nbsp;racines.</p></div>
+      <div class="mot" data-de="6.88" data-a="7.34" data-bas><h2>La première, c’est la&nbsp;respiration.</h2><p>Je t’apprends à calmer ton système nerveux, même entre deux réunions. Ton corps sort de l’alerte, et le brouillard se lève.</p></div>
+      <div class="mot" data-de="7.34" data-a="7.80" data-bas><h2>La deuxième, c’est la pleine&nbsp;conscience.</h2><p>Il y a tout un processus pour décortiquer une pensée. D’où elle vient, ce qu’elle réveille, et comment ne plus t’identifier à elle. Je te l’apprends étape par étape, et ta concentration revient.</p></div>
+      <div class="mot" data-de="7.80" data-a="8.26" data-bas><h2>La troisième, c’est la&nbsp;visualisation.</h2><p>Je t’apprends à créer de nouveaux chemins neuronaux, et à ne plus entretenir les anciens schémas. Ta confiance revient.</p></div>
+      <div class="mot" data-de="8.26" data-a="99" data-bas><h2>Et un jour, la même pensée&nbsp;revient.</h2><p>Tu la vois, et tu la laisses passer. Tu comprends tes fonctionnements, et tu as les outils pour évoluer.</p><p class="passage">Tu penses encore, mais ça ne t’emporte plus.</p><p class="defi"><span class="ins">Secoue-le</span> encore, il tient.</p></div>
     </div>
   </div>
 </section>
@@ -250,7 +251,7 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
 <section class="appel" id="appel" aria-labelledby="titre-appel">
   <div class="cadre">
     <h2 id="titre-appel">On en parle&nbsp;?</h2>
-    <p class="annonce">Réserve un créneau, c’est une demi-heure gratuite, en visio. Tu me racontes ce qui tourne dans ta tête en ce moment, et je te dis par quelle racine je commencerais.</p>
+    <p class="annonce">Réserve un créneau, c’est une demi-heure gratuite, en visio. Tu me racontes une pensée qui tourne en ce moment, et on commence à la décortiquer ensemble.</p>
     <a class="btn grand" href="https://calendly.com/meuter-robin/30min?utm_source=innerclarity&utm_medium=accueil&utm_content=bas" data-appel target="_blank" rel="noopener">Réserver mon créneau gratuit</a>
     <p class="avant">Je t’explique aussi comment se passe l’accompagnement, le temps que ça prend et le prix. Tu décides tranquillement.</p>
   </div>
@@ -527,18 +528,19 @@ const ETAPES = [ /* moment, posture de l'arbre à l'écran, ce qui change */
   [1.44, 1, { pens: 0, pelote: .05, fouillis: .3, filets: .1, vent: .15, vif: .3, eclat: 1.04, saute: 0 }], [1.76, 1, {}],
   [2.0, 1, { pelote: .36, fouillis: .5, vif: .05, eclat: 1, vent: .5 }], [2.22, 1, {}],
   [2.4, 1, { pens: 6, pelote: 1, fouillis: 1, saute: .4, vif: 0, vent: 1 }], [2.68, 1, {}],
-  [2.86, 1, { pens: 0, pelote: .5, fouillis: .62, saute: 0, vent: .25, alarme: .32, eclat: .94 }], [3.14, 1, {}],
-  [3.32, 1, { brume: 1, alarme: 0, pelote: .85, fouillis: .84, vent: .4, eclat: 1 }], [3.6, 1, {}],
-  [3.78, 1, { brume: .25, penche: .16, tombe: 1, eclat: .9, pelote: .7 }], [4.06, 1, {}],
-  [4.24, 1, { brume: 0, penche: .02, tombe: .1, eclat: 1, pelote: .6, vent: .7, pens: 4 }], [4.74, 1, {}],
-  [4.94, 1, { pens: 5, pelote: 1, fouillis: .95, saute: .35, alarme: .75, vent: 1.15, penche: .06 }], [5.2, 1, {}],
-  [5.42, 4, { pens: 0, pelote: .9, fouillis: .82, saute: 0, alarme: .2, brume: 0, penche: .03, tombe: .2, vent: .7, a1: .4, a2: .4, a3: .4 }], [5.84, 4, {}],
-  [6.0, 4, { pelote: .8, alarme: .1, vent: .9, a1: .55, a2: .55, a3: .55 }], [6.36, 4, {}],
-  [6.5, 2, { alarme: 0, a1: 1, a2: .12, a3: .12, vent: .9 }], [6.8, 2, { r1: 1, f1: 1, vif: .35 }],
-  [6.94, 2, { a1: .2, a2: 1 }], [7.26, 2, { r2: 1, f2: 1, vif: .65 }],
-  [7.4, 2, { a2: .2, a3: 1 }], [7.72, 2, { r3: 1, f3: 1, penche: 0, tombe: 0, vif: 1, seve: .5, vent: .7 }],
-  [7.82, 2, { a1: .55, a2: .55, a3: .55 }], [8.12, 3, { g: 1, jour: .55, seve: .8, lueurs: .8 }],
-  [8.14, 3, {}], [8.32, 3, { gains: 1, seve: .4 }], [99, 3, {}]];
+  [2.86, 1, { pens: 0, pelote: .3, fouillis: .55, saute: 1, vent: .3, eclat: 1.06, vif: .3 }], [3.14, 1, {}],
+  [3.32, 1, { saute: 0, pelote: .5, fouillis: .62, vent: .25, alarme: .32, eclat: .94, vif: 0 }], [3.6, 1, {}],
+  [3.78, 1, { brume: 1, alarme: 0, pelote: .85, fouillis: .84, vent: .4, eclat: 1 }], [4.06, 1, {}],
+  [4.24, 1, { brume: .25, penche: .16, tombe: 1, eclat: .9, pelote: .7 }], [4.52, 1, {}],
+  [4.70, 1, { brume: 0, penche: .02, tombe: .1, eclat: 1, pelote: .6, vent: .7, pens: 4 }], [5.20, 1, {}],
+  [5.40, 1, { pens: 5, pelote: 1, fouillis: .95, saute: .35, alarme: .75, vent: 1.15, penche: .06 }], [5.66, 1, {}],
+  [5.88, 4, { pens: 0, pelote: .9, fouillis: .82, saute: 0, alarme: .2, brume: 0, penche: .03, tombe: .2, vent: .7, a1: .4, a2: .4, a3: .4 }], [6.30, 4, {}],
+  [6.46, 4, { pelote: .8, alarme: .1, vent: .9, a1: .55, a2: .55, a3: .55 }], [6.82, 4, {}],
+  [6.96, 2, { alarme: 0, a1: 1, a2: .12, a3: .12, vent: .9 }], [7.26, 2, { r1: 1, f1: 1, vif: .35 }],
+  [7.40, 2, { a1: .2, a2: 1 }], [7.72, 2, { r2: 1, f2: 1, vif: .65 }],
+  [7.86, 2, { a2: .2, a3: 1 }], [8.18, 2, { r3: 1, f3: 1, penche: 0, tombe: 0, vif: 1, seve: .5, vent: .7 }],
+  [8.28, 2, { a1: .55, a2: .55, a3: .55 }], [8.58, 3, { g: 1, jour: .55, seve: .8, lueurs: .8 }],
+  [8.60, 3, {}], [8.78, 3, { gains: 1, seve: .4 }], [99, 3, {}]];
 
 const toile = $('#arbre'), film = $('#film'), scene = $('#scene'), accueil = $('#accueil'), porte = $('#porte'), titre = $('h1'), tete = $('.haut'), corps = document.documentElement; corps.classList.add('js');
 let A = null; const relief = new Image(); relief.decoding = 'async';
@@ -566,7 +568,7 @@ function souffle(t, dt, e) {
   const tenu = prise || (t - suit < .35 && Pv >= SECOUE[0] && Pv < SECOUE[1]), but = S.tombe ? .1 * S.sens : tenu ? max * mou(Math.atan(tire / (e.T * .72)) / max) : amp * (w * .8 + 2.6 * force) + max * .5 * penchee, [k, c] = tenu ? [110, 17] : [22, 2.7]; for (let i = 0; i < 3; i++) { A.om += ((but - A.th) * k - A.om * c) * dt / 3; A.th += A.om * dt / 3; } A.th = borne(A.th, -.52, .52); A.vent = w + 1.2 * force + A.om * .8; A.agite = calme ? 0 : .14 + .4 * Math.abs(w) + .9 * Math.min(1.2, Math.abs(force) + Math.abs(A.om) * .55);
 }
 /* on le secoue : avec si peu de racines, il lâche petit à petit, puis il se déracine. Il se relève quand la première racine pousse */
-const S = { e: 0, phi: 0, om: 0, sens: 1, dir: 0, tours: 0, tombe: false, touche: false, depuis: 0, geste: -9, air: 0 }, SECOUE = [5.28, 5.9, 6.42], MOTTES = $$('#mottes i').map(m => ({ m, x: 0, y: 0, vx: 0, vy: 0, o: 0, vu: 0 })), encore = $('#encore');
+const S = { e: 0, phi: 0, om: 0, sens: 1, dir: 0, tours: 0, tombe: false, touche: false, depuis: 0, geste: -9, air: 0 }, SECOUE = [5.74, 6.36, 6.88], MOTTES = $$('#mottes i').map(m => ({ m, x: 0, y: 0, vx: 0, vy: 0, o: 0, vu: 0 })), encore = $('#encore');
 function volet2(k) { $$('#secoue>div').forEach((v, i) => { v.hidden = i !== k - 1; }); }
 function secoue(dx, t) { if (Pv < SECOUE[0] || Pv >= SECOUE[1] || S.tombe || Math.abs(dx) < 1) return; const s = Math.sign(dx); if (s !== S.dir) { S.dir = s; S.tours++; } S.e = Math.min(1, S.e + Math.min(70, Math.abs(dx)) / (tactile ? 700 : 1700)); S.geste = t; if (S.e >= 1 && S.tours > 2) lache2(s); }
 function lache2(s) { if (S.tombe) return; S.tombe = true; S.touche = false; S.sens = s; S.om = .5 * s; if (Math.sign(S.phi) !== s) S.phi = .02 * s; prise = null; tire = 0; volet2(2); terre(9, .8); }
@@ -603,7 +605,7 @@ function pensees(t, dt, e, enJeu) {
     if (touche) { jeu.touche = t; if (t - jeu.ajout > .32 && jeu.n < 12) { jeu.n += doigt.r > 100 ? 2 : 1; jeu.n = Math.min(12, jeu.n); jeu.ajout = t; } if (jeu.etat !== 2 && jeu.n > 4) volet(2); }
     else if (jeu.etat === 2 && t - jeu.touche > 3.6) { volet(3); jeu.parti = t; }
     if (jeu.etat === 3 && t - jeu.parti > .55 && jeu.n > 0) { jeu.n--; jeu.parti = t; }
-  } else if (Pv < 3.9 || Pv > 5) { jeu.n = 4; volet(1); }
+  } else if (Pv < 4.36 || Pv > 5.46) { jeu.n = 4; volet(1); }
   for (let i = 0; i < PENS.length; i++) {
     const p = PENS[i], la = i < n; if (!la && p.o < .01) { p.o = 0; continue; } const a = p.a + (calme ? 0 : .16 * Math.sin(t * .31 + i * 1.7)), [bx, by] = enJeu || i > 2 ? [cx + Math.cos(a) * Math.min(W / 2 - p.l / 2 - 10, T * .6) * p.rx, cy + Math.sin(a) * T * .35 * p.ry] : [W / 2 + (cx - W / 2) * COTE[i][2] + Math.sign(COTE[i][0]) * Math.max(Math.abs(COTE[i][0]) * T, i ? p.l / 2 + T * .1 : 0) + 5 * Math.sin(t * .4 + i * 2), e.sol - COTE[i][1] * T + 4 * Math.sin(t * .53 + i)];
     if (p.o < .01) { p.x = entre(cx, bx, .35); p.y = entre(cy, by, .35); p.vx = p.vy = 0; } p.vx += ((bx - p.x) * 9 - p.vx * 4.2) * dt; p.vy += ((by - p.y) * 9 - p.vy * 4.2) * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (!la) p.y -= dt * 26; p.o += ((la ? 1 : 0) - p.o) * (1 - Math.exp(-dt * (la ? 6 : enJeu ? 3 : 9)));
@@ -617,17 +619,17 @@ const IDEES = $$('#idee span').map(m => ({ m, l: 0, h: 0, vu: -1 }));
 function idee(t, e) {
   const T = e.T, [A1, B1, C1] = IDEES, bord = Math.max(-A1.l / 2 - 12, W / 2 - T * 1.15), cote = Math.max(A1.l / 2 + 8, W / 2 - T * .1 - A1.l / 2), y0 = e.sol - T * .2; let x = 0, y = 0, o = 0, k = 0, c1 = 0;
   if (Pv > 1.28 && Pv < 2.42) { const vient = doux(borne((Pv - 1.3) / .22)), dedans = doux(borne((Pv - 1.8) / .22)), [cx, cy] = A.point(0, .67); x = entre(entre(bord, cote, vient), cx, dedans); y = entre(y0 + (calme ? 0 : 4 * Math.sin(t * .8)), cy, dedans) - Math.sin(Math.PI * dedans) * T * .05; k = dedans; o = pas(1.32, 1.43, Pv) * (1 - pas(2.29, 2.4, Pv)); }
-  else if (Pv > 2.74 && Pv < 3.32) { [x, y] = A.point(0, .62); c1 = pas(2.8, 2.93, Pv) * (1 - pas(3.18, 3.3, Pv)); } /* la peur qui se cache derrière */
-  else if (Pv > 8.02) { const c = calme ? .3 : (t * .125) % 1; x = entre(W / 2 - Math.min(T * .95, W / 2 + A1.l / 2), W / 2 + Math.min(T * .95, W / 2 + A1.l / 2), c); y = y0 + T * .035 * Math.sin(c * 11); o = pas(8.02, 8.16, Pv) * pas(0, .14, c) * (1 - pas(.86, 1, c)); }
+  else if (Pv > 3.2 && Pv < 3.78) { [x, y] = A.point(0, .62); c1 = pas(3.26, 3.39, Pv) * (1 - pas(3.64, 3.76, Pv)); } /* la peur qui se cache derrière */
+  else if (Pv > 8.48) { const c = calme ? .3 : (t * .125) % 1; x = entre(W / 2 - Math.min(T * .95, W / 2 + A1.l / 2), W / 2 + Math.min(T * .95, W / 2 + A1.l / 2), c); y = y0 + T * .035 * Math.sin(c * 11); o = pas(8.48, 8.62, Pv) * pas(0, .14, c) * (1 - pas(.86, 1, c)); }
   if (T < 118) o = c1 = 0;
   [[A1, o * (1 - pas(.35, .75, k))], [B1, o * pas(.45, .85, k)], [C1, c1]].forEach(([b, v]) => { if (v > .004) b.m.style.transform = `translate3d(${(x - b.l / 2).toFixed(1)}px,${(y - b.h / 2).toFixed(1)}px,0) scale(${(.86 + .14 * v).toFixed(3)})`; if (v !== b.vu) { b.vu = v; b.m.style.opacity = v.toFixed(3); } });
 }
 
 /* au doigt, un geste amène toujours au texte suivant, sinon un coup rapide en saute la moitié et on perd le fil */
 if (tactile && window.CSS && CSS.supports('scroll-snap-stop', 'always')) {
-  for (const p of [0, ...MOTS.map(k => k.a > 90 ? 8.36 : k.de < .5 ? .56 : (k.de + k.a) / 2)]) { const i = document.createElement('i'); i.className = 'halte'; i.style.top = `calc(var(--vh)*${(p * PAS).toFixed(3)})`; film.append(i); }
+  for (const p of [0, ...MOTS.map(k => k.a > 90 ? 8.82 : k.de < .5 ? .56 : (k.de + k.a) / 2)]) { const i = document.createElement('i'); i.className = 'halte'; i.style.top = `calc(var(--vh)*${(p * PAS).toFixed(3)})`; film.append(i); }
   /* seulement pendant l'histoire, jamais quand on écrit son adresse ni dans la suite de la page */
-  let tenu = null, libre = 0; const tiens = () => { const v = performance.now() > libre && H > 0 && (scrollY - film.offsetTop) / (H * PAS) < 8.35 && !document.activeElement.matches('input'); if (v !== tenu) { tenu = v; corps.classList.toggle('pas-a-pas', v); } };
+  let tenu = null, libre = 0; const tiens = () => { const v = performance.now() > libre && H > 0 && (scrollY - film.offsetTop) / (H * PAS) < 8.81 && !document.activeElement.matches('input'); if (v !== tenu) { tenu = v; corps.classList.toggle('pas-a-pas', v); } };
   addEventListener('scroll', tiens, { passive: true }); addEventListener('focusin', tiens); addEventListener('focusout', () => setTimeout(tiens, 300)); addEventListener('pageshow', tiens); setTimeout(tiens, 400);
   addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) { libre = performance.now() + 1800; tiens(); } }, true);
 }
@@ -638,7 +640,7 @@ function image(ms) {
   const rf = film.getBoundingClientRect(), dedans = rf.bottom > -20; if (document.hidden || !dedans) return;
   const P = -rf.top / (H * PAS); if (Pv < -8 || calme || Math.abs(P - Pv) > 1.6) Pv = P; else Pv += (P - Pv) * (1 - Math.exp(-dt * (tactile ? 6.5 : 11)));
   if (tactile && !prise && Pa !== null) force = borne(force + borne((P - Pa) * .85, -.09, .09), -1, 1); Pa = P;
-  const e = lis(Math.max(0, Pv)), enJeu = Pv >= 4.12 && Pv < 4.82; lumiere += (lumiereBut - lumiere) * (1 - Math.exp(-dt * .9));
+  const e = lis(Math.max(0, Pv)), enJeu = Pv >= 4.58 && Pv < 5.28; lumiere += (lumiereBut - lumiere) * (1 - Math.exp(-dt * .9));
   if (lumiere > .003) { const k = lumiere * (1 - pas(.5, 1, Pv)); e.pelote *= 1 - .9 * k; e.vif = Math.max(e.vif, .9 * k); e.seve = Math.max(e.seve, k * .9); e.pens *= 1 - k; }
   if (e.T < 118) e.pens = 0; /* arbre trop petit, téléphone couché : pas de pensées, elles se marcheraient dessus */ if (e.T < 170) e.gains = 0;
   if (enJeu) { e.fouillis = entre(.75, 1.1, borne((jeu.n - 3) / 8)); e.pelote = jeu.etat === 3 ? entre(.12, .6, borne(jeu.n / 9)) : entre(.55, 1, borne((jeu.n - 4) / 7)); e.vif = jeu.etat === 3 ? .5 * (1 - borne(jeu.n / 10)) : 0; e.pv = e.pelote; const c = 1 - Math.exp(-dt * 2.2); jeu.pl = entre(jeu.pl ?? e.pelote, e.pelote, c); jeu.fo = entre(jeu.fo ?? e.fouillis, e.fouillis, c); jeu.vi = entre(jeu.vi ?? 0, e.vif, c); e.pelote = jeu.pl; e.fouillis = jeu.fo; e.vif = jeu.vi; } else { jeu.pl = e.pelote; jeu.fo = e.fouillis; jeu.vi = 0; }

@@ -280,6 +280,8 @@ h1{font-size:clamp(3.15rem,14.4vw,5.9rem);line-height:.9}
 .noms{position:absolute;inset:0;pointer-events:none;font-size:1.06rem;color:#D5D0F6}
 .noms span{position:absolute;left:0}
 .toile{position:relative}
+.partage{margin-top:2.6rem;text-align:center;color:var(--second);text-wrap:balance}
+.partage button{color:var(--dore);text-decoration-color:var(--or)}
 dialog{max-width:34rem;width:calc(100% - 32px);border:0;border-radius:24px;padding:1.7rem 1.5rem;background:#F7F5FF;color:#2A2560;font-size:1.1rem;line-height:1.45}
 dialog::backdrop{background:rgba(10,8,32,.72)}
 dialog p+p{margin-top:.8rem}
@@ -382,7 +384,7 @@ dialog button{margin-top:1.1rem;min-height:48px;padding:0 1.4rem;border-radius:9
 <div class="questions" role="group" aria-label="Choisis une question"><button type="button" aria-pressed="false"><span>Quelle est la chaîne sur laquelle tu reviens toujours, même quand tout va bien ?</span></button><button type="button" aria-pressed="false"><span>Qui te l’a transmise ?</span></button><button type="button" aria-pressed="false"><span>Quel centre se ferme le premier quand l’enjeu monte ?</span></button><button type="button" aria-pressed="false"><span><span class="ins">Qu’est-ce</span> que tu tenterais demain, si elle ne décidait plus pour toi ?</span></button></div>
 <div class="vers" id="vers" hidden><div class="moi"><img src="/img/robin-rond.webp" alt="Robin Meuter" width="76" height="76" loading="lazy"><p><b>Robin Meuter</b>Kinésithérapeute de formation, professeur de yoga et formé en neurosciences.</p></div>
 <h3>On la regarde ensemble</h3><p>J’ai noté ta question, on partira de là. Tu me racontes, je te dis ce que j’en comprends, et tu repars avec une première piste. Trente minutes en visio, gratuites, sans engagement.</p>
-<a class="btn" id="appel" data-lien="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide&utm_campaign=vibration" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide&utm_campaign=vibration" target="_blank" rel="noopener">Choisir un moment</a><p class="petit">Tu préfères écrire ? Réponds simplement à mon message privé.</p></div></section>
+<a class="btn" id="appel" data-lien="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide&utm_campaign=vibration" href="https://calendly.com/meuter-robin/30min?utm_source=synabz&utm_medium=guide&utm_campaign=vibration" target="_blank" rel="noopener">Choisir un moment</a><p class="petit" id="ecrire">Tu préfères écrire ? <a href="https://ig.me/m/synabz" target="_blank" rel="noopener"><span class="ins">Envoie-moi</span> un message sur Instagram</a>.</p></div><p class="partage">Quelqu’un à qui ça parlerait ? <button type="button" class="souligne" id="partage">Envoyer ce guide</button></p></section>
 </div>
 </main>
 <footer class="pied"><div><a href="/">Synabz</a><a href="https://www.instagram.com/synabz/" target="_blank" rel="noopener">Instagram</a><button type="button" class="souligne" data-legal>Mentions légales</button></div></footer>
@@ -687,7 +689,7 @@ const COMPTEUR = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-v
 const muet = SITE !== 'synabz' || ESSAI || navigator.webdriver || !!memoire.lit(SITE + '-moi') || ((performance.getEntriesByType('navigation')[0] || {}).type || 'navigate') !== 'navigate';
 const origine = (() => {
   const l = k => (lien.get(k) || '').toLowerCase(), c = l('de') + ' ' + l('utm_content') + ' ' + l('utm_medium'), s = l('utm_source'), r = document.referrer; if (location.hash === '#lire') return 'accueil';
-  for (const k of ['bio', 'story', 'video', 'mail', 'youtube', 'tiktok']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
+  for (const k of ['bio', 'story', 'video', 'mail', 'partage', 'youtube', 'tiktok']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
   if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
 })();
 function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { navigator.sendBeacon ? navigator.sendBeacon(COMPTEUR, t) : fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true }).catch(() => {}); } catch (e) {} }
@@ -1204,6 +1206,15 @@ function avance(etape, question) { compte(etape); const mail = mailConnu(); if (
   Q.forEach(b => b.addEventListener('click', () => { const neuve = choisie !== (choisie = b.textContent.trim()); Q.forEach(x => x.setAttribute('aria-pressed', x === b)); $('.questions').classList.add('choisi'); V.hidden = false; A.href = adresse(choisie); if (neuve) avance('question', choisie); setTimeout(() => V.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' }), 60); }));
   A.addEventListener('click', () => avance('appel', choisie));
 })();
+
+/* la personne vient d'un message privé ou d'un mail : elle n'a qu'à y répondre */
+{ const E = $('#ecrire'), ou = lien.get('mot') ? 'mon message privé' : lien.get('de') === 'mail' ? 'mon mail' : ''; if (E && ou) E.textContent = `Tu préfères écrire\u00a0? Réponds simplement à ${ou}.`; }
+/* envoyer le guide à quelqu'un : le partage du téléphone, sinon le lien copié */
+const partage = $('#partage');
+if (partage) partage.addEventListener('click', async () => {
+  const url = location.origin + location.pathname + '?de=partage';
+  try { if (navigator.share) await navigator.share({ title: document.title.split(' | ')[0], text: 'J’ai pensé à toi en lisant ça.', url }); else { await navigator.clipboard.writeText(url); partage.textContent = 'Lien copié'; } } catch (e) { if (!e || e.name !== 'AbortError') partage.textContent = url.replace('https://', ''); }
+});
 
 /* ---------------------------------------------------------------- tout démarre ici */
 $$('[data-schema]').forEach(monte);

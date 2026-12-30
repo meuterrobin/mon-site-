@@ -92,7 +92,7 @@ main{position:relative;z-index:1}
 .rang button[disabled]{opacity:.65}
 .prenom{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility 0s .3s}
 .prenom>div{min-height:0;overflow:hidden}
-.prenom.la{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s}
+.prenom.la{grid-template-rows:1fr;visibility:inherit;transition:grid-template-rows .3s}
 .prenom input{display:block;width:calc(100% - 6px);height:50px;margin:7px 3px 3px;padding:0 1rem;border:0;border-radius:15px;background:var(--creme);color:var(--encre);font-size:1.06rem;outline:0}
 .prenom input:focus{box-shadow:0 0 0 3px var(--or)}
 .etat{font-weight:600;color:var(--or)}
@@ -149,6 +149,13 @@ main{position:relative;z-index:1}
 .appel h2{max-width:20ch;margin:0 auto}
 .appel .btn{margin-top:1.7rem}
 .avant{margin:1rem auto 0;max-width:31rem;font-size:1rem;line-height:1.45;color:var(--doux);text-wrap:balance}
+.bilan{padding:0 0 clamp(4rem,13vw,7rem)}
+.vitre{position:relative;border-radius:26px;overflow:hidden;isolation:isolate}
+.vitre img{display:block;width:100%;height:auto}
+.vitre span{position:absolute;transform:translate(-50%,-50%);padding:.2em .62em .28em;border-radius:99px;background:var(--creme);color:var(--encre);font-weight:600;font-size:clamp(.72rem,3.35vw,.98rem);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.vitre .bas{background:var(--or)}
+.propose{margin-top:1.4rem;text-align:center}
+.propose p{margin:.7rem auto 1.3rem;max-width:27rem;color:var(--doux);text-wrap:balance}
 .guides{padding:0 0 clamp(3rem,9vw,5rem)}
 .guides h2{font-size:clamp(1.45rem,min(6vw,4.4vh),2rem)}
 .guides ul{margin-top:.9rem}
@@ -179,6 +186,8 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
   .robin .cadre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,2vw,28px);align-items:center}
   .fondu{margin:0 0 0 calc(var(--marge)*-.9);--h:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 3%,rgba(0,0,0,.42) 7%,rgba(0,0,0,.8) 11%,#000 15%,#000 82%,rgba(0,0,0,.8) 87%,rgba(0,0,0,.42) 92%,rgba(0,0,0,.12) 97%,transparent);-webkit-mask-image:var(--v),var(--r),var(--h);mask-image:var(--v),var(--r),var(--h)}
   .recit{margin-top:0}
+  .bilan .cadre{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+  .propose{margin:0;text-align:left}.propose p{margin:.9rem 0 1.5rem}.vitre span{font-size:clamp(.72rem,1.22vw,.95rem)}
   .guides ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(36px,5vw,72px)}
 }
 @media (min-width:1400px) and (min-height:850px){html{font-size:119%}.cadre,footer{max-width:58rem}}
@@ -285,6 +294,17 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
   </div>
 </section>
 
+<section class="bilan" id="test" aria-labelledby="titre-bilan">
+  <div class="cadre">
+    <div class="vitre" aria-hidden="true"><img src="/assets/test/apercu.webp" width="1152" height="704" loading="lazy" decoding="async" alt=""><span style="left:50%;top:7%" class="bas">Tes pensées <b>28&nbsp;%</b></span><span style="left:18%;top:31%">Ton calme <b>34&nbsp;%</b></span><span style="left:80.5%;top:31%">Tes émotions <b>46&nbsp;%</b></span><span style="left:18%;top:61%">Ton corps <b>62&nbsp;%</b></span><span style="left:80.5%;top:61%">Ton quotidien <b>51&nbsp;%</b></span></div>
+    <div class="propose">
+      <h2 id="titre-bilan"><span class="ins">Es-tu</span> vraiment là, ou dans ta&nbsp;tête&nbsp;?</h2>
+      <p>Fais le test de présence. Vingt questions, quatre&nbsp;minutes, et tu vois ce que tu peux travailler en&nbsp;premier.</p>
+      <a class="btn grand" href="/test">Faire le test</a>
+    </div>
+  </div>
+</section>
+
 <section class="guides" aria-labelledby="titre-guides">
   <div class="cadre">
     <h2 id="titre-guides">Mes guides, à lire quand tu&nbsp;veux</h2>
@@ -293,7 +313,7 @@ footer p{margin-top:.6rem;font-size:.88rem;line-height:1.45;color:#A3C0AF}
 </section>
 
 <footer>
-  <nav aria-label="Liens du site"><a href="/test/pensees">Le test « Je pense trop »</a><a href="/a-propos">Qui <span class="ins">sommes-nous</span></a><a href="https://www.instagram.com/robin_meuter/" target="_blank" rel="noopener">Instagram</a><a href="/mentions-legales">Mentions légales</a></nav>
+  <nav aria-label="Liens du site"><a href="/test">Le test de présence</a><a href="/a-propos">Qui <span class="ins">sommes-nous</span></a><a href="https://www.instagram.com/robin_meuter/" target="_blank" rel="noopener">Instagram</a><a href="/mentions-legales">Mentions légales</a></nav>
   <p>Robin Meuter, Inner Clarity. L’accompagnement ne remplace pas un suivi médical ou psychologique.</p>
 </footer>
 </div>
@@ -358,11 +378,12 @@ void main() { float g = floor(aA.w), d = fract(aA.w), cut = g < 1.5 ? uRac.x : g
   float R = (aA.z * 5.2 * uEp.y + .016) * uCam.z, w = fract(-d * 1.12 - uT * uSeve.z), onde = exp(-pow((w - .5) * 7.5, 2.)); vA = app * uHalo * (k * .2 + onde * uSeve.x * .22) * smoothstep(.0012, .006, aA.z); v = c; gl_Position = clip(ecran(chute(pied(vec3(aA.xy, 0.), g).xy)) + c * R, -.31); }`;
 const HALO_F = `#version 300 es
 precision highp float; in vec2 v; in float vA; out vec4 o; void main() { float d = dot(v, v), a = exp(-d * 4.2) * smoothstep(1., .6, d); o = vec4(vec3(1., .8, .45) * a * vA, 0.); }`;
+const SANS_PLIS = new Float32Array(40);
 /* le feuillage : un cerveau dont les plis laissent voir les branches */
 const LUMIERE = `
-uniform vec3 uF0, uF1, uF2; uniform vec4 uEclat; /* éclat général, attention qui saute, vivacité, chaleur */
+uniform vec3 uF0, uF1, uF2; uniform vec4 uEclat; /* éclat général, attention qui saute, vivacité, et si chaque pli a sa propre lumière */ uniform float uPlis[40];
 float saute(float id) { float k = uT * 1.7, a = fract(sin((id + floor(k)) * 78.23) * 437.5), b = fract(sin((id + floor(k) + 1.) * 78.23) * 437.5); return smoothstep(.72, .8, mix(a, b, smoothstep(.55, 1., fract(k)))); }
-vec3 vert(float l, float id) { l = clamp(l, 0., 1.); vec3 c = mix(uF0, uF1, smoothstep(.04, .5, l)); c = mix(c, uF2, smoothstep(.48, 1., l)); float g = dot(c, vec3(.3, .55, .15)); c = mix(mix(vec3(g), c, .42) * .8, c, uEclat.z); c *= mix(1., .4 + 1.05 * saute(id), uEclat.y); return c * uEclat.x; }`;
+vec3 vert(float l, float id) { l = clamp(l, 0., 1.); vec3 c = mix(uF0, uF1, smoothstep(.04, .5, l)); c = mix(c, uF2, smoothstep(.48, 1., l)); float g = dot(c, vec3(.3, .55, .15)); float z = uEclat.z, e = uEclat.x; if (uEclat.w > .001) { float p = uPlis[int(id + .5)]; z = mix(z, p, uEclat.w); e *= mix(1., .72 + .46 * p, uEclat.w); } c = mix(mix(vec3(g), c, .42) * .8, c, z); c *= mix(1., .4 + 1.05 * saute(id), uEclat.y); return c * e; }`;
 const RELIEF_V = COMMUN + `
 in vec2 c; out vec2 v; void main() { v = vec2(mix(-620., 620., c.x), mix(-40., 960., c.y)); vec2 p = v / 920.; gl_Position = clip(ecran(chute(place(p, floor(p.x * 3.) * .7, .0022 * smoothstep(.2, .7, p.y)))), .0); }`;
 const RELIEF_F = `#version 300 es
@@ -487,7 +508,7 @@ class Arbre {
     tex(1, k);
   }
   taille() { const r = this.c.getBoundingClientRect(), d = Math.min(this.dpr || 2, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); if (w && h && (this.c.width !== w || this.c.height !== h)) { this.c.width = w; this.c.height = h; } this.w = r.width; this.h = r.height; this.d = d; }
-  utilise(n, U) { const gl = this.gl, { p, u } = this.prog[n]; gl.useProgram(p); for (const k in u) { const [l, t] = u[k], v = U[k]; if (v === undefined) { if (!this.manque) this.manque = new Set(); if (!this.manque.has(k)) { this.manque.add(k); console.warn('uniform', n, k); } continue; } if (t === gl.SAMPLER_2D) gl.uniform1i(l, v); else if (t === gl.FLOAT) gl.uniform1f(l, v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v); else gl.uniform4fv(l, v); } }
+  utilise(n, U) { const gl = this.gl, { p, u } = this.prog[n]; gl.useProgram(p); for (const k in u) { const [l, t] = u[k], v = U[k]; if (v === undefined) { if (!this.manque) this.manque = new Set(); if (!this.manque.has(k)) { this.manque.add(k); console.warn('uniform', n, k); } continue; } if (k === 'uPlis[0]') gl.uniform1fv(l, v); else if (t === gl.SAMPLER_2D) gl.uniform1i(l, v); else if (t === gl.FLOAT) gl.uniform1f(l, v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v); else gl.uniform4fv(l, v); } }
   lot(n, prog, U) { const { v, nombre, mode, sommets } = this.vao[n]; this.utilise(prog || n, U); this.gl.bindVertexArray(v); this.gl.drawArraysInstanced(mode, 0, sommets, nombre); }
   /* la croissance : g de 0 (jeune) à 1 (adulte), S la hauteur visible */
   regle(e) { this.e = e; const g = e.g; this.q = entre(.52, 1, g); this.tr = entre(.95, 1, g); this.pi = entre(.66, 1, g); this.hT = .163 * this.tr + .83 * this.q; this.ech = e.S / this.hT; this.pied = .1065 * this.pi * this.ech; const f = e.phi || 0; this.ch = [(f < 0 ? -1 : 1) * this.pied * 1.5, -.012, Math.cos(f), Math.sin(f)]; }
@@ -504,7 +525,7 @@ class Arbre {
     const agit = this.agite; gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
     const p0 = this.point(0, .6), U = { uEcran: [W, H], uCam: [e.cam[0], e.cam[1], e.cam[2] * d], uAncre: [e.ancre[0] * W, e.ancre[1] * H], uPenche: [e.penche, e.tombe], uT: t, uPousse: [this.q, this.ech, this.pi, this.tr], uPied: [this.pied, e.rl || 1], uRac: e.rac, uChute: this.ch, uTrou: [0, this.pied * 2.5, .19 * (e.rl || 1), borne(Math.abs(e.phi || 0) / .4)], uVent: [this.th, agit, borne(this.vent, -1.5, 1.5), 0], uEp: [1, e.epR], uBruit: 0, uTerre: 1, uRelief: 2,
       uC0: n3('#0C241B', '#10301F', '#133A2B'), uC1: n3('#123528', '#1B4E3A', '#22604A'), uC2: n3('#22543F', '#347557', '#4B9370'), uT0: hx('#1D4030'), uT1: hx('#132D22'), uH0: n3('#23503A', '#33694B', '#458560'), uH1: n3('#0D281D', '#14382A', '#1B4735'), uAstreC: n3('#3F7F62', '#D9A75A', '#FFD48A'), uAstre: [entre(.72, .5, pas(.1, .7, j)), entre(.42, .32, pas(.1, .7, j)), entre(.12, .27, j), e.astre * entre(.42, .46, j)], uEtat: [e.orage * (1 - j * .6), e.etoiles, 1 - j * .5, 0],
-      uOmbre: hx('#3A2F1D'), uClair: hx('#CFA86C'), uRacO: hx('#33291A'), uRacL: hx('#B8935E'), uRacA: hx('#F8D898'), uSeve: [e.seve, e.alarme, e.vitesse, 1], uActif: e.actif, uHalo: e.halo, uLum: [-.5, .8], uFeuille: [e.feuille, e.dens, 0], uF0: hx('#123B2B'), uF1: hx('#3F8C66'), uF2: hx('#A6DDAE'), uEclat: [e.eclat, e.saute, e.vif, 0], uG0: n3('#0F2A1E', '#17402D', '#1F563C'), uG1: n3('#2F6A4B', '#4B9068', '#6FB586'),
+      uOmbre: hx('#3A2F1D'), uClair: hx('#CFA86C'), uRacO: hx('#33291A'), uRacL: hx('#B8935E'), uRacA: hx('#F8D898'), uSeve: [e.seve, e.alarme, e.vitesse, 1], uActif: e.actif, uHalo: e.halo, uLum: [-.5, .8], uFeuille: [e.feuille, e.dens, 0], uF0: hx('#123B2B'), uF1: hx('#3F8C66'), uF2: hx('#A6DDAE'), uEclat: [e.eclat, e.saute, e.vif, e.plis ? e.parPli : 0], 'uPlis[0]': e.plis || SANS_PLIS, uG0: n3('#0F2A1E', '#17402D', '#1F563C'), uG1: n3('#2F6A4B', '#4B9068', '#6FB586'),
       uTete: [0, .6 * e.S, Math.max(.36, .92 * e.S)], uFil: [e.filets, 1, 0, 0], uFilC: hx('#D9EFDF'), uAir: [e.air, borne(agit, 0, 2), e.lueurs, Math.max(.42, e.S)], uAirC: hx('#79B98C'), uTeteP: [p0[0] * d, H - p0[1] * d, .8 * this.q * this.ech * e.cam[2] * d, .52 * this.q * this.ech * e.cam[2] * d], uBrume: e.brume, uBrumeC: n3('#2B6049', '#3F8265', '#5DA384'), uLarge: 1, uHaloF: 0 };
     gl.disable(gl.BLEND); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.depthMask(false); this.lot('ciel', 'ciel', U); gl.depthMask(true);
     if (e.filets > .01) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); this.lot('vent', 'vent', U); gl.depthMask(true); gl.disable(gl.BLEND); }

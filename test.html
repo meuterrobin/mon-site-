@@ -1,282 +1,669 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-site="clarity">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Test gratuit : ta présence au quotidien | Inner Clarity</title>
-<meta name="description" content="20 questions, environ 4 minutes. Choisis ce que tu aimerais régler (stress, pensées, concentration, décisions, confiance…), mesure ce que tu vis et ta présence, puis télécharge ton bilan. Gratuit, sans inscription.">
+<meta charset="utf-8">
+<title>Test de présence, 20 questions en 4 minutes | Inner Clarity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le test de présence de Robin Meuter. Vingt questions, quatre minutes, et tu vois ce que tu peux travailler en premier pour sortir de l’overthinking.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://innerclarity.io/test">
 <meta name="author" content="Robin Meuter">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:site_name" content="Inner Clarity">
-<meta property="og:title" content="Test gratuit : ta présence au quotidien | Inner Clarity">
-<meta property="og:description" content="20 questions, 4 minutes. Découvre ce qui se joue derrière ton stress, tes pensées ou ta concentration.">
+<meta property="og:title" content="Es-tu vraiment là, ou dans ta tête ?">
+<meta property="og:description" content="Le test de présence. Vingt questions, quatre minutes, et tu vois ce que tu peux travailler en premier.">
 <meta property="og:url" content="https://innerclarity.io/test">
-<meta property="og:image" content="https://innerclarity.io/og-image.jpg">
+<meta property="og:image" content="https://innerclarity.io/assets/test/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Inner Clarity, régulation du système nerveux">
+<meta property="og:image:alt" content="Un arbre en forme de cerveau, dont certaines zones sont allumées et d’autres éteintes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Test gratuit : ta présence au quotidien | Inner Clarity">
-<meta name="twitter:description" content="20 questions, 4 minutes. Découvre ce qui se joue derrière ton stress, tes pensées ou ta concentration.">
-<meta name="twitter:image" content="https://innerclarity.io/og-image.jpg">
-<meta name="theme-color" content="#14362B">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" title="Résumé pour les IA" href="/llms.txt">
-<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.3ef90d1d.css">
+<link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/accueil/relief.webp" as="image" type="image/webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://innerclarity.io/test#page","url":"https://innerclarity.io/test","name":"Test de présence","inLanguage":"fr","description":"Un test gratuit de vingt questions pour voir ce que tu peux travailler en premier quand tu penses trop.","isPartOf":{"@id":"https://innerclarity.io/#website"},"publisher":{"@id":"https://innerclarity.io/#organization"},"author":{"@id":"https://innerclarity.io/#robin"}}</script>
+
+<meta name="theme-color" content="#0D281D">
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background-color: #fbfbfd;
-    color: #1d1d1f;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  button { font-family: inherit; }
-  a { color: inherit; }
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #d2d2d7; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #86868b; }
-  ::selection { background: #000; color: #fff; }
+/* le test de présence : même monde que l'accueil, une question à la fois */
+@font-face{font-family:'DM Sans';font-style:normal;font-display:swap;font-weight:100 1000;src:url(/assets/fonts/dm-sans-latin-wght-normal.woff2) format('woff2')}
+:root{--terre:#0F241B;--creme:#F7F2E5;--doux:#C3DACB;--feuille:#8FCFA5;--or:#F7A541;--encre:#10281D;--trait:rgba(143,207,165,.24);--marge:20px;--vh:100vh}
+@supports (height:100svh){:root{--vh:100svh}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--terre)}
+body,h1,h2,h3,p,ul,form{margin:0;padding:0}ul{list-style:none}
+body{background:linear-gradient(#0D281D,#1B5039 40vh,var(--terre) 60vh);color:var(--creme);font:400 1.09rem/1.5 'DM Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+h1,h2,h3{font-weight:700;letter-spacing:-.032em;line-height:1.12;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:12px}
+.hors{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#arbre{position:fixed;z-index:0;inset:0;width:100%;height:100vh;height:100lvh;display:block;pointer-events:none;opacity:0;transition:opacity .5s}
+.vit #arbre{opacity:1}
+main{position:relative;z-index:1}
 
-  /* Tailwind-ish utility shortcuts (hand-rolled minimal subset we need) */
-  .flex { display: flex; } .flex-col { flex-direction: column; }
-  .items-center { align-items: center; } .justify-center { justify-content: center; }
-  .justify-between { justify-content: space-between; } .items-start { align-items: flex-start; }
-  .text-center { text-align: center; } .text-left { text-align: left; }
-  .hidden { display: none; }
-  .relative { position: relative; } .absolute { position: absolute; }
-  .fixed { position: fixed; } .sticky { position: sticky; }
+.haut{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:12px;min-height:58px;padding:calc(6px + env(safe-area-inset-top)) var(--marge) 6px}
+.marque{display:flex;align-items:center;gap:.5rem;min-height:46px;font-weight:700;font-size:1.13rem;letter-spacing:-.025em;text-decoration:none;white-space:nowrap}
+.marque svg{width:42px;height:42px;display:block}.bois{fill:var(--creme)}.lobe{fill:var(--feuille)}
+.retour,.fil,.compte{display:none}
+.passe .marque{display:none}
+.passe .retour{display:grid;place-items:center;flex:none;width:46px;height:46px;margin-left:-13px;background:none;border-radius:50%}
+.retour svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.passe .fil{display:block;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 4px),transparent calc(20% - 4px) 20%);mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 4px),transparent calc(20% - 4px) 20%);flex:1;max-width:34rem;margin:0 auto;height:8px;border-radius:9px;background:rgba(143,207,165,.2);overflow:hidden}
+.fil i{display:block;height:100%;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0);transition:transform .35s}
+.passe .compte{display:block;flex:none;min-width:4.2em;text-align:right;font-weight:600;font-size:1rem;color:var(--doux);white-space:nowrap}
 
-  /* Tweaks panel */
-  .tweaks-panel {
-    position: fixed; bottom: 24px; right: 24px; z-index: 1000;
-    background: #fff; border: 1px solid #e5e5ea; border-radius: 20px;
-    padding: 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.12);
-    font-family: 'DM Sans', sans-serif; font-size: 13px;
-    width: 280px; display: none;
-  }
-  .tweaks-panel.visible { display: block; }
-  .tweaks-panel h4 {
-    margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em;
-    text-transform: uppercase; color: #1d1d1f; font-weight: 700;
-  }
-  .tweaks-row { margin-bottom: 14px; }
-  .tweaks-row label {
-    display: block; font-size: 11px; color: #86868b;
-    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; font-weight: 600;
-  }
-  .tweaks-row select, .tweaks-row input[type=range] {
-    width: 100%; padding: 6px 8px; border: 1px solid #e5e5ea;
-    border-radius: 8px; background: #fbfbfd; font-family: inherit; font-size: 13px;
-  }
-  .tweaks-row .opt-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tweaks-row .opt-btns button {
-    flex: 1; padding: 6px 10px; border: 1px solid #e5e5ea; border-radius: 8px;
-    background: #fff; cursor: pointer; font-size: 12px; color: #1d1d1f;
-  }
-  .tweaks-row .opt-btns button.active {
-    background: #1d1d1f; color: #fff; border-color: #1d1d1f;
-  }
-  .ic-legal-foot { display: flex; justify-content: center; padding: 18px 24px 22px; background: #faf8f4; border-top: 1px solid #ebe8e2; }
-  .ic-legal-foot a { font-size: 12px; color: #756f64; text-decoration: none; letter-spacing: 0.01em; }
-  .ic-legal-foot a:hover { color: #14362B; text-decoration: underline; text-underline-offset: 3px; }
+.scene{position:relative;height:var(--vh);min-height:540px;overflow:hidden}
+.ecran{position:absolute;inset:auto 0 0;padding:0 var(--marge) calc(14px + env(safe-area-inset-bottom));text-align:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .16s,transform .16s,visibility 0s .16s}
+.ecran.la{opacity:1;visibility:visible;transform:none;transition:opacity .26s .05s,transform .26s .05s}
+.ecran>*{max-width:33rem;margin-left:auto;margin-right:auto}
+#debut{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(1.8rem,8.6vw,3.1rem);line-height:1.08}
+#debut>p{margin-top:.8rem;color:var(--doux);font-size:1.12rem;line-height:1.42;text-wrap:balance}
+#debut .btn{margin-top:1.3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.5rem;border-radius:16px;background:var(--or);color:var(--encre);font-weight:700;letter-spacing:-.012em;text-decoration:none}
+.btn.clair{background:rgba(143,207,165,.18);color:var(--creme);box-shadow:inset 0 0 0 1.5px var(--feuille)}
+.btn.grand{min-height:60px;padding:0 1.8rem;font-size:1.16rem}
+.petit{font-size:.92rem;line-height:1.38;color:var(--doux);text-wrap:balance}
+#debut .petit{font-size:.98rem}
+.petit a{white-space:nowrap}
+
+h2{font-size:clamp(1.3rem,5.9vw,1.85rem)}
+.conseil{margin-bottom:.35rem;font-weight:500;font-size:1rem;color:var(--feuille)}.conseil b{font-weight:700}
+.phrase{display:grid;place-items:center;min-height:var(--phrase,5.6rem);transition:opacity .12s}
+.change .phrase,.change .reponses,.change .conseil{opacity:0}
+.conseil,.reponses{transition:opacity .12s}
+.reponses{display:grid;gap:7px;margin-top:.8rem;max-width:27rem}
+#pese .reponses{margin-top:1rem}
+.reponses button{display:flex;align-items:center;min-height:clamp(43px,6.9vh,54px);padding:.35rem 1.1rem;border-radius:15px;background:rgba(143,207,165,.15);box-shadow:inset 0 0 0 1.5px rgba(143,207,165,.26);font-weight:600;font-size:1.05rem;line-height:1.22;text-align:left;letter-spacing:-.008em;transition:background .12s,color .12s,transform .12s}
+@media (hover:hover){.reponses button:hover{background:rgba(143,207,165,.26)}}
+.reponses button:active{transform:scale(.985)}
+.reponses .pris,.reponses .pris:hover{background:var(--or);color:var(--encre);box-shadow:none}
+
+#adresse h2{font-size:clamp(1.7rem,8vw,2.6rem)}
+textarea{display:block;width:100%;min-height:92px;padding:.8rem 1rem;border:0;border-radius:18px;background:var(--creme);color:var(--encre);font:500 1.1rem/1.4 'DM Sans',system-ui,sans-serif;resize:none;outline:0}textarea:focus{box-shadow:0 0 0 3px var(--or)}textarea::placeholder{color:#5E7267;opacity:1}#ouverte .btn{margin-top:1rem;min-width:11rem}#ouverte{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.avant{margin:.45rem auto .95rem;color:var(--doux);line-height:1.4;text-wrap:balance}
+.rang{display:flex;gap:5px;padding:5px;border-radius:18px;background:var(--creme);color:var(--encre)}
+.rang:focus-within{box-shadow:0 0 0 3px var(--or)}
+.rang input{flex:1;min-width:0;height:52px;border:0;background:none;padding:0 0 0 .9rem;font-size:1.06rem;outline:0;border-radius:13px}
+.rang input::placeholder,.prenom input::placeholder{color:#5E7267;opacity:1}
+.rang button{flex:none;height:52px;padding:0 1.05rem;border-radius:14px;background:var(--or);color:var(--encre);font-weight:700;letter-spacing:-.012em;white-space:nowrap}
+.rang button[disabled]{opacity:.65}
+@media (max-width:459px){.rang{flex-wrap:wrap}.rang input{flex:1 0 100%}.rang button{width:100%}}
+.prenom{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility 0s .3s}
+.prenom>div{min-height:0;overflow:hidden}
+.prenom.la{grid-template-rows:1fr;visibility:inherit;transition:grid-template-rows .3s}
+.prenom input{display:block;width:calc(100% - 6px);height:50px;margin:7px 3px 3px;padding:0 1rem;border:0;border-radius:15px;background:var(--creme);color:var(--encre);font-size:1.06rem;outline:0}
+.prenom input:focus{box-shadow:0 0 0 3px var(--or)}
+.etat{font-weight:600;color:var(--or)}.etat:not(:empty){padding:.5rem 0 .1rem}
+.etat button{padding:0;min-height:34px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.case{display:flex;align-items:flex-start;gap:.75rem;margin-top:.85rem;text-align:left;font-size:1rem;line-height:1.36;color:var(--doux);cursor:pointer}
+.case b{color:var(--creme)}
+.case input{appearance:none;-webkit-appearance:none;flex:none;width:27px;height:27px;margin:0;border-radius:8px;border:2px solid var(--feuille);background:rgba(143,207,165,.1);cursor:pointer}
+.case input:checked{border-color:var(--or);background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.6l4.3 4.2 8.7-9.4' fill='none' stroke='%2310281D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+#adresse .petit{margin-top:.8rem}
+
+/* ---------- les résultats ---------- */
+.fini .scene{height:var(--reste,46vh);min-height:0;overflow:visible}
+.zones span{position:absolute;z-index:2;left:0;top:0;white-space:nowrap;padding:.22rem .66rem .28rem;border-radius:99px;background:var(--creme);color:var(--encre);font-weight:600;font-size:.93rem;line-height:1.22;letter-spacing:-.01em;opacity:0;transition:opacity .4s}
+.zones b{font-weight:700}
+.zones .bas{background:var(--or)}
+.fini .zones span{opacity:1}
+.terre{position:relative;background:linear-gradient(rgba(15,36,27,0),var(--terre) 90px)}
+.cadre{max-width:39rem;margin:0 auto;padding:0 var(--marge) clamp(3.2rem,11vw,4.6rem)}
+.centre{text-align:center}
+.terre h2{font-size:clamp(1.55rem,6.8vw,2.1rem)}
+.terre p{color:var(--doux);text-wrap:pretty}
+.centre>p{text-wrap:balance}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1.1rem;align-items:center;padding-bottom:.7rem}
+.note h1{font-size:1.06rem;line-height:1;letter-spacing:-.02em;color:var(--creme)}
+.note h1>span{display:block}
+.note h1 b{display:block;margin-top:.15rem;font-size:clamp(3.5rem,16.5vw,5rem);line-height:.92;letter-spacing:-.055em;color:var(--or);font-variant-numeric:tabular-nums;white-space:nowrap}
+.note p{font-size:1.03rem;line-height:1.36;color:var(--creme)}
+.monter{padding-bottom:.9rem}
+.terre .monter h2{font-size:clamp(1.25rem,5.4vw,1.6rem)}
+.curseur{--v:50;--x:calc(24px + (100% - 48px)*var(--v)/100);position:relative;height:50px}
+.curseur input{appearance:none;-webkit-appearance:none;position:absolute;z-index:2;inset:0;width:100%;height:50px;margin:0;background:none;cursor:grab;opacity:0;touch-action:pan-y}
+.curseur input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:50px}
+.curseur input::-moz-range-thumb{width:48px;height:50px;border:0}
+.curseur i{position:absolute;left:0;right:0;top:19px;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--or),var(--feuille)) 0 0/100% 100% no-repeat,rgba(143,207,165,.2);-webkit-mask:linear-gradient(90deg,#000 var(--x),rgba(0,0,0,.28) var(--x));mask:linear-gradient(90deg,#000 var(--x),rgba(0,0,0,.28) var(--x))}
+.curseur output{position:absolute;left:var(--x);top:1px;width:48px;height:48px;margin-left:-24px;display:grid;place-items:center;border-radius:50%;background:var(--creme);color:var(--encre);box-shadow:0 0 0 4px var(--terre),0 3px 14px rgba(0,0,0,.4);font-weight:700;font-size:.98rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.curseur input:focus-visible~output{box-shadow:0 0 0 4px var(--terre),0 0 0 8px var(--or)}
+.effets li{padding:.42rem 0}
+.effets span{font-weight:600;font-size:1.03rem;line-height:1.2}
+.effets i{display:block;height:11px;margin-top:.32rem;border-radius:9px;background:rgba(143,207,165,.16);overflow:hidden}
+.effets i::before{content:"";display:block;height:100%;border-radius:9px;background:var(--c,var(--or));width:100%;transform-origin:0 50%;transform:translateX(calc(var(--e,1)*100% - 100%))}
+.terre .morale{padding-top:.2rem;font-size:1.13rem;line-height:1.46;color:var(--doux)}
+.morale b{color:var(--creme)}
+.premier{padding-top:1.5rem;padding-bottom:1.7rem;margin-bottom:clamp(3rem,10vw,4.2rem);border-radius:26px;background:#17382A;width:calc(100% - 2*var(--marge) + 12px)}
+.terre .pilier{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:.9rem 0 .5rem;color:var(--or);font-size:1.35rem;font-weight:700;letter-spacing:-.025em}
+.essai{margin:1.1rem 0;padding:1rem 1.15rem 1.15rem;border-radius:18px;background:var(--creme);color:var(--encre)}
+.essai h3{font-size:1.06rem;letter-spacing:-.015em}
+.essai p{margin-top:.25rem;color:#24463A}
+.barres{margin-top:1.1rem}
+.barres li{padding:.75rem 0 .85rem}
+.barres div{display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-size:1.12rem;letter-spacing:-.015em}
+.barres i{display:block;height:11px;margin:.42rem 0 .45rem;border-radius:9px;background:rgba(143,207,165,.18);overflow:hidden}
+.barres i::before{content:"";display:block;height:100%;width:var(--v);min-width:9px;border-radius:9px;background:var(--feuille)}
+.barres .bas i::before{background:var(--or)}
+.barres p{font-size:1rem;line-height:1.38}
+.fort{margin-top:1rem}
+.garde{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1rem;align-items:center;margin-bottom:clamp(3.2rem,11vw,4.6rem);padding-top:1.3rem;padding-bottom:1.4rem;border-radius:26px;box-shadow:inset 0 0 0 1.5px var(--trait);width:calc(100% - 2*var(--marge) + 12px)}
+.garde svg{width:44px;height:54px;overflow:visible}.garde .f{fill:var(--creme)}.garde .p{fill:none;stroke:#C9C2AC;stroke-width:2.4;stroke-linejoin:round}.garde .t{fill:none;stroke:#1B5039;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.terre .garde h2{font-size:1.3rem}.garde p{font-size:1rem;line-height:1.35}
+.garde .btn{grid-column:1/-1;margin-top:.9rem}
+.appel p{margin:.8rem auto 1.4rem}.appel .petit{margin:1rem auto 0;max-width:29rem}
+.mails h2{font-size:clamp(1.35rem,5.8vw,1.75rem)}
+.mails p{margin:.6rem auto 1.1rem}
+.terre .noté{font-weight:700;font-size:1.2rem;color:var(--creme)}
+.fin p{font-size:.98rem}
+.fin button{margin-top:.5rem;padding:0;min-height:44px;background:none;font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+.fin{border-top:1.5px solid var(--trait);padding-top:1.4rem;padding-bottom:1.6rem;max-width:calc(39rem - 2*var(--marge));width:calc(100% - 2*var(--marge));padding-left:0;padding-right:0}
+footer{max-width:39rem;margin:0 auto;padding:0 var(--marge) calc(26px + env(safe-area-inset-bottom));font-size:.96rem;color:var(--doux)}
+footer nav{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem}footer nav a{line-height:42px;text-decoration:none}
+footer p{margin-top:.5rem;font-size:.88rem;line-height:1.45}
+.ins{white-space:nowrap}
+.sans3d .scene::before{content:"";position:absolute;inset:66px 0 auto;height:26%;background:url(/assets/accueil/logo.svg) center/contain no-repeat}
+@media (max-height:640px){.conseil{margin-bottom:.1rem}.reponses{gap:6px;margin-top:.5rem}.reponses button{min-height:41px;font-size:1rem}.scene{min-height:520px}}
+@media (min-width:760px){
+  body{font-size:1.15rem}:root{--marge:32px}
+  .ecran{padding-bottom:clamp(24px,5vh,60px)}#debut{padding-bottom:clamp(30px,7vh,80px)}
+  .ecran>*{max-width:40rem}.reponses{max-width:29rem}
+  .cadre{max-width:44rem}.zones span{font-size:1.06rem}
+  .premier,.garde{padding-left:36px;padding-right:36px}.garde{grid-template-columns:auto minmax(0,1fr) auto}.garde .btn{grid-column:auto;margin:0}
+}
+@media (max-width:759px) and (orientation:landscape) and (max-height:480px),(max-height:480px){.scene{height:auto;min-height:var(--vh);padding-top:58px}.ecran{position:static;display:none}.ecran.la{display:block}.passe #arbre,.adresse #arbre{opacity:0}.reponses{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+
 </style>
-<style>@media (max-width: 979.98px) { .ic-acc-content { order: -1; } }</style>
 </head>
 <body>
-<div id="root"><div data-screen-label="Test Inner Clarity" style="min-height: 100vh; display: flex; flex-direction: column;"><header style="position: fixed; top: 0px; right: 0px; z-index: 50; padding: 24px; pointer-events: none;"><button aria-label="Menu" style="pointer-events: auto; padding: 12px; background: rgb(255, 255, 255); border-radius: 9999px; border: 1px solid rgb(240, 240, 241); box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button></header><style>
-        @keyframes fade { from { opacity:0 } to { opacity:1 } }
-      </style><main style="flex: 1 1 0%; display: flex; flex-direction: column;"><div class="ict" style="font-family: Inter, -apple-system, BlinkMacSystemFont, &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, sans-serif;"><div class="ict-bg" aria-hidden="true"><span class="ict-blob ict-blob-a"></span><span class="ict-blob ict-blob-b"></span></div><div class="ict-screen is-in"><div class="ict-stage ict-choose"><div class="ict-choose-head"><h1 class="ict-title ict-f">Qu'est-ce qui te pose le plus problème en ce moment&nbsp;?</h1><p class="ict-meta ict-f" style="--d: .1s;">20 questions · 4 minutes · résultat immédiat</p></div><div class="ict-cards"><button type="button" class="ict-card" style="--i: 0;"><span class="ict-card-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"></path></svg></span><span class="ict-card-label">Me sentir moins stressé(e)</span><span class="ict-card-arrow" aria-hidden="true">→</span></button><button type="button" class="ict-card" style="--i: 1;"><span class="ict-card-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.25a1.5 1.5 0 0 1 3 0a3 3 0 0 1-6 0a4.5 4.5 0 0 1 9 0a6 6 0 0 1-12 0"></path></svg></span><span class="ict-card-label">Arrêter de trop penser</span><span class="ict-card-arrow" aria-hidden="true">→</span></button><button type="button" class="ict-card" style="--i: 2;"><span class="ict-card-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg></span><span class="ict-card-label">Rester concentré(e) plus longtemps</span><span class="ict-card-arrow" aria-hidden="true">→</span></button><button type="button" class="ict-card" style="--i: 3;"><span class="ict-card-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7.5"></path><path d="M12 13.5 6.5 7"></path><path d="M12 13.5 17.5 7"></path><path d="M6 11V6.5h4.5"></path><path d="M18 11V6.5h-4.5"></path></svg></span><span class="ict-card-label">Prendre mes décisions plus sereinement</span><span class="ict-card-arrow" aria-hidden="true">→</span></button><button type="button" class="ict-card" style="--i: 4;"><span class="ict-card-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></span><span class="ict-card-label">Me sentir plus heureux(se)</span><span class="ict-card-arrow" aria-hidden="true">→</span></button><button type="button" class="ict-card" style="--i: 5;"><span class="ict-card-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19L15 8.5l-3.5 6L9 11z"></path><path d="M15 8.5V4l3 1.2-3 1.2"></path></svg></span><span class="ict-card-label">Avoir plus confiance en moi</span><span class="ict-card-arrow" aria-hidden="true">→</span></button><button type="button" class="ict-card" style="--i: 6;"><span class="ict-card-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"></path><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"></path></svg></span><span class="ict-card-label">Arrêter de tout remettre à plus tard</span><span class="ict-card-arrow" aria-hidden="true">→</span></button></div><p class="ict-trust">Gratuit · Sans inscription · Aucune donnée collectée</p><a class="ict-legal" href="/mentions-legales">Mentions légales et confidentialité</a></div></div><style>
-.ict{position:relative;flex:1;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:#faf8f4;color:#1b1b1b;overflow:hidden;transition:background-color .9s cubic-bezier(.22,.61,.36,1)}
-.ict.ict-dark{background:#0e231c}
-.ict a{text-decoration:none}
-.ict-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:opacity .9s}
-.ict-dark .ict-bg{opacity:0}
-.ict-blob{position:absolute;border-radius:50%;filter:blur(70px)}
-.ict-blob-a{width:70vw;height:70vw;max-width:720px;max-height:720px;left:-22vw;top:-24vw;background:radial-gradient(circle,rgba(127,169,140,.2),rgba(127,169,140,0) 65%)}
-.ict-blob-b{width:64vw;height:64vw;max-width:640px;max-height:640px;right:-20vw;bottom:-18vw;background:radial-gradient(circle,rgba(213,196,160,.26),rgba(213,196,160,0) 65%)}
-.ict-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:55;background:rgba(20,54,43,.07);pointer-events:none}
-.ict-progress>div{height:100%;background:linear-gradient(90deg,#14362B,#527d54);transform-origin:0 50%;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
-.ict-dark .ict-progress{background:rgba(245,243,238,.08)}
-.ict-dark .ict-progress>div{background:linear-gradient(90deg,#7fa98c,#c9d8cd)}
-.ict-back{position:absolute;top:24px;left:12px;z-index:5;height:50px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;background:transparent;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#756f64;transition:color .2s}
-.ict-back span{font-size:16px;letter-spacing:0}
-.ict-back:hover{color:#14362B}
-.ict-dark .ict-back{color:rgba(245,243,238,.55)}
-.ict-dark .ict-back:hover{color:#f5f3ee}
-.ict-screen{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;width:100%}
-.ict-screen.is-in{animation:ictIn .6s cubic-bezier(.22,.61,.36,1) both}
-.ict-screen.is-in-back{animation:ictInBack .6s cubic-bezier(.22,.61,.36,1) both}
-.ict-screen.is-out{opacity:0;transform:translateY(-12px);transition:opacity .28s ease,transform .28s ease}
-@keyframes ictIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes ictInBack{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
-@keyframes ictUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.ict-f{animation:ictUp .7s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0s)}
-.ict-stage{flex:1;width:100%;max-width:560px;margin:0 auto;padding:clamp(100px,14vh,140px) 24px 56px;display:flex;flex-direction:column}
-.ict-stage.center{justify-content:center;align-items:center;text-align:center;padding-top:96px}
-.ict-stage.center>p,.ict-stage.center>h1,.ict-stage.center>h2{width:100%}
-.ict-stage.center .ict-title{line-height:1.14}
-.ict-kicker{margin:0 0 18px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#527d54}
-.ict-kicker span{color:#756f64;letter-spacing:.08em}
-.ict-title{margin:0 0 14px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(32px,7.6vw,54px);line-height:1.08;letter-spacing:-.022em;color:#14362B;text-wrap:balance}
-.ict-meta{margin:0 0 34px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#756f64}
-.ict-choose{max-width:580px}
-.ict-choose-head{text-align:center}
-.ict-cards{display:flex;flex-direction:column;gap:10px;width:100%}
-.ict-card{display:flex;align-items:center;gap:16px;width:100%;padding:11px 20px 11px 11px;background:#fff;border:1px solid #ebe8e2;border-radius:22px;cursor:pointer;font-family:inherit;text-align:left;color:#1b1b1b;font-size:16.5px;font-weight:500;line-height:1.3;-webkit-tap-highlight-color:transparent;animation:ictUp .6s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(.15s + var(--i) * .05s);transition:border-color .25s,box-shadow .3s,translate .3s cubic-bezier(.22,.61,.36,1)}
-.ict-card-ic{flex-shrink:0;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#eef2ea;color:#14362B;transition:background .25s,color .25s}
-.ict-card-label{flex:1;min-width:0}
-.ict-card-arrow{color:#b0a9a0;font-size:17px;transition:translate .3s cubic-bezier(.22,.61,.36,1),color .3s}
-.ict-card:active{scale:.985}
-.ict-card.on{border-color:#14362B}
-.ict-card.on .ict-card-ic{background:#14362B;color:#f5f3ee}
-@media (hover:hover){.ict-card:hover{border-color:#cdd6c9;box-shadow:0 14px 32px rgba(20,54,43,.08);translate:0 -2px}.ict-card:hover .ict-card-ic{background:#14362B;color:#f5f3ee}.ict-card:hover .ict-card-arrow{translate:4px 0;color:#14362B}}
-.ict-orb{position:relative;width:88px;height:88px;border-radius:50%;background:#fff;border:1px solid #ebe8e2;box-shadow:0 14px 36px rgba(20,54,43,.08);display:flex;align-items:center;justify-content:center;color:#14362B;margin-bottom:34px}
-.ict-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(82,125,84,.4);opacity:0;animation:ictBreath 7.2s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
-.ict-ring.r2{animation-delay:2.4s}.ict-ring.r3{animation-delay:4.8s}
-@keyframes ictBreath{0%{transform:scale(1.02);opacity:0}20%{opacity:.55}100%{transform:scale(2.2);opacity:0}}
-.ict-lead{margin:6px 0 36px;font-size:clamp(17px,4.4vw,19px);line-height:1.6;color:#5a5a5a;max-width:420px;text-wrap:pretty}
-.ict-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 34px;font-size:16px;font-weight:600;border-radius:9999px;cursor:pointer;font-family:inherit;border:none;background:#14362B;color:#fff;-webkit-tap-highlight-color:transparent;transition:translate .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s,border-color .25s,opacity .2s}
-.ict-pill:active{scale:.97}
-.ict-pill:disabled{opacity:.7;cursor:default}
-.ict-pill.light{background:#f5f3ee;color:#14362B}
-.ict-pill.ghost{background:transparent;color:#14362B;border:1.5px solid #cfc9bd}
-@media (hover:hover){.ict-pill:hover{translate:0 -2px;box-shadow:0 12px 28px rgba(20,54,43,.24)}.ict-pill.ghost:hover{border-color:#14362B;box-shadow:none}.ict-pill.light:hover{box-shadow:0 12px 30px rgba(0,0,0,.3)}}
-.ict-qtext{margin:0 0 30px;font-family:inherit;font-weight:600;font-size:clamp(23px,5.8vw,32px);line-height:1.26;letter-spacing:-.018em;color:#14362B;text-wrap:pretty}
-.ict-qtext.m{font-size:clamp(21px,5.3vw,28px);line-height:1.3}
-.ict-qtext.l{font-size:clamp(19px,4.8vw,25px);line-height:1.36}
-.ict-qsub{margin:-14px 0 26px;font-size:15px;line-height:1.55;color:#6a6a6a;text-wrap:pretty}
-.ict-opts{display:flex;flex-direction:column;gap:10px}
-.ict-opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:14px 20px;text-align:left;background:#fff;border:1px solid #e6e1d7;border-radius:18px;cursor:pointer;font-family:inherit;font-size:16.5px;font-weight:500;line-height:1.35;color:#1b1b1b;-webkit-tap-highlight-color:transparent;animation:ictUp .55s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(.12s + var(--i) * .045s);transition:background-color .2s,border-color .2s,color .2s,box-shadow .25s,translate .25s cubic-bezier(.22,.61,.36,1)}
-.ict-opt.long{font-size:15px;line-height:1.45;padding:14px 18px}
-.ict-opt:active{scale:.985}
-.ict-opt.on{background:#14362B;border-color:#14362B;color:#fff}
-@media (hover:hover){.ict-opt:not(.on):hover{border-color:#14362B;translate:0 -1px;box-shadow:0 10px 24px rgba(20,54,43,.07)}}
-.ict-pie{flex-shrink:0;width:18px;height:18px;border-radius:50%;border:1.5px solid #7fa98c;background:conic-gradient(#7fa98c calc(var(--p) * 1%),transparent 0)}
-.ict-opt.on .ict-pie{border-color:#fff;background:conic-gradient(#fff calc(var(--p) * 1%),transparent 0)}
-.ict-mid-label{margin:0 0 4px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:clamp(22px,5.6vw,30px);color:#527d54}
-.ict-big{margin:0 0 30px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(104px,32vw,168px);line-height:.95;letter-spacing:-.045em;color:#14362B;font-variant-numeric:tabular-nums}
-.ict-big small{font-size:.36em;letter-spacing:0;margin-left:.1em;color:#756f64}
-.ict-mid-a{margin:0 0 12px;font-size:clamp(18px,4.6vw,21px);line-height:1.5;font-weight:500;color:#1b1b1b;max-width:440px;text-wrap:pretty}
-.ict-mid-b{margin:0 0 36px;font-size:15.5px;line-height:1.6;color:#6a6a6a;max-width:420px;text-wrap:pretty}
-.ict-reveal{max-width:660px}
-.ict-rev-title{margin:0 0 30px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(30px,7.4vw,50px);line-height:1.1;letter-spacing:-.02em;color:#f5f3ee;text-wrap:balance}
-.ict-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 36px}
-.ict-chip{padding:9px 15px;border-radius:999px;border:1px solid rgba(245,243,238,.2);color:#c9d8cd;font-size:14.5px;line-height:1.2;animation:ictChip .6s cubic-bezier(.22,.61,.36,1) calc(.35s + var(--i) * .08s) both}
-.ict-chip.hi{background:#f5f3ee;border-color:#f5f3ee;color:#14362B;font-weight:600;animation:ictChip .6s cubic-bezier(.22,.61,.36,1) calc(.35s + var(--i) * .08s) both,ictGlow 2.6s ease-out 1.9s infinite}
-@keyframes ictChip{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes ictGlow{0%{box-shadow:0 0 0 0 rgba(245,243,238,.4)}100%{box-shadow:0 0 0 16px rgba(245,243,238,0)}}
-.ict-rev-text{margin:0 0 36px;font-size:clamp(17px,4.4vw,19px);line-height:1.6;color:#c9d8cd;max-width:440px;text-wrap:pretty}
-.ict-res{width:100%;max-width:640px;margin:0 auto;padding:clamp(96px,13vh,130px) 22px 80px;display:flex;flex-direction:column;gap:clamp(52px,10vw,76px)}
-.ict-res-head{text-align:center}
-.ict-res-head .ict-kicker{justify-content:center}
-.ict-scores{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:clamp(14px,4vw,40px);margin-top:26px}
-.ict-sep{background:#e4dfd5}
-.ict-score{display:flex;flex-direction:column;align-items:center;text-align:center}
-.ict-score-label{flex:1;margin:0 0 10px;display:flex;align-items:flex-end;justify-content:center;font-size:14px;font-weight:600;line-height:1.3;color:#5a5a5a;text-wrap:balance}
-.ict-score-num{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(62px,18vw,112px);line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.ict-score-num small{font-size:.38em;margin-left:.08em;letter-spacing:0;color:#756f64}
-.ict-score-bar{width:100%;max-width:180px;height:4px;border-radius:99px;background:#ebe6dc;margin-top:18px;overflow:hidden}
-.ict-score-bar i{display:block;height:100%;border-radius:99px;transform-origin:0 50%;animation:ictBar 1.3s cubic-bezier(.22,.61,.36,1) .35s both}
-@keyframes ictBar{from{transform:scaleX(0)}}
-.ict-score.sym .ict-score-num{color:#b8692f}
-.ict-score.sym .ict-score-bar i{background:#d98142}
-.ict-score.pre .ict-score-num{color:#14362B}
-.ict-score.pre .ict-score-bar i{background:#527d54}
-.ict-law{margin:40px auto 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:clamp(22px,5.4vw,28px);line-height:1.3;color:#14362B;max-width:480px;text-wrap:balance}
-.ict-pilot{margin:0 auto 30px;font-size:16.5px;line-height:1.6;color:#4a4a4a;max-width:470px;text-align:center;text-wrap:pretty}
-.ict-h2{margin:0 0 22px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(27px,6.2vw,36px);line-height:1.15;letter-spacing:-.015em;color:#14362B;text-align:center}
-.ict-group{background:#fff;border:1px solid #ebe8e2;border-radius:22px;padding:6px 22px 8px;margin-bottom:12px}
-.ict-group-k{margin:18px 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#527d54}
-.ict-ins{padding:16px 0;border-top:1px solid #f0ede7}
-.ict-group-k+.ict-ins{border-top:none}
-.ict-ins-q{margin:0 0 8px;font-size:14.5px;line-height:1.5;color:#6a6a6a;text-wrap:pretty}
-.ict-ins-q b{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:99px;background:#f3f0ea;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a847a;white-space:nowrap;vertical-align:1px}
-.ict-ins-a{margin:0;display:flex;gap:10px;font-family:inherit;font-weight:600;font-size:17px;line-height:1.4;letter-spacing:-.005em;color:#14362B;text-wrap:pretty}
-.ict-ins-a span{color:#527d54;font-weight:400;font-size:16px;line-height:1.5}
-.ict-send{background:#fff;border:1px solid #e3ddd1;border-radius:26px;padding:30px 20px 24px;text-align:center;box-shadow:0 18px 44px rgba(20,54,43,.07)}
-.ict-send-t{margin:0 auto 22px;max-width:440px;font-size:17px;line-height:1.55;font-weight:500;color:#1b1b1b;text-wrap:pretty}
-.ict-pill.big{width:100%;max-width:440px;padding:23px 24px;font-size:18.5px}
-.ict-send-t a{color:#14362B;font-weight:700;text-decoration:underline;text-decoration-color:#b9c9bd;text-underline-offset:3px;overflow-wrap:anywhere}
-.ict-lk{margin:40px auto 0;background:#fff;border:1px solid #ebe8e2;border-radius:24px;padding:30px clamp(14px,4vw,30px) 28px}
-.ict-lk .ict-law{margin:0 auto 18px}
-.ict-lk-svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible}
-.ict-lk-ax{font-size:14px;font-weight:600}.ict-lk-ax.sym{fill:#b8692f}.ict-lk-ax.pre{fill:#527d54}
-.ict-lk-arrow{animation:ictLkFlow 1.1s linear infinite}
-@keyframes ictLkFlow{to{stroke-dashoffset:-20}}
-.ict-lk-pulse{opacity:0;transform-box:fill-box;transform-origin:center;animation:ictLkPulse 2.6s ease-out 1s infinite}
-@keyframes ictLkPulse{0%{transform:scale(.5);opacity:.3}100%{transform:scale(1.7);opacity:0}}
-.ict-lk-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:14px 0 18px;font-size:13.5px;font-weight:500;color:#5a5a5a}
-.ict-lk-legend span{display:inline-flex;align-items:center;gap:8px}
-.ict-lk-legend i{width:12px;height:12px;border-radius:50%;box-sizing:border-box}.ict-lk-legend i.me{background:#14362B}.ict-lk-legend i.next{border:2px solid #527d54;background:#fff}
-.ict-lk-text{margin:0 auto;max-width:470px;font-size:16.5px;line-height:1.6;color:#4a4a4a;text-wrap:pretty}
-@media (prefers-reduced-motion:reduce){.ict-lk-arrow,.ict-lk-pulse{animation:none}}
-.ict-send-err{margin:12px 0 0;font-size:14px;color:#b8692f}
-.ict-send-help a{color:#14362B;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.ict-inapp{margin:18px auto 0;max-width:440px;padding:18px 18px 16px;background:#f6f4ee;border-radius:18px;text-align:left}
-.ict-inapp p{margin:0;font-size:15px;line-height:1.55;color:#1b1b1b;text-wrap:pretty}
-.ict-inapp strong{display:block;margin-bottom:6px;color:#b8692f}
-.ict-inapp .ict-inapp-s{margin:12px 0;font-size:13.5px;color:#6b665d}
-.ict-mail{margin:18px auto 0;max-width:400px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;padding:12px 14px;background:#f6f4ee;border-radius:18px}
-.ict-mail a{font-size:16.5px;font-weight:600;color:#14362B;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-.ict-copy{flex-shrink:0;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #d8d2c6;background:#fff;font-family:inherit;font-size:14px;font-weight:600;color:#14362B;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s,color .2s}
-.ict-copy.ok{background:#14362B;border-color:#14362B;color:#fff}
-@media (hover:hover){.ict-copy:not(.ok):hover{border-color:#14362B}}
-.ict-send-s{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:#8a847a}
-.ict-defi{background:#eef2ea;border-radius:24px;padding:30px 24px;text-align:center}
-.ict-defi-k{margin:0 0 12px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#527d54}
-.ict-defi-q{margin:0 auto 10px;max-width:440px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:clamp(21px,5.4vw,25px);line-height:1.3;color:#14362B;text-wrap:balance}
-.ict-defi-t{margin:0 auto;max-width:420px;font-size:15.5px;line-height:1.6;color:#4f5f55;text-wrap:pretty}
-.ict-final{background:#14362B;border-radius:28px;padding:40px 22px 30px;text-align:center}
-.ict-final-h{margin:0 0 16px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(29px,7.2vw,40px);line-height:1.12;letter-spacing:-.015em;color:#f5f3ee;text-wrap:balance}
-.ict-final-p{margin:0 auto 30px;max-width:470px;font-size:16px;line-height:1.65;color:#c9d8cd;text-wrap:pretty}
-.ict-pill.huge{width:100%;max-width:440px;padding:23px 24px;font-size:18.5px;background:#f5f3ee;color:#14362B}
-@media (hover:hover){.ict-pill.huge:hover{box-shadow:0 14px 34px rgba(0,0,0,.32)}}
-.ict-final-r{margin:16px auto 0;max-width:380px;font-size:13.5px;line-height:1.5;color:#8fb39b;text-wrap:pretty}
-.ict-res-foot{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:-28px}
-.ict-link{margin-top:8px;padding:8px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;color:#756f64;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#d8d2c6;transition:color .2s}
-.ict-link:hover{color:#14362B}
-.ict-trust{margin:26px 0 0;text-align:center;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#756f64}
-.ict a.ict-legal{display:block;margin:14px auto 0;padding:8px;text-align:center;font-size:12.5px;color:#756f64;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#d8d2c6}
-.ict a.ict-link{text-decoration:underline;font-size:13px}
-.ict-sub{margin:-10px auto 22px;max-width:470px;font-size:16px;line-height:1.6;color:#4a4a4a;text-align:center;text-wrap:pretty}
-.ict-prio{background:#fff;border:1px solid #ebe8e2;border-radius:22px;padding:20px 22px 22px;margin-bottom:12px}
-.ict-prio-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.ict-prio-n{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:15.5px;color:#756f64}
-.ict-lever{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:#e8efe9;color:#14362B;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
-.ict-lever i{width:7px;height:7px;border-radius:50%;background:#527d54}
-.ict-prio-h{margin:0 0 8px;font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.012em;color:#14362B;text-wrap:pretty}
-.ict-prio-q{margin:0 0 16px;font-size:14.5px;line-height:1.5;color:#6a6a6a;text-wrap:pretty}
-.ict-prio-q b{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:99px;background:#f3f0ea;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6f695f;white-space:nowrap;vertical-align:1px}
-.ict-prio-how{margin:0;padding-top:15px;border-top:1px solid #f0ede7;font-size:15.5px;line-height:1.6;color:#2d2d2d;text-wrap:pretty}
-.ict-prio-how strong{display:block;margin-bottom:5px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#527d54}
-.ict-method{background:#fff;border:1px solid #ebe8e2;border-radius:26px;padding:30px clamp(18px,5vw,34px) 26px;text-align:left}
-.ict-method .ict-defi-k{text-align:center}
-.ict-method .ict-h2{margin-bottom:12px;text-wrap:balance}
-.ict-method-p{margin:0 auto 20px;max-width:470px;font-size:16px;line-height:1.6;color:#4a4a4a;text-align:center;text-wrap:pretty}
-.ict-lv{display:flex;gap:14px;padding:16px 0;border-top:1px solid #f0ede7}
-.ict-lv-dot{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:#e8efe9;color:#14362B;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px}
-.ict-lv-t{margin:1px 0 4px;font-size:16.5px;font-weight:600;line-height:1.3;color:#1b1b1b}
-.ict-lv-t span{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#527d54}
-.ict-lv-d{margin:0;font-size:15px;line-height:1.55;color:#4a4a4a;text-wrap:pretty}
-.ict-lv-b{display:inline-block;margin-top:9px;padding:4px 10px;border-radius:99px;background:#14362B;color:#f5f3ee;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.ict-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:22px;border-top:1px solid #f0ede7;text-align:center}
-.ict-facts b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(25px,6.4vw,32px);line-height:1;color:#14362B}
-.ict-facts span{display:block;margin-top:7px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6a6a6a}
-.ict-method-f{margin:20px auto 0;max-width:470px;font-size:14.5px;line-height:1.6;color:#6a6a6a;text-align:center;text-wrap:pretty}
-@media (prefers-reduced-motion:reduce){.ict *,.ict-screen{animation-duration:.01s !important;animation-delay:0s !important;transition-duration:.01s !important}.ict-ring{display:none}.ict-chip.hi{animation:none}}
-</style></div></main><div class="tweaks-panel"><h4>Tweaks</h4><div class="tweaks-row"><label>Page</label><div class="opt-btns"><button class="">Accueil</button><button class="active">Test</button><button class="">Guide</button><button class="">À propos</button><button class="">Formations</button></div></div><div class="tweaks-row"><label>Étape du test (exemple : stress)</label><div class="opt-btns"><button class="">Choix</button><button class="">Accueil thème</button><button class="">Question</button><button class="">Intermédiaire</button><button class="">Pilote</button><button class="">Révélation</button><button class="">Résultat</button></div></div><div class="tweaks-row"><label>Teinte du fond</label><div class="opt-btns"><button class="">apple</button><button class="">warm</button><button class="active">cool</button><button class="">neutral</button></div></div></div></div></div>
-<script src="/assets/react-18.3.1.min.js"></script>
-<script src="/assets/react-dom-18.3.1.min.js"></script>
-<script src="/assets/app.0fe54b6b.js"></script>
+<canvas id="arbre" aria-hidden="true"></canvas>
+<header class="haut" id="haut">
+  <a class="marque" href="/"><svg viewBox="-560 -10 1120 1120" aria-hidden="true"><path id="m-bois" class="bois" d="M-13 1082C-18 1079-15 1070-17 1064C-20 1058-30 1053-30 1044C-32 961-32 644-30 563C-30 559-22 559-19 561C-14 564-6 579 1 579C8 578 15 562 24 560C42 557 91 559 107 560C113 561 118 564 123 568C133 578 159 607 168 618C171 623 174 628 175 634C176 646 175 682 175 694C175 697 174 702 170 704C165 708 151 711 142 715C134 719 125 725 119 729C114 733 109 737 105 742C100 749 92 760 87 768C82 776 79 787 75 793C71 798 64 799 62 804C60 812 59 830 60 840C61 848 66 855 68 863C71 875 74 900 77 914C80 923 82 933 88 942C94 952 106 966 118 975C129 985 145 994 156 1000C166 1005 176 1008 187 1011C198 1014 211 1017 224 1019C244 1023 297 1027 312 1033C319 1035 316 1049 315 1054C314 1058 310 1062 306 1062C289 1063 234 1059 211 1057C196 1055 182 1054 168 1050C150 1046 121 1032 102 1029C87 1026 66 1029 56 1030C50 1030 45 1032 42 1035C35 1040 23 1052 18 1060C14 1066 18 1078 13 1082C7 1085-8 1084-13 1082zM13 692C18 689 22 683 24 676C27 669 31 655 28 646C24 636 10 624 4 619C2 618-1 617-4 619C-8 622-19 632-24 638C-26 642-28 646-28 651C-29 657-29 668-25 675C-21 683-13 694-7 697C-0 700 8 696 13 692z"/><use href="#m-bois" class="bois" transform="scale(-1 1)"/><path id="m-lobe" class="lobe" d="M36 179C33 179 28 178 25 175C23 171 22 162 22 156C22 141 22 101 22 86C22 81 22 75 25 70C28 64 37 54 43 50C48 46 54 45 60 44C67 43 77 43 86 43C94 44 102 45 111 48C120 51 138 57 144 61C148 64 149 70 148 74C147 77 144 81 140 84C133 89 114 97 105 104C98 110 93 118 88 126C82 136 79 158 70 167C62 176 44 177 36 179zM226 168C224 168 221 168 220 166C217 162 212 151 207 143C199 132 176 106 170 95C168 91 168 81 173 80C185 79 223 83 239 85C250 87 261 92 270 96C278 101 286 108 291 113C295 117 300 123 301 127C302 131 300 137 297 139C290 143 274 144 262 148C251 153 233 165 226 168zM36 303C32 302 29 298 28 294C26 287 24 274 24 264C23 255 24 242 26 234C28 226 33 218 37 213C40 209 45 206 50 204C56 201 65 197 74 197C86 197 115 203 126 204C130 204 136 205 138 202C140 200 141 192 138 190C132 186 110 184 102 180C97 178 92 172 93 167C94 159 100 139 108 130C117 121 136 114 144 111C147 110 152 111 156 112C160 115 165 120 169 124C174 130 181 140 185 148C189 155 194 163 196 171C198 181 201 194 197 204C193 215 184 227 175 234C165 242 153 246 142 251C129 255 110 257 100 262C93 264 88 269 83 275C78 281 74 294 70 299C67 302 63 304 59 305C53 305 41 305 36 303zM34 609C28 613 29 595 29 588C29 574 35 546 35 530C34 516 29 502 27 490C26 478 24 468 24 456C24 440 25 407 27 390C28 379 29 366 33 357C37 348 45 339 52 333C60 327 71 326 78 319C86 312 91 297 96 291C99 287 102 282 107 281C113 281 123 288 129 286C135 285 138 277 144 274C154 268 181 257 192 250C200 246 206 239 212 232C218 224 225 210 231 202C236 195 242 187 247 182C252 179 257 176 262 174C270 171 284 168 295 166C306 164 320 163 328 163C335 163 342 163 348 166C356 169 369 176 375 183C381 190 385 200 384 209C382 218 371 230 365 237C360 242 354 247 347 247C340 248 330 240 326 240C321 241 321 248 321 252C323 260 333 275 336 286C338 294 338 304 337 312C336 321 335 330 330 336C324 344 315 353 306 357C296 362 285 363 274 362C259 361 229 352 214 350C204 348 190 348 186 346C183 345 189 340 192 338C201 334 228 327 240 321C250 317 259 311 265 304C271 297 275 289 278 280C281 269 288 244 288 235C287 230 278 222 274 226C269 232 261 262 256 274C252 281 247 288 241 293C234 298 225 303 216 306C205 310 187 313 174 318C163 323 148 339 142 337C136 335 139 311 136 306C133 301 124 302 121 306C118 311 120 327 116 337C112 347 106 357 98 366C89 376 72 388 64 397C57 404 50 415 47 421C45 426 45 434 47 436C49 438 54 437 57 435C62 432 69 420 74 417C76 415 80 414 81 416C82 420 80 430 80 438C80 452 83 488 83 503C83 511 82 519 79 528C76 537 71 548 65 558C58 572 40 604 34 609zM372 343C368 343 360 345 359 341C358 335 365 320 365 309C365 297 358 281 360 271C362 262 369 256 376 250C384 244 396 234 406 233C415 231 427 236 434 241C442 246 447 254 450 262C453 271 455 287 454 296C453 303 450 311 444 316C437 322 421 331 409 336C397 340 380 342 372 343zM362 482C356 483 349 481 343 479C332 476 314 466 300 461C284 455 265 450 253 446C243 443 234 439 224 439C209 439 177 443 164 445C156 447 150 451 145 455C138 461 130 479 124 478C119 478 116 464 114 455C113 445 113 428 115 419C116 411 120 404 125 398C131 392 143 383 151 378C159 374 167 373 176 372C186 371 199 372 210 373C225 376 249 384 266 385C280 387 295 385 310 382C324 379 338 369 350 366C361 363 372 365 384 363C395 362 406 359 418 356C430 352 444 342 456 339C466 337 481 338 489 339C494 340 498 344 501 348C504 354 510 368 512 377C514 385 516 393 515 401C515 409 513 419 510 426C507 432 500 438 495 441C490 444 484 447 478 447C472 447 461 447 458 442C455 437 460 422 459 416C458 412 454 407 452 406C449 406 444 410 442 413C438 418 434 429 428 437C423 445 413 456 407 462C403 466 398 469 392 472C385 475 371 481 362 482zM384 588C376 586 368 584 360 581C350 577 337 570 325 566C311 562 291 557 278 556C267 555 247 559 245 557C243 555 258 547 266 543C274 539 287 536 299 533C312 530 330 526 346 525C363 524 383 526 398 528C411 529 427 534 436 534C444 534 456 533 458 530C459 526 453 517 447 514C438 509 413 505 406 502C405 502 403 499 404 498C410 494 428 482 440 477C453 473 468 473 482 470C494 467 509 459 518 459C526 460 534 466 536 473C539 481 537 496 535 506C532 517 528 529 523 537C519 544 514 550 508 556C502 562 495 567 487 571C478 575 465 579 454 582C441 585 420 587 408 588C400 589 392 589 384 588zM54 652C59 639 67 619 76 604C86 587 102 569 114 552C126 534 136 514 149 500C161 487 181 475 190 469C195 466 201 464 206 464C215 463 232 463 245 466C261 469 290 479 300 483C303 484 308 487 306 488C301 492 280 497 268 502C257 507 247 513 236 519C222 528 202 545 183 556C164 569 140 581 124 592C112 600 99 611 90 619C82 626 76 633 70 642C64 652 53 681 50 682C47 684 51 662 54 652zM337 697C331 697 326 695 320 692C313 687 301 679 293 671C285 663 280 652 271 645C262 637 250 630 239 626C229 622 218 619 208 618C194 617 162 620 155 619C150 617 162 610 167 608C176 603 193 596 208 593C222 590 243 589 255 588C263 587 272 587 280 588C289 590 298 591 306 595C315 599 326 606 334 614C344 624 356 644 366 656C376 667 396 679 397 685C398 691 380 692 371 694C361 696 345 698 337 697zM428 664C418 665 406 660 400 657C394 655 390 650 387 646C383 640 376 629 374 624C373 621 374 616 378 615C384 613 399 616 410 614C426 612 460 603 472 602C477 601 483 604 485 608C486 611 483 619 480 624C476 631 468 643 460 650C451 656 438 663 428 664zM68 782C69 774 72 752 75 742C77 733 80 724 84 716C87 708 92 699 98 691C104 683 114 674 120 668C125 664 130 660 136 658C145 655 160 650 170 649C178 647 186 648 194 649C202 650 211 651 220 654C230 657 242 663 251 668C260 674 272 686 274 690C276 693 266 692 262 692C253 691 229 687 214 686C202 685 188 685 178 687C169 688 161 690 153 693C143 698 128 705 119 712C110 718 103 725 97 734C89 747 75 782 71 790C69 792 68 784 68 782z"/><use href="#m-lobe" class="lobe" transform="scale(-1 1)"/></svg>Inner Clarity</a>
+  <button type="button" class="retour" id="retour" aria-label="Question précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="fil" id="fil" aria-hidden="true"><i></i></div>
+  <p class="compte" id="compte"></p>
+</header>
+
+<main>
+<div class="scene" id="scene">
+  <div class="zones" id="zones" aria-hidden="true"></div>
+
+  <section class="ecran la" id="debut">
+    <h1><span class="ins">Es-tu</span> vraiment là, ou dans ta&nbsp;tête&nbsp;?</h1>
+    <p>Le test de présence. Vingt questions, quatre&nbsp;minutes. Plus tu es là, plus ton arbre s’allume.</p>
+    <button type="button" class="btn grand" id="commence">Commencer le test</button>
+    <p class="petit">À la fin, tu reçois tes résultats par mail, avec un PDF à garder.</p>
+  </section>
+
+  <section class="ecran" id="pese" aria-labelledby="titre-pese">
+    <h2 id="titre-pese" tabindex="-1"><span class="ins">Qu’est-ce</span> qui te pèse le plus en ce&nbsp;moment&nbsp;?</h2>
+    <div class="reponses" id="choix"></div>
+  </section>
+
+  <section class="ecran" id="question" aria-labelledby="texte">
+    <p class="conseil" id="conseil"></p>
+    <div class="phrase"><h2 id="texte" tabindex="-1"></h2></div>
+    <div class="reponses" id="reponses"></div>
+  </section>
+
+  <section class="ecran" id="ouverte" aria-labelledby="titre-ouverte">
+    <h2 id="titre-ouverte" tabindex="-1">Et la pensée qui revient le plus souvent chez&nbsp;toi&nbsp;?</h2>
+    <p class="avant"><span class="ins">Écris-la</span> comme elle te vient. Ça reste entre&nbsp;nous.</p>
+    <textarea id="pensee" rows="2" maxlength="240" enterkeyhint="done" placeholder="Par exemple, je n'en fais jamais assez" aria-labelledby="titre-ouverte"></textarea>
+    <button type="button" class="btn grand" id="continue">Passer</button>
+  </section>
+
+  <section class="ecran" id="adresse" aria-labelledby="titre-adresse">
+    <h2 id="titre-adresse" tabindex="-1">Ta présence est à <span id="score">0</span>&nbsp;%.</h2>
+    <p class="avant">Je t’envoie tes résultats complets, ce que tu peux travailler en premier, et un PDF à&nbsp;garder.</p>
+    <form class="inscription" id="formulaire" novalidate>
+      <div class="rang"><label class="hors" for="mail">Ton adresse mail</label><input id="mail" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ton adresse mail" required aria-describedby="etat"><button type="submit">Voir mes résultats</button></div>
+      <div class="prenom"><div><input id="prenom" name="prenom" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="Ton prénom" aria-label="Ton prénom"></div></div>
+      <p class="etat" id="etat" role="status"></p>
+      <p class="hors" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
+      <label class="case"><input type="checkbox" name="suite" id="suite"><span id="accord"><b>Tu penses trop&nbsp;?</b> Je veux aussi tes meilleures pistes en 5&nbsp;mails, un par matin, puis de tes nouvelles de temps en temps.</span></label>
+      <p class="petit" id="info">En cliquant, tu acceptes que je garde tes réponses, pour t’envoyer tes résultats et pouvoir t’aider. Elles restent entre nous. <a href="/mentions-legales">En savoir plus</a></p>
+    </form>
+  </section>
+</div>
+
+<div class="terre" id="resultat" hidden>
+  <div id="haut-resultat">
+  <section class="cadre note">
+    <h1 id="titre-resultat" tabindex="-1"><span>Présence globale</span> <b><span id="total"></span>&nbsp;%</b></h1>
+    <p id="niveau"></p>
+  </section>
+
+  <section class="cadre monter" aria-labelledby="titre-monter">
+    <h2 id="titre-monter">Et si elle montait&nbsp;?</h2>
+    <div class="curseur" id="glisse"><input type="range" id="curseur" min="0" max="100" step="1" value="50" aria-label="Fais monter ta présence" aria-describedby="morale"><i></i><output id="vers" for="curseur"></output></div>
+    <ul class="effets" id="effets"><li><span>Tes pensées qui tournent</span><i></i></li><li><span>L’alerte de ton système nerveux</span><i></i></li><li><span id="symptome"></span><i></i></li></ul>
+  </section>
+  </div>
+  <p class="cadre morale" id="morale">Moins tu es là, plus ta tête tourne. Ton corps croit à un danger, et ton système nerveux reste en alerte. <b>Fais monter ta présence, et tout le reste descend.</b></p>
+
+  <section class="cadre premier" aria-labelledby="titre-premier">
+    <h2 id="titre-premier">Ce que tu peux travailler en&nbsp;premier</h2>
+    <p class="pilier"><b id="bas-nom"></b><span id="bas-score"></span></p>
+    <p id="bas-texte"></p>
+    <div class="essai"><h3>À essayer cette semaine</h3><p id="bas-essai"></p></div>
+    <p id="bas-racine"></p>
+  </section>
+
+  <section class="cadre centre appel" aria-labelledby="titre-appel">
+    <h2 id="titre-appel">On regarde tes résultats ensemble&nbsp;?</h2>
+    <p id="texte-appel">Une demi-heure en visio, c’est gratuit. Tu me racontes une pensée qui tourne en ce moment, et on commence à la décortiquer ensemble.</p>
+    <a class="btn grand" id="appel" href="https://calendly.com/meuter-robin/30min?utm_source=innerclarity&utm_medium=test&utm_content=resultats" target="_blank" rel="noopener">Réserver mon créneau gratuit</a>
+    <p class="petit">Je t’explique aussi comment se passe l’accompagnement, le temps que ça prend et le prix. Tu décides tranquillement.</p>
+  </section>
+
+  <section class="cadre garde" aria-labelledby="titre-garde">
+    <svg viewBox="0 0 44 54" aria-hidden="true"><path class="f" d="M6 2h22l12 12v34a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"/><path class="p" d="M28 2v12h12"/><path class="t" d="M22 22v17m-7-7 7 7 7-7"/></svg>
+    <div><h2 id="titre-garde">Garde tes résultats</h2><p id="ou-pdf">Ils sont aussi dans ta boîte mail.</p></div>
+    <a class="btn clair" id="pdf" href="#">Télécharger le PDF</a>
+  </section>
+
+  <section class="cadre" aria-labelledby="titre-piliers">
+    <h2 id="titre-piliers">Tes cinq piliers</h2>
+    <ul class="barres" id="barres"></ul>
+    <p class="fort" id="fort"></p>
+  </section>
+
+  <section class="cadre centre mails" id="mails" aria-labelledby="titre-mails">
+    <div id="veut"><h2 id="titre-mails">Tu veux aussi mes 5&nbsp;mails&nbsp;?</h2>
+    <p id="accord2">Ce sont mes meilleures pistes pour sortir de l’overthinking. Un mail par matin, puis de mes nouvelles de temps en temps. Tu arrêtes quand tu veux.</p>
+    <button type="button" class="btn clair" id="veux">Je les veux aussi</button><p class="etat" id="etat2" role="status"></p></div>
+    <p class="noté" id="note" hidden>C’est noté. Le premier mail arrive demain à 7&nbsp;h.</p>
+  </section>
+
+  <section class="cadre fin">
+    <p>Ce score n’a rien de scientifique. C’est une boussole, il te montre où poser ton attention. Refais le test dans un mois, tu verras ce qui a&nbsp;bougé.</p>
+    <button type="button" id="refaire">Refaire le test</button>
+  </section>
+  <footer>
+    <nav aria-label="Liens du site"><a href="/">Accueil</a><a href="/a-propos">Qui <span class="ins">sommes-nous</span></a><a href="https://www.instagram.com/robin_meuter/" target="_blank" rel="noopener">Instagram</a><a href="/mentions-legales">Mentions légales</a></nav>
+    <p>Robin Meuter, Inner Clarity. Ce test et l’accompagnement ne remplacent pas un suivi médical ou psychologique.</p>
+  </footer>
+</div>
+</main>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], calme = matchMedia('(prefers-reduced-motion: reduce)').matches, racine = document.documentElement; racine.classList.add('js');
+/* ------------------------------------------------------------------ l'arbre : positions rangées à part, épaisseurs, âges et feuilles calculés ici, dessin par la carte graphique */
+const TAU = Math.PI * 2, borne = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), entre = (a, b, t) => a + (b - a) * t, doux = t => t * t * (3 - 2 * t), pas = (a, b, v) => doux(borne((v - a) / (b - a)));
+function hasardDe(g) { return () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/* trois racines : une grosse qui descend, des petites qui en partent, de plus en plus fines */
+function racines(g) {
+  return [-1, 0, 1].map(c => {
+    const N = [{ x: 0, y: 0, z: 1, r: .0068, d: 0, b: 0, p: -1 }], o = g() * TAU, gros = [0], n = 64, fin = c ? 1 : 1.16; let nb = 0;
+    const pose = (x, y, p, r, z, b) => { const q = N[p]; N.push({ x, y, z, r, b, p, d: q.d + Math.hypot(x - q.x, y - q.y) }); return N.length - 1; };
+    for (let i = 1; i <= n; i++) { const u = i / n, w = .02 * Math.sin(u * 11 + o) * Math.min(1, u * 4) + .011 * Math.sin(u * 23 + o * 2); gros.push(pose(c * (.13 * u + .4 * Math.pow(Math.sin(u * 1.45), 1.15)) + w, -(c ? .84 * Math.pow(u, 1.12) : 1.06 * u), gros[i - 1], .0062 * Math.pow(1 - u, .8) + .0016, Math.exp(-u * fin * 4.1), 0)); }
+    const pousse = (i, a, L, r, niveau) => { const m = Math.max(5, Math.round(L / .017)), b = ++nb; let x = N[i].x, y = N[i].y, da = 0, k = i; for (let s = 1; s <= m; s++) { const u = s / m; da = da * .72 + (g() - .5) * .2; a += da + (-Math.PI / 2 - a) * .018; x += Math.cos(a) * L / m; y = Math.min(-.03, y + Math.sin(a) * L / m); k = pose(x, y, k, r * (1 - u * .72), s < 5 ? N[i].z * [0, .3, .2, .12, .05][s] : 0, b); if (niveau && s > 2 && s < m - 1 && g() < .3) pousse(k, a + (g() < .5 ? -1 : 1) * (.5 + g() * .5), L * (.28 + .3 * g()), r * .62, niveau - 1); } };
+    let cote = c || 1; for (let i = 13; i < n - 3; i += 5) { cote = -cote; const u = i / n, p = N[gros[i]], q = N[gros[i + 2]], a = Math.atan2(q.y - p.y, q.x - p.x); pousse(gros[i], a + cote * (.62 + g() * .4), (.36 - .22 * u) * (.75 + .5 * g()), .0036 * (1 - .5 * u), 1); }
+    let m = 0; for (const q of N) m = Math.max(m, q.d); for (const q of N) q.d /= m; N.gros = gros; return N;
+  });
+}
+
+const COMMUN = `#version 300 es
+precision highp float;
+uniform vec2 uEcran; uniform vec3 uCam; uniform vec2 uAncre, uPenche; uniform float uT; uniform vec4 uPousse; uniform vec3 uRac; uniform vec4 uVent; uniform vec2 uPied; /* largeur du tronc au sol, échelle des racines */
+vec3 pied(vec3 p, float k) { float y = min(p.y, -.004); return vec3(p.x * uPied.y + (k - 2.) * .6 * uPied.x * exp(y * 3.4), y * uPied.y, .37 * uPied.x * p.z); } /* p.z : ce qui reste de la grosse racine */
+uniform vec4 uChute; /* le point autour duquel il tombe, puis cosinus et sinus */
+vec2 chute(vec2 w) { vec2 r = w - uChute.xy; return uChute.xy + vec2(r.x * uChute.z + r.y * uChute.w, r.y * uChute.z - r.x * uChute.w); }
+vec2 ecran(vec2 w) { return (w - uCam.xy) * uCam.z + uAncre; }
+vec4 clip(vec2 px, float z) { return vec4(px / uEcran * 2. - 1., clamp(-z * .8, -.98, .98), 1.); }
+/* p : un point du dessin (0 au sol, 1 en haut). uPousse : taille du feuillage, échelle, largeur du pied, longueur du tronc */
+vec2 place(vec2 p, float ph, float libre) {
+  float q = uPousse.x, b = clamp(p.y / .163, 0., 1.), hT = .163 * uPousse.w + .83 * q; vec2 r = vec2(p.x * mix(uPousse.z, q, b), min(p.y, .163) * uPousse.w + max(0., p.y - .163) * q);
+  float v = clamp(r.y / hT, 0., 1.1), a = (uVent.x + uPenche.x) * v * (1.35 - .35 * v); vec2 m = vec2(r.x * mix(1., cos(a), .7) + r.y * sin(a), r.y * cos(a) - r.x * sin(a) * .8); m.y -= pow(abs(r.x) / (.6 * q), 1.6) * uPenche.y * .11 * v;
+  m += vec2(sin(uT * 1.5 + ph * 2.4 + p.y * 5.) + .4 * sin(uT * 3.1 + ph * 5.1), .6 * cos(uT * 1.8 + ph * 3.3 + p.x * 6.)) * libre * uVent.y; return m * uPousse.y;
+}`;
+const BRANCHE_V = COMMUN + `
+in vec2 c; in vec4 aA, aB, aC; uniform vec2 uEp; out vec4 v; out vec3 vL; flat out float vG; out float vZ;
+void main() {
+  float g = aC.w, dA = aC.x, dB = aC.y, cut = g < 1.5 ? uRac.x : g < 2.5 ? uRac.y : uRac.z; if (cut <= dA) { gl_Position = vec4(3., 3., 3., 1.); return; }
+  float t = clamp((cut - dA) / max(dB - dA, 1e-5), 0., 1.); vec3 a = aA.xyz, b = mix(aA.xyz, aB.xyz, t); float ech = uCam.z, ep; float dBt = mix(dA, dB, t);
+  ep = uEp.y; vec3 pa = pied(a, g), pb = pied(b, g); a.xy = pa.xy; b.xy = pb.xy;
+  float gA = .12 + .88 * smoothstep(0., .2, cut - dA), gB = .12 + .88 * smoothstep(0., .2, cut - dBt), rA = (aA.w * ep * 1.5 + pa.z) * ech * gA, rB = (mix(aA.w, aB.w, t) * ep * 1.5 + pb.z) * ech * gB;
+  vec2 A = ecran(chute(a.xy)), B = ecran(chute(b.xy)), dir = B - A; float L = length(dir); dir = L > 1e-3 ? dir / L : vec2(0., 1.); vec2 n = vec2(-dir.y, dir.x); float r = mix(rA, rB, c.y), R = max(r, .5) + .8;
+  vec2 p = mix(A, B, c.y) + n * c.x * R + dir * (c.y * 2. - 1.) * min(r * .14, 1.4); v = vec4(c.x * R, r, mix(dA, dBt, c.y), mix(a.z, b.z, c.y)); vL = vec3(n, L); vG = g; vZ = aA.w; gl_Position = clip(p, -.3);
+}`;
+const BRANCHE_F = `#version 300 es
+precision highp float; in vec4 v; in vec3 vL; flat in float vG; in float vZ; out vec4 o; uniform float uT; uniform vec3 uOmbre, uClair, uRacO, uRacL, uRacA; uniform vec4 uSeve; uniform vec3 uActif; uniform sampler2D uBruit; uniform vec2 uLum, uAncre; uniform vec3 uCam; uniform vec4 uChute;
+void main() { vec2 sl = (gl_FragCoord.xy - uAncre) / uCam.z + uCam.xy - uChute.xy; if (uChute.y + sl.x * uChute.w + sl.y * uChute.z > -.004) discard;
+  float r = max(v.y, .5), al = clamp(r - abs(v.x) + .5, 0., 1.) * min(1., v.y / .5 + .12); if (al < .04) discard; float u = clamp(v.x / r, -1., 1.); vec2 n = vL.xy * u; float lum = dot(vec3(n, sqrt(max(0., 1. - u * u))), normalize(vec3(uLum, .55))) * .5 + .5;
+  vec3 c; if (vG < .5) { float e = texture(uBruit, vec2(u * .62 + v.z * .5, v.z * 1.7)).r * .6 + texture(uBruit, vec2(u * 1.3 + .3, v.z * 5.)).g * .4; lum = lum * .86 + (e - .5) * .62 * smoothstep(1.5, 7., r) + .03; c = mix(uOmbre, uClair, smoothstep(.12, 1., lum)); c *= .82 + .18 * smoothstep(-.35, .3, v.w); }
+  else { float k = vG < 1.5 ? uActif.x : vG < 2.5 ? uActif.y : uActif.z; c = mix(uRacO, mix(uRacL, uRacA, k), smoothstep(.05, 1., lum)); }
+  float s = vG < .5 ? v.z : -v.z * .9, w = fract(s * 1.25 - uT * uSeve.z), onde = exp(-pow((w - .5) * 7.5, 2.)); if (vG < .5 || uSeve.w > .5) c += vec3(1., .82, .45) * onde * uSeve.x * (.55 + .45 * (1. - abs(u)));
+  float w2 = fract(s * 1.7 + uT * 1.15), al2 = exp(-pow((w2 - .5) * 9., 2.)); c += vec3(1., .42, .16) * al2 * uSeve.y * (vG < .5 ? 1. : .8); o = vec4(c, al);
+}`;
+/* le halo des racines : des disques de lumière posés le long de chacune */
+const HALO_V = COMMUN + `
+in vec2 c; in vec4 aA; out vec2 v; out float vA; uniform vec2 uEp; uniform vec3 uActif; uniform float uHalo; uniform vec4 uSeve;
+void main() { float g = floor(aA.w), d = fract(aA.w), cut = g < 1.5 ? uRac.x : g < 2.5 ? uRac.y : uRac.z, k = g < 1.5 ? uActif.x : g < 2.5 ? uActif.y : uActif.z, app = smoothstep(0., .08, cut - d); if (app < .01) { gl_Position = vec4(3., 3., 3., 1.); return; }
+  float R = (aA.z * 5.2 * uEp.y + .016) * uCam.z, w = fract(-d * 1.12 - uT * uSeve.z), onde = exp(-pow((w - .5) * 7.5, 2.)); vA = app * uHalo * (k * .2 + onde * uSeve.x * .22) * smoothstep(.0012, .006, aA.z); v = c; gl_Position = clip(ecran(chute(pied(vec3(aA.xy, 0.), g).xy)) + c * R, -.31); }`;
+const HALO_F = `#version 300 es
+precision highp float; in vec2 v; in float vA; out vec4 o; void main() { float d = dot(v, v), a = exp(-d * 4.2) * smoothstep(1., .6, d); o = vec4(vec3(1., .8, .45) * a * vA, 0.); }`;
+const SANS_PLIS = new Float32Array(40);
+/* le feuillage : un cerveau dont les plis laissent voir les branches */
+const LUMIERE = `
+uniform vec3 uF0, uF1, uF2; uniform vec4 uEclat; /* éclat général, attention qui saute, vivacité, et si chaque pli a sa propre lumière */ uniform float uPlis[40];
+float saute(float id) { float k = uT * 1.7, a = fract(sin((id + floor(k)) * 78.23) * 437.5), b = fract(sin((id + floor(k) + 1.) * 78.23) * 437.5); return smoothstep(.72, .8, mix(a, b, smoothstep(.55, 1., fract(k)))); }
+vec3 vert(float l, float id) { l = clamp(l, 0., 1.); vec3 c = mix(uF0, uF1, smoothstep(.04, .5, l)); c = mix(c, uF2, smoothstep(.48, 1., l)); float g = dot(c, vec3(.3, .55, .15)); float z = uEclat.z, e = uEclat.x; if (uEclat.w > .001) { float p = uPlis[int(id + .5)]; z = mix(z, p, uEclat.w); e *= mix(1., .72 + .46 * p, uEclat.w); } c = mix(mix(vec3(g), c, .42) * .8, c, z); c *= mix(1., .4 + 1.05 * saute(id), uEclat.y); return c * e; }`;
+const RELIEF_V = COMMUN + `
+in vec2 c; out vec2 v; void main() { v = vec2(mix(-620., 620., c.x), mix(-40., 960., c.y)); vec2 p = v / 920.; gl_Position = clip(ecran(chute(place(p, floor(p.x * 3.) * .7, .0022 * smoothstep(.2, .7, p.y)))), .0); }`;
+const RELIEF_F = `#version 300 es
+precision highp float; in vec2 v; out vec4 o; uniform sampler2D uRelief, uBruit; uniform vec4 uChute; uniform vec3 uCam; uniform vec2 uAncre; uniform vec3 uOmbre, uClair; uniform vec4 uSeve; uniform float uT;` + LUMIERE + `
+vec3 lit(vec2 p) { vec3 t = texture(uRelief, vec2(abs(p.x) / 620., (960. - p.y) / 1000.)).rgb; return vec3((t.rg * 255. - 128.) / 2.2, t.b); }
+void main() { if (abs(uChute.w) > .3 && gl_FragCoord.y - uAncre.y < -.008 * uCam.z) discard; /* couché, il s'écrase sur l'herbe */
+  vec3 t = lit(v); float dL = t.x, dB = t.y, aL = max(fwidth(dL), .6), aB = max(fwidth(dB), .6), id = floor(textureLod(uRelief, vec2(abs(v.x) / 620., (960. - v.y) / 1000.), 0.).b * 12.75 + .5) + (v.x < 0. ? 20. : 0.);
+  const float E = 5.; vec3 a = lit(v + vec2(E, 0.)), b = lit(v - vec2(E, 0.)), c = lit(v + vec2(0., E)), d = lit(v - vec2(0., E)); vec2 gL = vec2(a.x - b.x, c.x - d.x) / (2. * E), gB = vec2(a.y - b.y, c.y - d.y) / (2. * E);
+  float br = texture(uBruit, v * .0042).r - .5, br2 = texture(uBruit, v * .0115 + .3).g - .5; vec3 L = normalize(vec3(-.48, .74, .5)); vec2 tete = vec2(v.x / 560., (v.y - 560.) / 380.);
+  float rL = clamp(dL / 38., 0., 1.), pL = 1. - rL; vec3 n = vec3(-gL * pL * 1.25 + vec2(br2, br) * .34, 0.); n.z = sqrt(max(.05, 1. - dot(n.xy, n.xy))); float l = dot(normalize(n), L) * .5 + .5; l = l * .82 + dot(tete, L.xy) * .2 + br * .22 - .02; l *= mix(.62, 1., smoothstep(0., 20., dL));
+  vec3 vt = vert(l, id);
+  float rB = clamp(dB / 26., 0., 1.); vec3 m = vec3(-gB * (1. - rB) * 1.1 + vec2(br2 * .25, 0.), 0.); m.z = sqrt(max(.05, 1. - dot(m.xy, m.xy))); float k = dot(normalize(m), L) * .5 + .5, fib = texture(uBruit, vec2(v.x * .021 + br * .1, v.y * .0028)).g - .5; vec3 bo = mix(uOmbre, uClair, smoothstep(.16, 1.04, k + fib * .26)); bo *= mix(1., .66, smoothstep(215., 400., v.y)) * mix(.72, 1., smoothstep(0., 60., v.y)); float s = length(v - vec2(0., 150.)) / 640., w = fract(s * .9 - uT * uSeve.z), on = exp(-pow((w - .5) * 6.5, 2.)); bo += vec3(.95, .66, .28) * on * uSeve.x * .5; float w2 = fract(s * 1.6 - uT * .9); bo += vec3(1., .5, .2) * exp(-pow((w2 - .5) * 8., 2.)) * uSeve.y * .8;
+  float mL = smoothstep(-aL * .6, aL * .6, dL), mB = smoothstep(-aB * .6, aB * .6, dB) * smoothstep(-14., 4., v.y); float al = max(mL, mB); if (al < .02) discard; o = vec4(mix(bo, vt, mL), al);
+}`;
+const FEUILLE_V = COMMUN + `
+in vec2 c; in vec4 aP, aQ, aR; uniform vec3 uFeuille; uniform sampler2D uBruit;` + LUMIERE + ` out vec2 v; out vec3 vC;
+void main() {
+  if (aR.w > uFeuille.y) { gl_Position = vec4(3., 3., 3., 1.); return; } vec2 p = aP.xy / 920.; float w = uVent.y, fl = sin(uT * (2.3 + 2. * aP.w) + aP.w * 40.) * (.1 + .38 * w), s = uFeuille.x * (.75 + .5 * aR.z) * uPousse.x * uPousse.y * uCam.z / 920.;
+  vec2 q = ecran(chute(place(p, floor(p.x * 3.) * .7, .0022 * smoothstep(.2, .7, p.y)))); float a = aQ.z + fl - (uVent.x + uPenche.x) * .9 - atan(uChute.w, uChute.z); vec2 l = vec2((c.x + .55) * s, c.y * s * .5 * (.72 + .28 * cos(fl * 2.6 + aR.w * 6.))); q += vec2(l.x * cos(a) - l.y * sin(a), l.x * sin(a) + l.y * cos(a));
+  vec3 L = normalize(vec3(-.48, .74, .5)); float li = dot(normalize(vec3(aR.xy * 1.15, .75)), L) * .5 + .5, br = texture(uBruit, aP.xy * .0042).r - .5; li = li * .82 + dot(vec2(aP.x / 560., (aP.y - 560.) / 380.), L.xy) * .2 + br * .22 + .05 + (aP.w - .5) * .16; v = c; vC = vert(li, aQ.y); gl_Position = clip(q, .02);
+}`;
+const FEUILLE_F = `#version 300 es
+precision highp float; in vec2 v; in vec3 vC; out vec4 o; uniform vec4 uChute; uniform vec3 uCam; uniform vec2 uAncre; void main() { if (abs(uChute.w) > .3 && gl_FragCoord.y - uAncre.y < -.005 * uCam.z) discard; float w = pow(max(0., 1. - v.x * v.x), .72) * (1. - .28 * v.x), f = w - abs(v.y), aa = max(fwidth(f), .02), al = smoothstep(-aa * .5, aa, f); if (al < .1) discard; vec3 c = vC * (.95 + .1 * step(0., v.y)); c = mix(c, c * .84, smoothstep(.1, 0., abs(v.y)) * .5 * step(v.x, .75)); o = vec4(c, al); }`;
+/* la motte de terre qui vient avec les racines quand il tombe */
+const MOTTE_V = COMMUN + `
+in vec2 c; out vec2 v; void main() { v = c; gl_Position = clip(ecran(chute(vec2(c.x * 1.95, c.y * .86 - .3) * uPied.x)), .03); }`;
+const MOTTE_F = `#version 300 es
+precision highp float; in vec2 v; out vec4 o; uniform sampler2D uBruit, uTerre; uniform vec4 uTrou; uniform vec3 uH0;
+void main() { float n = texture(uBruit, v * vec2(.24, .17) + .37).r - .5, n2 = texture(uBruit, v * vec2(.8, .55)).g - .5, d = length(vec2(v.x, (v.y + .1) * 1.06)) + n * .5 + n2 * .2, haut = .54 - v.y + n2 * .1, al = smoothstep(.84, .78, d) * smoothstep(-.01, .04, haut) * smoothstep(.12, .5, uTrou.w); if (al < .02) discard;
+  float k = texture(uTerre, v * vec2(.2, .13) + .2).r, l = clamp(.42 + (k - .47) * 1.5 + n * .5 + v.y * .28 - v.x * .1, 0., 1.); vec3 c = mix(vec3(.05, .07, .045), vec3(.27, .255, .16), l); c = mix(c, uH0 * 1.1, smoothstep(.2, .05, haut) * .9); o = vec4(c * mix(.72, 1., smoothstep(.86, .5, d)), al); }`;
+/* le fil des pensées : de la lumière, dans la tête puis dans la terre */
+const FIL_V = COMMUN + `
+in vec2 c; in vec4 aA, aB; uniform float uLarge; out vec3 v; void main() { vec2 a = vec2(aA.x, uEcran.y - aA.y), b = vec2(aA.z, uEcran.y - aA.w), d = b - a; float L = length(d); d = L > 1e-3 ? d / L : vec2(1., 0.); vec2 n = vec2(-d.y, d.x); float l = mix(aB.x, aB.y, c.y) * uLarge; gl_Position = clip(mix(a, b, c.y) + n * c.x * l + d * (c.y * 2. - 1.) * (uLarge > 2. ? 0. : l * .2), .5); v = vec3(c.x, aB.z, aB.w); }`;
+const FIL_F = `#version 300 es
+precision highp float; in vec3 v; out vec4 o; uniform float uT, uHalo; void main() { float x = abs(v.x), k = uHalo > .5 ? exp(-x * x * 5.) * .13 : smoothstep(1., .4, x), p = .62 + .5 * exp(-pow((fract(v.y * 2.3 - uT * .32) - .5) * 5., 2.)); o = uHalo > .5 ? vec4(vec3(.97, .62, .22) * k * p * v.z, 0.) : vec4(vec3(1., .74, .36) * (.7 + .4 * p), k * v.z * .95); }`;
+/* le brouillard, qui passe devant la tête */
+const BRUME_V = COMMUN + `
+in vec2 c; uniform vec4 uTeteP; out vec2 v; void main() { v = c; gl_Position = clip(uTeteP.xy + c * uTeteP.zw, .6); }`;
+const BRUME_F = `#version 300 es
+precision highp float; in vec2 v; out vec4 o; uniform sampler2D uBruit; uniform float uT, uBrume; uniform vec3 uBrumeC; void main() { float a = texture(uBruit, vec2(v.x * .16 + uT * .011, v.y * .34 + .2)).r, b = texture(uBruit, vec2(v.x * .3 - uT * .017, v.y * .7 + .6)).g, n = a * .68 + b * .42, d = length(v * vec2(.98, 1.05)); float m = smoothstep(.36, .66, n + .1) * smoothstep(1., .45, d) * uBrume; o = vec4(uBrumeC, m * .93); }`;
+const CIEL_V = `#version 300 es
+in vec2 c; void main() { gl_Position = vec4(c, .999, 1.); }`;
+const CIEL_F = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 uEcran, uAncre; uniform vec3 uCam; uniform float uT; uniform vec3 uC0, uC1, uC2, uT0, uT1, uH0, uH1, uAstreC; uniform vec4 uAstre, uEtat, uTrou; uniform sampler2D uBruit, uTerre;
+float sol(float x) { return (texture(uBruit, vec2(x * .11 + .3, .37)).r - texture(uBruit, vec2(.3, .37)).r) * .05 + (texture(uBruit, vec2(x * .5, .71)).r - texture(uBruit, vec2(0., .71)).r) * .012 - .003; }
+void main() {
+  vec2 px = gl_FragCoord.xy, w = (px - uAncre) / uCam.z + uCam.xy; float ys = (0. - uCam.y) * uCam.z + uAncre.y, t = clamp((px.y - ys) / max(uEcran.y * .56, 1.), 0., 1.2), H = uEcran.y;
+  vec3 c = mix(uC2, uC1, smoothstep(0., .42, t)); c = mix(c, uC0, smoothstep(.3, 1.1, t));
+  vec2 A = vec2(uAstre.x * uEcran.x, ys + uAstre.y * H); float da = length(px - A) / H; vec3 hal = uAstreC * (exp(-da * da / (uAstre.z * uAstre.z)) * .62 + exp(-da * 3.4) * .38) * uAstre.w; c = 1. - (1. - c) * (1. - hal);
+  /* le vent dans le ciel : de longues touches qui suivent le courant */
+  float cx = w.x - uT * .05, cou = (texture(uBruit, vec2(cx * .13, w.y * .16)).r - .5) * 5.2 + (texture(uBruit, vec2(cx * .31, w.y * .34 + .4)).g - .5) * 1.9, yy = w.y * 13. + cou, li = floor(yy), f = abs(fract(yy) - .5), an = fwidth(yy); float brosse = smoothstep(.45, .78, texture(uBruit, vec2(cx * .23 + li * .37, li * .117)).r) * smoothstep(.0, .3, t) * smoothstep(.62, .2, an); float touche = smoothstep(.3, .12, f) * brosse; c = mix(c, mix(uC2, vec3(1.), .12), touche * uEtat.x * .16); float gros = texture(uBruit, vec2(cx * .11, w.y * .3 + .2)).b - .5; c *= 1. + gros * .5 * uEtat.x;
+  vec2 e = px / H * 34., ei = floor(e), ef = fract(e) - .5; vec3 al = fract(sin(vec3(dot(ei, vec2(12.9898, 78.233)), dot(ei, vec2(39.346, 11.135)), dot(ei, vec2(73.156, 52.235)))) * 43758.5453); float et = smoothstep(.09, .0, length(ef - (al.gb - .5) * .8)) * step(.8, al.r) * (.6 + .4 * sin(uT * 2. + al.g * 40.)); c += vec3(1., .96, .85) * et * uEtat.y * 1.25 * smoothstep(.02, .3, t);
+  /* trois lignes de collines */
+  for (int k = 0; k < 2; k++) { float f = float(k) + .6, x = w.x * (.32 + .22 * f) + uCam.x * (.4 - .2 * f) + f * 3.7, h = (.2 - .06 * f) + (texture(uBruit, vec2(x * .16, .13 + f * .21)).r - .5) * (.34 - .07 * f) + (texture(uBruit, vec2(x * .9, .5 + f * .17)).r - .5) * .025; float y = (px.y - ys) / uCam.z * (1. + .0 * f), m = smoothstep(0., 2.4 / uCam.z, h * .62 - y); vec3 hc = mix(mix(uC2, uC1, .35), uH1, .38 + .3 * f); hc = mix(hc, uC2, smoothstep(.0, .16, y) * .0 + (1. - smoothstep(0., .11, y)) * .3 * (1. - .3 * f)); c = mix(c, hc, m); }
+  /* la terre */
+  float s = sol(w.x), pr = s - w.y, m = smoothstep(-.6 / uCam.z, .9 / uCam.z, pr);
+  if (m > 0.) { vec3 k = texture(uTerre, w * .92).rgb, k2 = texture(uTerre, w * .37 + .4).rgb; float p = clamp(pr, 0., 1.4); vec3 te = mix(uT0, uT1, smoothstep(0., .62, p)); te *= .74 + .4 * k.r + .15 * k2.g; te += (k.r - .47) * vec3(.03, .045, .036); te = mix(te, uH0, exp(-p * 60.) * .75); float da2 = max(0., 1. - p * 1.6); te *= .82 + .3 * da2; te = mix(te, uT1 * .42, uTrou.w * smoothstep(1., .45, length(vec2((w.x - uTrou.x) / uTrou.y, (w.y - .006) / uTrou.z)) + (k.g - .5) * .5)); c = mix(c, te, m); }
+  c = mix(c, c * (1. - .42 * uEtat.z), (1. - m) * smoothstep(.35, 1.05, length((px / uEcran - vec2(.5, .55)) * vec2(1., 1.1)) * 1.35)); float gr = fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453); o = vec4(c + (gr - .5) / 200., 1.);
+}`;
+const HERBE_V = COMMUN + `
+in vec2 c; in vec4 aH; uniform sampler2D uBruit; out vec2 v;
+void main() { float x = aH.x, y = (texture(uBruit, vec2(x * .11 + .3, .37)).r - texture(uBruit, vec2(.3, .37)).r) * .05 + (texture(uBruit, vec2(x * .5, .71)).r - texture(uBruit, vec2(0., .71)).r) * .012 - .009, h = aH.y, w = uVent.x * 1.9 + uVent.y * .5 * sin(uT * 3.4 + x * 11.) + uVent.y * .25 * sin(uT * 6.1 + x * 37.), b = clamp(aH.z + w, -1.25, 1.25); vec2 p = vec2(x, y) + (c.y > .5 ? vec2(sin(b), cos(b)) * h : vec2(c.x * .0021, 0.)); v = vec2(c.y, aH.w); gl_Position = clip(ecran(p), .32 + aH.w * .02); }`;
+const HERBE_F = `#version 300 es
+precision highp float; in vec2 v; out vec4 o; uniform vec3 uG0, uG1; void main() { o = vec4(mix(uG0, uG1, v.x * (.45 + .55 * v.y)), 1.); }`;
+/* les filets de vent autour de l'arbre */
+const VENT_V = COMMUN + `
+in vec2 c; in vec4 aA; in vec4 aB; uniform vec3 uTete; out vec3 v;
+void main() { vec2 a = ecran(uTete.xy + aA.xy * uTete.z), b = ecran(uTete.xy + aA.zw * uTete.z), d = b - a; float L = length(d); d = L > 1e-3 ? d / L : vec2(1., 0.); vec2 n = vec2(-d.y, d.x); float l = aB.z * uCam.z / 620. + .7; gl_Position = clip(mix(a, b, c.y) + n * c.x * l + d * (c.y * 2. - 1.) * .6, .45); v = vec3(c.x * l, mix(aB.x, aB.y, c.y), aB.w); }`;
+const VENT_F = `#version 300 es
+precision highp float; in vec3 v; out vec4 o; uniform float uT; uniform vec4 uFil; uniform vec3 uFilC;
+void main() { float k = fract(v.z * 7.31), u = fract(uT * (.13 + .09 * k) * uFil.y + v.z), t = (v.y - u * 1.7 + .35) / .35, a = smoothstep(0., .75, t) * smoothstep(1., .86, t) * smoothstep(0., .06, v.y) * smoothstep(1., .9, v.y); o = vec4(uFilC, a * uFil.x * (.35 + .65 * k) * smoothstep(1.3, .2, abs(v.x) / .9)); }`;
+/* les petites choses dans l'air : feuilles emportées, puis lumières qui montent */
+const AIR_V = COMMUN + `
+in vec2 c; in vec4 aH; uniform vec4 uAir; out vec2 v; out float vA; flat out float vK;
+void main() {
+  float k = aH.w, l = step(k, .5), t; vec2 p; float s, a = 0.;
+  if (l > .5) { t = fract(aH.x + uT * (.05 + .07 * aH.z) * (.4 + uAir.y)); p = vec2(mix(-1.5, 1.5, t), .05 + aH.y * .95 + .09 * sin(t * 19. + aH.z * 30.) + .05 * sin(t * 43. + aH.x * 9.)) * uAir.w; s = .0125 * (.7 + .6 * aH.z) * uAir.w; a = uT * (2. + 3. * aH.z) + aH.x * 20.; vA = uAir.x * smoothstep(0., .1, t) * smoothstep(1., .9, t); }
+  else { t = fract(aH.x + uT * (.018 + .03 * aH.z)); p = vec2((aH.y - .5) * 1.7 + .05 * sin(uT * .6 + aH.x * 40.), mix(-.02, 1.05, t)); s = .0052 * (.5 + aH.z); vA = uAir.z * smoothstep(0., .15, t) * smoothstep(1., .55, t) * (.5 + .5 * sin(uT * 1.7 + aH.y * 50.)); }
+  vec2 q = c * s * uCam.z * (l > .5 ? vec2(1., .55 * cos(a * .7)) : vec2(2.)); gl_Position = clip(ecran(p) + vec2(q.x * cos(a) - q.y * sin(a), q.x * sin(a) + q.y * cos(a)), .5); v = c; vK = l; if (vA < .01) gl_Position = vec4(3., 3., 3., 1.);
+}`;
+const AIR_F = `#version 300 es
+precision highp float; in vec2 v; in float vA; flat in float vK; out vec4 o; uniform vec3 uAirC;
+void main() { if (vK > .5) { float w = pow(max(0., 1. - v.x * v.x), .72), f = w - abs(v.y); if (f < 0.) discard; o = vec4(uAirC, vA * smoothstep(0., .25, f)); } else { float d = length(v), a = exp(-d * d * 7.) + .55 * exp(-d * d * 60.); o = vec4(vec3(1., .88, .58), a * vA); } }`;
+
+class Arbre {
+  constructor(toile, feuilles, image) {
+    this.c = toile; const gl = this.gl = toile.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.GARDE }); if (!gl) throw new Error('webgl2');
+    this.prog = {}; const g = hasardDe(11); this.N = [null, ...racines(hasardDe(5))];
+    const fais = (n, v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(n + ' ' + gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(n + ' ' + gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const a = gl.getActiveUniform(p, i); u[a.name] = [gl.getUniformLocation(p, a.name), a.type]; } this.prog[n] = { p, u }; };
+    fais('ciel', CIEL_V, CIEL_F); fais('branche', BRANCHE_V, BRANCHE_F); fais('halo', HALO_V, HALO_F); fais('relief', RELIEF_V, RELIEF_F); fais('feuille', FEUILLE_V, FEUILLE_F); fais('motte', MOTTE_V, MOTTE_F); fais('fil', FIL_V, FIL_F); fais('brume', BRUME_V, BRUME_F); fais('herbe', HERBE_V, HERBE_F); fais('vent', VENT_V, VENT_F); fais('air', AIR_V, AIR_F);
+    this.vao = {}; const lot = (n, prog, coin, attrs, nombre, mode) => { const v = gl.createVertexArray(), P = this.prog[prog].p, bufs = []; gl.bindVertexArray(v); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(coin), gl.STATIC_DRAW); const lc = gl.getAttribLocation(P, 'c'); gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 2, gl.FLOAT, false, 0, 0); for (const [nom, data] of attrs) { const l = gl.getAttribLocation(P, nom); if (l < 0) continue; const q = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(l, 1); bufs.push(q); } gl.bindVertexArray(null); this.dernier = bufs; this.vao[n] = { v, nombre, mode, sommets: coin.length / 2 }; };
+    /* racines */
+    const X = [], Y = [], Z = [], quad = [-1, 0, 1, 0, -1, 1, 1, 1]; this.N.forEach((N, k) => { if (k) for (const n of N) if (n.p >= 0) { const p = N[n.p], neuf = p.b !== n.b; X.push(p.x, p.y, neuf ? n.z * 1.25 : p.z, neuf ? n.r * 1.25 : p.r); Y.push(n.x, n.y, n.z, n.r); Z.push(p.d, n.d, n.b * 1.37, k); } });
+    this.chemins = this.N.slice(1).map(N => Array.from({ length: 61 }, (_, k) => { const n = N[N.gros[Math.round(k / 60 * (N.gros.length - 1))]]; return [n.x, n.y]; }));
+    const RA = new Float32Array(X), RB = new Float32Array(Y), RC = new Float32Array(Z); lot('racines', 'branche', quad, [['aA', RA], ['aB', RB], ['aC', RC]], X.length / 4, gl.TRIANGLE_STRIP); const HL = []; this.N.forEach((N, k) => { if (!k) return; const loin = new Float32Array(N.length); N.forEach((n, i) => { if (n.p < 0) return; loin[i] = loin[n.p] + Math.hypot(n.x - N[n.p].x, n.y - N[n.p].y); if (n.r > .0019 && loin[i] > .015) { loin[i] = 0; HL.push(n.x, n.y, n.r, k + Math.min(.999, n.d)); } }); }); lot('halo', 'halo', [-1, -1, 1, -1, -1, 1, 1, 1], [['aA', new Float32Array(HL)]], HL.length / 4, gl.TRIANGLE_STRIP);
+    /* le feuillage : une grille souple pour le relief, et des feuilles posées dessus */
+    const G = [], U = 30, V = 26; for (let y = 0; y < V; y++) for (let x = 0; x < U; x++) { const a = x / U, b = (x + 1) / U, m = y / V, n = (y + 1) / V; G.push(a, m, b, m, a, n, b, m, b, n, a, n); } lot('relief', 'relief', G, [], 1, gl.TRIANGLES);
+    const P = [], Q = [], R = []; for (const [x, y, s, id, an, nx, ny] of feuilles) for (const c of [1, -1]) { P.push(x * c, y, s / 2, g()); Q.push(0, id + (c < 0 ? 20 : 0), c > 0 ? an / 100 : Math.PI - an / 100, 0); R.push(nx / 100 * c, ny / 100, g(), g()); }
+    lot('feuilles', 'feuille', [-1, -1, 1, -1, -1, 1, 1, 1], [['aP', new Float32Array(P)], ['aQ', new Float32Array(Q)], ['aR', new Float32Array(R)]], P.length / 4, gl.TRIANGLE_STRIP); lot('brume', 'brume', [-1, -1, 1, -1, -1, 1, 1, 1], [], 1, gl.TRIANGLE_STRIP); lot('motte', 'motte', [-1, -1, 1, -1, -1, 1, 1, 1], [], 1, gl.TRIANGLE_STRIP);
+    /* les trois fils, relus à chaque image */
+    this.filA = new Float32Array(3 * 170 * 4); this.filB = new Float32Array(3 * 170 * 4); lot('fil', 'fil', quad, [['aA', this.filA], ['aB', this.filB]], 510, gl.TRIANGLE_STRIP); this.vaoFil = this.dernier; this.F = [0, 1, 2].map(i => ({ f: [1.2 + i * .8, 2.4 - i * .4, 4.1 + i * .6, 1.0 + i * .9, 2.8 + i * .5, 3.9 - i * .6], h: Array.from({ length: 6 }, () => g() * TAU) }));
+    /* herbe, vent, air */
+    const H = []; for (let i = 0; i < 1100; i++) { const x = (g() * 2 - 1) * 2.4; H.push(x, .006 + .017 * Math.pow(g(), 2.2) + (Math.abs(x) < .09 ? .007 : 0), (g() - .5) * .9, g()); } lot('herbe', 'herbe', [-1, 0, 1, 0, 0, 1], [['aH', new Float32Array(H)]], H.length / 4, gl.TRIANGLES);
+    const VA = [], VB = []; for (let k = 0; k < 7; k++) {
+      let x = -1.25 + g() * .5, y = -.42 + k / 6 * 1.02 + (g() - .5) * .1, th = (g() - .5) * .3; const n = 84, pt = [[x, y]], ou = .3 + .42 * g(), sens = g() < .5 ? 1 : -1, large = .055 + .05 * g(), enroule = g() < .45; for (let i = 0; i < n; i++) { const u = i / n, f = Math.exp(-Math.pow((u - ou) / large, 2)); th += sens * f * (TAU / (large * 1.7725 * n)) + Math.sin(u * 9 + k) * .012; if (enroule && u > .78) th += sens * .1 * (1 + (u - .78) * 9); const l = 2.3 / n * (1 - .45 * f) * (enroule && u > .78 ? 1 - (u - .78) * 3.4 : 1); x += Math.cos(th) * l; y += Math.sin(th) * l; pt.push([x, y]); }
+      const ph = g(), l = .8 + g() * 1.1; for (let i = 0; i < n; i++) { VA.push(...pt[i], ...pt[i + 1]); VB.push(i / n, (i + 1) / n, l, ph); }
+    } lot('vent', 'vent', quad, [['aA', new Float32Array(VA)], ['aB', new Float32Array(VB)]], VA.length / 4, gl.TRIANGLE_STRIP);
+    const O = []; for (let i = 0; i < 12; i++) O.push(g(), g(), g(), .2); for (let i = 0; i < 60; i++) O.push(g(), g(), g(), .8); lot('air', 'air', [-1, -1, 1, -1, -1, 1, 1, 1], [['aH', new Float32Array(O)]], O.length / 4, gl.TRIANGLE_STRIP);
+    lot('ciel', 'ciel', [-1, -1, 3, -1, -1, 3], [], 1, gl.TRIANGLES);
+    this.textures(g); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    this.th = 0; this.om = 0; this.vent = 0; this.agite = 1;
+  }
+  textures(g) {
+    const gl = this.gl, N = 256, val = [0, 1, 2, 3].map(() => { const o = new Float32Array(N * N); let am = 1, tot = 0; for (let f = 8; f <= 64; f *= 2) { const G = Float32Array.from({ length: f * f }, g); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N * f, v = y / N * f, i = u | 0, j = v | 0, a = doux(u - i), b = doux(v - j), q = (p, r) => G[(r % f) * f + p % f]; o[y * N + x] += am * entre(entre(q(i, j), q(i + 1, j), a), entre(q(i, j + 1), q(i + 1, j + 1), a), b); } tot += am; am *= .5; } return o.map(v => borne((v / tot - .5) * 1.5 + .5)); });
+    const d = new Uint8Array(N * N * 4); for (let i = 0; i < N * N; i++) for (let k = 0; k < 4; k++) d[i * 4 + k] = val[k][i] * 255; const tex = (u, src, w) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, t); if (w) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, w, 0, gl.RGBA, gl.UNSIGNED_BYTE, src); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); }; tex(0, d, N);
+    /* la terre : des couches, des cailloux, des grains. R = clarté, G = grandes taches, B = éclats */
+    const M = 1024, k = document.createElement('canvas'); k.width = k.height = M; const x = k.getContext('2d'); x.fillStyle = 'rgb(118,120,126)'; x.fillRect(0, 0, M, M);
+    const partout = (px, py, r, f) => { for (const a of [-M, 0, M]) for (const b of [-M, 0, M]) if (px + a > -r * 2 && px + a < M + r * 2 && py + b > -r * 2 && py + b < M + r * 2) f(px + a, py + b); };
+    for (let i = 0; i < 90; i++) { const px = g() * M, py = g() * M, r = 40 + g() * 130, c = g() < .5 ? '0,0,0' : '255,255,255'; partout(px, py, r * 1.6, (a, b) => { const G = x.createRadialGradient(a, b, 0, a, b, r); G.addColorStop(0, `rgba(${c},.075)`); G.addColorStop(1, `rgba(${c},0)`); x.fillStyle = G; x.save(); x.translate(a, b); x.scale(1.7, .6); x.translate(-a, -b); x.fillRect(a - r, b - r, r * 2, r * 2); x.restore(); }); }
+    for (let i = 0; i < 1500; i++) { const px = g() * M, py = g() * M, r = .7 + g() * 1.8; x.fillStyle = g() < .55 ? `rgba(0,0,0,${.1 + g() * .22})` : `rgba(255,255,255,${.05 + g() * .16})`; partout(px, py, r, (a, b) => { x.beginPath(); x.ellipse(a, b, r * 1.3, r, g() * 3, 0, TAU); x.fill(); }); }
+    for (let i = 0; i < 26; i++) { const px = g() * M, py = g() * M, r = 5 + 17 * Math.pow(g(), 2.4), al = .62 + g() * .3, an = (g() - .5) * .9; partout(px, py, r * 1.6, (a, b) => { x.save(); x.translate(a, b); x.rotate(an); x.scale(1, al); const G = x.createLinearGradient(0, -r, 0, r); G.addColorStop(0, 'rgba(205,205,198,.62)'); G.addColorStop(.45, 'rgba(120,122,122,.55)'); G.addColorStop(1, 'rgba(26,28,28,.6)'); x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.arc(1, 2.6, r * 1.08, 0, TAU); x.fill(); x.fillStyle = G; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill(); x.restore(); }); }
+    tex(1, k);
+  }
+  taille() { const r = this.c.getBoundingClientRect(), d = Math.min(this.dpr || 2, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); if (w && h && (this.c.width !== w || this.c.height !== h)) { this.c.width = w; this.c.height = h; } this.w = r.width; this.h = r.height; this.d = d; }
+  utilise(n, U) { const gl = this.gl, { p, u } = this.prog[n]; gl.useProgram(p); for (const k in u) { const [l, t] = u[k], v = U[k]; if (v === undefined) { if (!this.manque) this.manque = new Set(); if (!this.manque.has(k)) { this.manque.add(k); console.warn('uniform', n, k); } continue; } if (k === 'uPlis[0]') gl.uniform1fv(l, v); else if (t === gl.SAMPLER_2D) gl.uniform1i(l, v); else if (t === gl.FLOAT) gl.uniform1f(l, v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v); else gl.uniform4fv(l, v); } }
+  lot(n, prog, U) { const { v, nombre, mode, sommets } = this.vao[n]; this.utilise(prog || n, U); this.gl.bindVertexArray(v); this.gl.drawArraysInstanced(mode, 0, sommets, nombre); }
+  /* la croissance : g de 0 (jeune) à 1 (adulte), S la hauteur visible */
+  regle(e) { this.e = e; const g = e.g; this.q = entre(.52, 1, g); this.tr = entre(.95, 1, g); this.pi = entre(.66, 1, g); this.hT = .163 * this.tr + .83 * this.q; this.ech = e.S / this.hT; this.pied = .1065 * this.pi * this.ech; const f = e.phi || 0; this.ch = [(f < 0 ? -1 : 1) * this.pied * 1.5, -.012, Math.cos(f), Math.sin(f)]; }
+  /* où se trouve un point du dessin (0 au sol, 1 en haut) à l'écran */
+  point(x, y) { const e = this.e; let X, Y; if (y <= 0) { X = x; Y = y; } else { const q = this.q, b = borne(y / .163), rx = x * entre(this.pi, q, b), ry = Math.min(y, .163) * this.tr + Math.max(0, y - .163) * q, v = borne(ry / this.hT, 0, 1.1), a = (this.th + e.penche) * v * (1.35 - .35 * v); X = (rx * entre(1, Math.cos(a), .7) + ry * Math.sin(a)) * this.ech; Y = (ry * Math.cos(a) - rx * Math.sin(a) * .8 - Math.pow(Math.abs(rx) / (.6 * q), 1.6) * e.tombe * .11 * v) * this.ech; } { const [cx, cy, c, s] = this.ch, a = X - cx, b = Y - cy; X = cx + a * c + b * s; Y = cy + b * c - a * s; } return [X * e.cam[2] + e.ancre[0] * this.w, this.h - (Y * e.cam[2] + e.ancre[1] * this.h)]; }
+  fils(t) {
+    const e = this.e, d = this.d, A = this.filA, B = this.filB, K = this.point(0, .1), fin = borne(e.S * e.cam[2] / 330, .66, 1.25); let o = 0; for (let i = 0; i < 3; i++) { const { f, h } = this.F[i], R = this.chemins[i], u = e.fil[i], L = e.fouillis, P = []; for (let k = 0; k <= 170; k++) {
+        const s = k / 170, z = s * TAU, sx = .52 * Math.sin(f[0] * z + h[0] + t * .34) + .34 * Math.sin(f[1] * z + h[1] - t * .47) + .16 * Math.sin(f[2] * z + h[2]), sy = .52 * Math.sin(f[3] * z + h[3] - t * .3) + .34 * Math.sin(f[4] * z + h[4] + t * .4) + .16 * Math.sin(f[5] * z + h[5]), T = this.point(sx * .62 * L, .6 + sy * .44 * L), v = pas(0, 1, u * 1.9 - (1 - s) * .9); if (v <= 0) { P.push([T[0], T[1], 0, s]); continue; } const j = s * 60, j0 = Math.min(59, j | 0), rl = e.rl || 1, ry = Math.min(-.004, entre(R[j0][1], R[j0 + 1][1], j - j0)), r = this.point(entre(R[j0][0], R[j0 + 1][0], j - j0) * rl + (i - 1) * .6 * this.pied * Math.exp(ry * 3.4), ry * rl), w = 1 - v; P.push([w * w * T[0] + 2 * w * v * K[0] + v * v * r[0], w * w * T[1] + 2 * w * v * K[1] + v * v * r[1], v, s]); }
+      for (let k = 0; k < 170; k++) { const a = P[k], b = P[k + 1], al = e.pelote * (1 - pas(.86, 1, u)); A[o] = a[0] * d; A[o + 1] = a[1] * d; A[o + 2] = b[0] * d; A[o + 3] = b[1] * d; B[o] = entre(1.15, 2.2, a[2]) * d * fin; B[o + 1] = entre(1.15, 2.2, b[2]) * d * fin; B[o + 2] = a[3] + i * .37; B[o + 3] = al * Math.min(1, k / 8, (170 - k) / 8); o += 4; } }
+    const gl = this.gl; for (const [b, D] of [[this.vaoFil[0], A], [this.vaoFil[1], B]]) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, D); }
+  }
+  peint(t) {
+    const gl = this.gl, e = this.e, d = this.d, W = this.c.width, H = this.c.height, j = e.jour, m = (a, b, c) => a.map((v, i) => { const k = j * 2; return (k < 1 ? entre(v, b[i], k) : entre(b[i], c[i], k - 1)); }), hx = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16) / 255), n3 = (a, b, c) => m(hx(a), hx(b), hx(c));
+    const agit = this.agite; gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
+    const p0 = this.point(0, .6), U = { uEcran: [W, H], uCam: [e.cam[0], e.cam[1], e.cam[2] * d], uAncre: [e.ancre[0] * W, e.ancre[1] * H], uPenche: [e.penche, e.tombe], uT: t, uPousse: [this.q, this.ech, this.pi, this.tr], uPied: [this.pied, e.rl || 1], uRac: e.rac, uChute: this.ch, uTrou: [0, this.pied * 2.5, .19 * (e.rl || 1), borne(Math.abs(e.phi || 0) / .4)], uVent: [this.th, agit, borne(this.vent, -1.5, 1.5), 0], uEp: [1, e.epR], uBruit: 0, uTerre: 1, uRelief: 2,
+      uC0: n3('#0C241B', '#10301F', '#133A2B'), uC1: n3('#123528', '#1B4E3A', '#22604A'), uC2: n3('#22543F', '#347557', '#4B9370'), uT0: hx('#1D4030'), uT1: hx('#132D22'), uH0: n3('#23503A', '#33694B', '#458560'), uH1: n3('#0D281D', '#14382A', '#1B4735'), uAstreC: n3('#3F7F62', '#D9A75A', '#FFD48A'), uAstre: [entre(.72, .5, pas(.1, .7, j)), entre(.42, .32, pas(.1, .7, j)), entre(.12, .27, j), e.astre * entre(.42, .46, j)], uEtat: [e.orage * (1 - j * .6), e.etoiles, 1 - j * .5, 0],
+      uOmbre: hx('#3A2F1D'), uClair: hx('#CFA86C'), uRacO: hx('#33291A'), uRacL: hx('#B8935E'), uRacA: hx('#F8D898'), uSeve: [e.seve, e.alarme, e.vitesse, 1], uActif: e.actif, uHalo: e.halo, uLum: [-.5, .8], uFeuille: [e.feuille, e.dens, 0], uF0: hx('#123B2B'), uF1: hx('#3F8C66'), uF2: hx('#A6DDAE'), uEclat: [e.eclat, e.saute, e.vif, e.plis ? e.parPli : 0], 'uPlis[0]': e.plis || SANS_PLIS, uG0: n3('#0F2A1E', '#17402D', '#1F563C'), uG1: n3('#2F6A4B', '#4B9068', '#6FB586'),
+      uTete: [0, .6 * e.S, Math.max(.36, .92 * e.S)], uFil: [e.filets, 1, 0, 0], uFilC: hx('#D9EFDF'), uAir: [e.air, borne(agit, 0, 2), e.lueurs, Math.max(.42, e.S)], uAirC: hx('#79B98C'), uTeteP: [p0[0] * d, H - p0[1] * d, .8 * this.q * this.ech * e.cam[2] * d, .52 * this.q * this.ech * e.cam[2] * d], uBrume: e.brume, uBrumeC: n3('#2B6049', '#3F8265', '#5DA384'), uLarge: 1, uHaloF: 0 };
+    gl.disable(gl.BLEND); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.depthMask(false); this.lot('ciel', 'ciel', U); gl.depthMask(true);
+    if (e.filets > .01) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); this.lot('vent', 'vent', U); gl.depthMask(true); gl.disable(gl.BLEND); }
+    if (e.halo > .01) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); this.lot('halo', 'halo', U); gl.depthMask(true); gl.disable(gl.BLEND); }
+    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); this.lot('racines', 'branche', U); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); this.lot('relief', 'relief', U); if (Math.abs(e.phi || 0) > .03) this.lot('motte', 'motte', U); gl.disable(gl.BLEND); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); if (e.dens > .01) this.lot('feuilles', 'feuille', U); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); this.lot('herbe', 'herbe', U);
+    gl.enable(gl.BLEND); gl.depthMask(false); if (e.brume > .01) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); this.lot('brume', 'brume', U); }
+    if (e.pelote > .01) { this.fils(t); gl.blendFunc(gl.ONE, gl.ONE); U.uHalo = 1; U.uLarge = 7; this.lot('fil', 'fil', U); U.uHalo = 0; U.uLarge = 1; gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); this.lot('fil', 'fil', U); U.uHalo = e.halo; } gl.depthMask(true); gl.disable(gl.BLEND);
+    if (e.air > .01 || e.lueurs > .01) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); this.lot('air', 'air', U); gl.depthMask(true); gl.disable(gl.BLEND); }
+    gl.bindVertexArray(null);
+  }
+}
+
+const FEUILLES = [[489,577,59,6,232,14,2],[78,541,17,5,95,45,60],[278,543,73,6,46,0,0],[294,653,61,5,161,-9,5],[380,524,85,6,24,0,0],[205,284,31,11,-38,1,-54],[27,868,20,1,235,-71,2],[303,794,12,5,141,-9,82],[157,445,41,8,123,-32,24],[243,542,60,6,36,-3,-12],[506,460,68,7,102,0,0],[222,838,60,2,283,-10,-6],[136,547,44,6,141,-30,18],[44,700,50,3,184,-26,-1],[297,703,37,5,88,-43,14],[282,413,26,7,31,-53,31],[320,634,38,5,60,41,-17],[217,528,25,6,-50,0,-63],[282,619,53,5,66,2,-22],[85,695,21,3,52,47,-50],[424,551,45,6,84,28,-18],[235,862,35,2,129,7,48],[163,544,69,6,71,0,0],[476,418,53,7,120,-19,11],[335,562,56,6,56,-7,16],[356,755,65,5,109,4,0],[468,458,51,7,-39,-18,-18],[186,658,33,5,65,14,-49],[270,745,33,5,97,26,-45],[471,384,14,7,-74,24,-76],[303,677,61,5,184,-9,6],[461,326,31,9,76,42,-36],[167,521,24,6,53,6,-64],[400,395,58,7,1,1,-15],[144,641,20,5,234,-68,-16],[361,578,44,6,12,-4,34],[137,412,42,8,115,-32,21],[494,595,38,6,53,41,17],[300,723,35,5,209,-48,-1],[316,746,66,5,42,0,-3],[248,700,34,5,179,48,-15],[271,849,33,2,106,30,42],[294,312,42,10,-26,-30,-25],[45,488,48,5,121,-29,-2],[336,725,25,5,-6,-23,-59],[56,682,55,3,154,14,-13],[99,871,43,1,3,21,-30],[148,279,38,11,29,14,-42],[367,491,35,6,-42,10,-48],[357,278,37,10,60,10,-45],[143,724,38,3,71,15,-42],[183,432,59,8,113,8,-12],[329,305,69,10,-67,0,0],[428,642,29,4,-16,30,-49],[450,346,24,9,-8,-14,64],[179,876,21,2,162,-25,65],[363,509,72,6,33,0,0],[206,855,51,2,149,-15,20],[520,438,30,7,-4,52,-22],[89,853,30,1,95,43,-35],[114,786,28,3,287,-15,-57],[54,458,57,5,131,-14,-6],[51,746,28,3,176,-31,50],[54,566,30,5,34,41,-38],[367,739,29,5,14,44,-36],[242,758,29,5,34,-47,33],[506,571,27,6,34,60,8],[329,672,24,5,172,64,11],[169,345,17,10,-140,-23,-71],[163,787,69,3,271,0,0],[259,625,51,5,22,-22,13],[54,624,16,5,179,-44,62],[423,671,73,4,178,0,0],[73,719,73,3,11,0,0],[416,413,42,7,7,6,38],[95,636,40,5,125,-28,31],[407,651,62,4,31,3,-8],[269,481,22,8,6,21,64],[40,789,23,1,5,7,-66],[106,262,31,11,-250,-47,28],[305,543,76,6,27,0,0],[282,638,59,5,37,-10,9],[206,614,15,5,-101,-20,-75],[501,542,32,6,8,49,-20],[144,567,26,6,153,-34,51],[44,908,13,1,181,-38,71],[483,444,59,7,205,-12,-4],[225,803,28,2,-2,-24,-54],[286,358,34,10,40,10,49],[47,408,36,5,-223,-46,-8],[123,743,37,3,-18,4,45],[57,799,35,1,2,23,-42],[365,771,33,5,88,37,37],[34,806,33,1,221,-51,-4],[84,591,25,5,19,43,-45],[80,622,43,5,51,-17,33],[128,817,56,3,123,-12,13],[435,387,33,7,13,8,-50],[213,697,55,5,93,-12,14],[331,649,23,5,138,66,-6],[126,523,35,6,125,-48,-3],[322,418,36,7,108,-14,45],[67,418,23,5,-35,60,-28],[406,330,42,9,53,-8,37],[378,626,26,4,24,2,-61],[449,666,21,4,25,69,-11],[461,478,30,7,112,-8,55],[187,682,52,5,-16,-11,21],[49,723,54,3,61,-19,7],[115,383,42,8,-224,-39,4],[386,584,35,6,28,-4,48],[174,816,26,3,272,51,35],[309,354,27,10,68,28,53],[29,560,15,5,232,-78,4],[333,766,69,5,-6,0,0],[72,912,19,1,155,-4,72],[509,488,28,7,125,-20,55],[217,449,46,8,75,19,-27],[194,569,50,6,37,2,27],[89,231,28,11,-253,-50,-30],[221,488,29,8,58,-1,57],[167,732,30,3,73,32,-45],[250,366,22,10,107,-4,68],[93,376,16,8,232,-62,44],[131,374,14,8,-75,42,-67],[227,465,62,8,71,6,-5],[173,565,54,6,-31,-5,21],[404,564,80,6,-26,0,0],[153,402,40,8,52,21,-36],[43,537,16,5,36,73,-22],[166,653,39,5,32,17,-39],[187,771,34,3,147,50,1],[27,527,15,5,228,-77,5],[47,857,60,1,152,-12,0],[252,560,43,6,21,6,36],[370,426,27,7,101,3,61],[60,592,58,5,22,5,-14],[286,559,40,6,7,-1,41],[390,506,45,6,76,19,-29],[488,522,23,6,-47,25,-61],[289,831,32,2,53,51,-10],[166,766,57,3,142,-15,-3],[463,558,26,6,-81,-42,-45],[224,351,35,10,-116,-21,-44],[210,670,44,5,80,11,-34],[160,299,30,11,31,-13,55],[54,892,52,1,163,-11,21],[273,343,56,10,-93,-14,-11],[440,416,29,7,21,1,57],[467,539,26,6,152,-61,10],[301,756,64,5,-49,-4,-5],[341,430,17,7,117,-8,74],[317,703,23,5,236,61,27],[304,567,29,6,29,-10,56],[434,583,61,6,78,-3,9],[370,400,56,7,-19,-7,-17],[413,379,23,7,-16,7,-66],[331,508,50,6,5,-10,-24],[315,336,51,10,-60,16,19],[102,752,27,3,-45,11,59],[412,714,37,4,114,2,46],[467,583,74,6,32,0,0],[119,902,23,1,132,20,63],[26,822,18,1,238,-74,0],[324,794,16,5,133,-1,76],[187,280,23,11,-4,3,-66],[109,623,23,5,38,62,-23],[343,410,54,7,21,-20,-7],[243,345,33,10,-3,-19,-48],[400,672,88,4,141,0,0],[147,661,36,5,163,-43,-18],[373,559,85,6,-17,0,0],[290,474,22,8,50,58,36],[256,408,16,7,211,-69,31],[61,436,48,5,-21,27,-12],[440,477,19,7,144,-35,62],[396,634,35,4,-38,11,-47],[135,791,46,3,-291,-9,-30],[454,603,41,6,35,-14,36],[240,684,35,5,100,39,-29],[24,843,14,1,243,-79,0],[186,752,28,3,177,53,-24],[252,724,40,5,171,38,-15],[111,717,40,3,81,10,-40],[228,369,13,10,121,-11,81],[482,476,38,7,-49,-4,44],[158,681,32,5,102,-20,49],[514,554,13,6,18,81,-5],[489,404,33,7,-35,29,-42],[326,525,78,6,-91,0,0],[336,333,24,10,45,50,41],[121,497,20,6,275,-67,-22],[79,206,22,11,-210,-2,-68],[263,762,53,5,104,-13,17],[45,512,32,5,119,8,52],[82,453,12,5,2,82,-9],[36,373,23,5,-236,-62,-23],[140,899,13,1,116,44,67],[417,466,14,7,159,-48,64],[209,430,25,8,-45,36,-51],[89,733,68,3,-42,0,0],[300,294,27,10,-122,-41,-44],[160,421,64,8,29,1,-6],[436,333,42,9,-30,-7,38],[194,471,47,8,53,-15,27],[420,598,23,6,80,-23,62],[182,535,47,6,25,5,-30],[64,523,23,5,49,-38,55],[253,859,33,2,119,18,48],[250,475,43,8,21,17,32],[116,279,24,11,95,-45,46],[203,364,14,10,130,-19,78],[35,453,18,5,-267,-71,-16],[236,287,33,11,-57,38,35],[375,339,13,9,286,-81,5],[229,573,27,6,-27,14,58],[28,482,13,5,246,-80,-9],[342,543,98,6,50,0,0],[442,310,29,9,-16,26,-52],[243,813,28,2,11,27,-52],[435,704,29,4,73,46,35],[478,621,15,6,114,8,78],[218,716,34,5,80,-37,33],[82,479,12,5,26,82,8],[29,678,16,3,248,-75,-13],[450,692,14,4,52,76,26],[70,496,31,5,107,54,4],[46,825,57,1,139,-16,-1],[303,609,25,5,8,22,-60],[401,532,66,6,141,2,-1],[162,470,14,8,160,-48,63],[250,837,68,2,-42,0,0],[94,611,38,5,50,36,-25],[63,701,63,3,135,5,-5],[74,837,38,1,111,39,-21],[72,339,18,8,299,-68,26],[343,294,59,10,-71,12,5],[202,837,27,2,164,-47,-38],[338,582,23,6,9,-27,60],[410,584,44,6,42,-8,34],[185,451,71,8,55,0,0],[25,707,13,3,240,-81,3],[526,456,29,7,9,57,-10],[184,792,31,3,138,50,20],[29,503,18,5,226,-73,-3],[286,518,38,6,-35,-13,-42],[72,752,29,3,77,-9,56],[89,888,65,1,-57,1,3],[495,428,62,7,95,5,-6],[73,874,82,1,122,0,0],[303,524,60,6,20,-4,-11],[312,772,58,5,-27,-2,15],[423,532,29,6,1,51,-27],[341,787,25,5,120,11,62],[39,605,18,5,207,-66,33],[67,818,36,1,66,45,-16],[212,567,46,6,-48,7,31],[286,783,29,5,-39,-11,57],[536,478,12,7,19,82,2],[444,563,33,6,79,21,-47],[192,412,14,8,-58,44,-66],[41,661,21,3,307,-24,-65],[158,831,33,3,263,37,35],[369,663,23,4,207,-64,-17],[350,390,24,7,-121,-26,-60],[295,330,65,10,-103,-3,-2],[358,533,118,6,-49,0,0],[408,310,30,9,-82,-24,-50],[90,355,31,8,-115,3,-54],[378,275,24,10,8,30,-58],[478,334,13,9,-27,71,-40],[189,305,22,11,-48,4,68],[253,520,21,6,-81,-20,-66],[509,414,23,7,-29,50,-44],[109,651,32,5,160,53,-5],[240,629,28,5,9,-25,54],[369,686,27,4,185,-56,22],[134,431,17,8,196,-64,40],[191,351,28,10,-156,-38,-45],[34,891,26,1,205,-54,31],[393,431,13,7,105,10,81],[391,374,15,7,-107,-8,-78],[312,316,75,10,-126,0,0],[61,476,54,5,205,20,2],[331,396,18,7,-127,-27,-68],[153,804,73,3,259,0,0],[162,583,13,6,146,-23,77],[323,277,28,10,-27,-30,-51],[183,585,18,6,130,-6,73],[231,732,36,5,95,-39,26],[266,819,23,2,-23,20,-63],[416,693,71,4,-75,0,0],[188,617,14,5,212,-78,19],[121,884,45,1,-18,26,-21],[469,354,17,9,117,-9,74],[138,877,14,1,5,51,-61],[383,755,12,5,37,82,-2],[298,629,65,5,62,2,-4],[141,748,30,3,70,-22,51],[419,512,14,6,-23,62,-51],[390,698,45,4,56,-23,26],[366,379,14,7,-129,-25,-75],[525,496,18,7,92,25,69],[460,404,57,7,13,0,-16],[285,670,30,5,168,-52,20],[345,489,27,6,-91,-20,-56],[36,392,17,5,-294,-74,10],[300,423,17,7,128,-19,72],[458,422,24,7,94,-33,57],[320,492,13,6,-129,-31,-75],[30,730,14,3,221,-74,27],[490,558,61,6,122,10,-1],[109,365,22,8,-76,38,-56],[62,663,24,3,3,34,-55],[282,764,63,5,75,-5,5],[139,391,35,8,-61,24,-43],[195,703,24,5,63,-37,53],[148,514,22,6,39,39,-56],[275,325,30,10,-55,-38,-41],[106,804,30,3,166,-54,17],[450,458,34,7,-1,-20,-46],[387,545,104,6,23,0,0],[364,295,26,10,-93,44,42],[249,456,24,8,2,31,-57],[97,907,24,1,141,11,63],[207,550,70,6,-60,0,0],[271,605,23,5,-30,-7,-65],[113,404,13,8,206,-64,48],[132,289,28,11,85,-32,50],[218,298,26,11,-61,19,58],[30,580,14,5,230,-79,10],[69,576,23,5,13,44,-50],[217,871,19,2,140,1,72],[389,322,22,9,-120,-58,-35],[231,701,68,5,133,1,0],[133,268,30,11,8,26,-50],[137,840,24,3,83,-21,62],[226,550,69,6,25,0,0],[229,666,22,5,79,34,-58],[255,281,23,11,-19,53,39],[473,602,53,6,-5,0,22],[43,426,27,5,-271,-60,-1],[307,506,28,6,4,-21,-55],[145,773,25,3,189,-48,-41],[118,545,12,6,207,-78,26],[320,575,22,6,45,-24,63],[376,644,33,4,222,-51,2],[393,717,19,4,156,-38,61],[338,745,65,5,-49,-1,-5],[471,514,13,6,-97,-7,-80],[384,414,48,7,73,3,29],[262,780,21,5,6,-29,63],[260,536,57,6,-45,-5,-15],[219,820,35,2,185,-41,-26],[55,841,76,1,180,0,0],[130,667,22,5,71,-65,15],[267,361,33,10,-1,2,51],[273,657,22,5,50,-54,40],[68,857,70,1,83,0,0],[79,435,13,5,-14,79,-20],[188,552,78,6,52,0,0],[496,615,13,6,79,52,63],[55,874,74,1,178,0,0],[61,395,12,5,-53,70,-43],[392,344,14,9,113,-3,79],[203,488,23,8,28,-18,64],[33,353,13,5,-168,-24,-77],[261,643,24,5,70,-42,50],[222,624,23,5,-16,-30,58],[172,402,21,8,-61,36,-59],[274,462,15,8,-63,28,-73],[288,741,25,5,272,-34,-54],[355,558,82,6,-22,0,0],[426,301,21,9,-26,3,-69],[197,871,24,2,130,14,63],[341,268,21,10,22,-2,-69],[237,611,22,5,-66,-17,-65],[185,856,23,2,254,-53,-38],[103,242,23,11,-189,46,-48],[312,653,61,5,103,10,0],[386,487,15,6,-54,33,-71],[148,533,54,6,19,6,-20],[323,546,78,6,-15,0,0],[349,312,28,10,-96,48,35],[108,671,25,5,-23,-6,63],[169,284,35,11,27,11,-47],[421,570,73,6,0,0,0],[354,725,27,5,0,33,-51],[73,605,62,5,63,8,-3],[112,825,21,3,127,-53,44],[347,519,83,6,-29,0,0],[446,648,13,4,-7,67,-46],[406,499,14,6,-38,50,-62],[234,440,13,8,-54,44,-68]];
+const D = {"piliers":{"corps":{"nom":"Ton corps","def":"Sentir ce qui se passe en toi, avant que ça fasse mal.","racine":"respiration","fort":"Tu sens ce qui se passe dans ton corps, et tu l’entends avant qu’il crie. Beaucoup de gens ont perdu ça.","bas":"Ton corps te parle toute la journée, mais toute ton attention est dans ta tête. Alors tu l’entends seulement quand il a mal.","essai":"Trois fois par jour, ferme les yeux et cherche tes mains de l’intérieur, la chaleur, les picotements. Reste là pendant trois respirations."},"calme":{"nom":"Ton calme","def":"Rester là sans rien faire, sans chercher à fuir.","racine":"respiration","fort":"Tu peux rester là sans rien faire, et tu n’as pas besoin de remplir chaque vide. C’est rare.","bas":"Dès qu’il y a un vide, tu le remplis. Ton esprit cherche à fuir dans la distraction, et il ne se repose jamais vraiment.","essai":"Une fois par jour, dans une file d’attente ou un ascenseur, garde ton téléphone dans ta poche et compte cinq respirations."},"pensees":{"nom":"Tes pensées","def":"Voir une pensée passer, sans la prendre pour toi.","racine":"pleine conscience","fort":"Tu vois tes pensées passer, et tu sais qu’elles ne sont pas la réalité. C’est ce que la plupart des gens cherchent.","bas":"Quand une pensée arrive, tu montes dedans. Tu oublies que c’est juste une pensée, et tu crois que c’est la réalité.","essai":"La prochaine fois que ça tourne, dis-toi « il y a la pensée que… », puis termine la phrase. Tu n’es déjà plus dedans."},"emotions":{"nom":"Tes émotions","def":"Garder ton équilibre quand ça secoue.","racine":"visualisation","fort":"Quand ça secoue, tu sais revenir. Tu ressens l’émotion, et elle ne décide pas à ta place.","bas":"Quand une émotion monte, elle prend les commandes, et tu mets du temps à redescendre.","essai":"Ce soir, repense à un moment où tu étais vraiment bien. Revois les détails, les sons, la lumière, jusqu’à ce que ton corps le ressente à nouveau."},"quotidien":{"nom":"Ton quotidien","def":"Être dans ce que tu fais, au lieu d’être déjà à la suite.","racine":"pleine conscience","fort":"Tu es souvent là, dans ce que tu fais. C’est la meilleure base pour tout le reste.","bas":"Tu manges, tu marches, tu conduis, et ta tête est ailleurs. C’est le pilote automatique, et tes journées passent sans toi.","essai":"Choisis un seul moment, ta douche ou ton café. Reste avec ce que tu sens, et quand ta tête part, ramène-la."}},"solide":"C’est ton pilier le plus bas, et il est déjà solide. Un peu de pratique chaque jour suffit pour le faire grandir.","questions":[{"pilier":"pensees","inverse":true,"texte":"Une petite remarque peut me rester dans la tête pendant des heures."},{"pilier":"pensees","inverse":true,"texte":"J’imagine le pire avant même que les choses arrivent."},{"pilier":"pensees","texte":"Je repère quand je me raconte une histoire dans ma tête."},{"pilier":"pensees","texte":"Quand une pensée stressante arrive, je peux la regarder passer, sans partir avec elle."},{"pilier":"quotidien","inverse":true,"texte":"J’arrive quelque part sans me souvenir du trajet."},{"pilier":"quotidien","texte":"Quand je mange, je sens vraiment ce que je mange."},{"pilier":"quotidien","inverse":true,"texte":"Je fais presque toujours deux choses à la fois."},{"pilier":"quotidien","inverse":true,"texte":"Quand on me parle, je prépare déjà ma réponse."},{"pilier":"calme","inverse":true,"texte":"Dès que j’ai un moment libre, je prends mon téléphone."},{"pilier":"calme","texte":"Je peux rester cinq minutes dans le silence, sans rien faire."},{"pilier":"calme","texte":"Le soir, j’arrive à couper de ma journée."},{"pilier":"calme","texte":"Je suis à l’aise quand je ne contrôle pas tout."},{"pilier":"emotions","inverse":true,"texte":"Quand un imprévu arrive, je me laisse vite emporter par le stress."},{"pilier":"emotions","inverse":true,"texte":"Avant de parler, je me demande ce que les autres vont penser de moi."},{"pilier":"emotions","inverse":true,"texte":"Mon humeur dépend beaucoup de celle des autres."},{"pilier":"emotions","texte":"Quand ça déborde, je sais quoi faire pour revenir au calme."},{"pilier":"corps","texte":"Je sens une tension dans mon corps avant qu’elle fasse mal."},{"pilier":"corps","texte":"Je remarque quand ma respiration devient courte."},{"pilier":"corps","texte":"Je vois le lien entre une pensée et ce qu’elle déclenche dans mon corps."},{"pilier":"corps","texte":"Ferme les yeux dix secondes, et cherche ton corps de l’intérieur. Qu’est-ce que tu sens ?","conseil":"La dernière, prends ton temps","reponses":["Rien de particulier","Mes mains et mes pieds","Aussi mes bras et mes jambes","Aussi ma poitrine et mon dos","Tout mon corps"]}],"echelle":["Pas du tout","Un peu","Moyennement","Beaucoup","Tout à fait"],"niveaux":[[25,"Ta tête prend presque toute la place. Ce n’est pas ton caractère, et ça se travaille."],[50,"Tu es là de temps en temps, puis tes pensées t’emportent. Ça se travaille."],[75,"Tu sais déjà revenir. Il te manque surtout de la régularité."],[101,"Tes racines sont solides. Tu peux aller plus loin."]],"pese":{"pensees":["Mes pensées ne s’arrêtent jamais","Ce qui te pèse le plus, ce sont tes pensées qui ne s’arrêtent jamais. Elles prennent toute la place quand tu n’es pas là. Plus ta présence monte, moins elles t’emportent.","Ta fatigue et ton brouillard mental",["plus ça t’épuise","ton énergie revient"]],"temps":["Je n’ai le temps de rien","Ce qui te pèse le plus, c’est de n’avoir le temps de rien. Quand ta tête est déjà à la suite, tu cours même quand tu ne fais rien. Plus ta présence monte, plus tu retrouves de la place dans tes journées.","L’impression de courir partout",["plus tu cours","tu retrouves du temps"]],"jugement":["J’ai peur de ce que les autres pensent","Ce qui te pèse le plus, c’est le regard des autres. Cette peur vit dans les histoires que ta tête se raconte. Plus ta présence monte, plus tu vois que ce sont des histoires.","La peur du regard des autres",["plus le regard des autres pèse","leur regard pèse moins"]],"concentration":["Je n’arrive plus à me concentrer","Ce qui te pèse le plus, c’est de ne plus arriver à te concentrer. Ton attention part avec chaque pensée. Plus ta présence monte, plus elle reste là où tu la poses.","Ton manque de concentration",["moins tu te concentres","ta concentration revient"]],"confiance":["Je doute de moi","Ce qui te pèse le plus, c’est de douter de toi. Ce doute, c’est une pensée que tu as fini par croire. Plus ta présence monte, moins tu la prends pour toi.","Tes doutes",["plus tu doutes de toi","ta confiance revient"]],"stress":["Je suis toujours sous tension","Ce qui te pèse le plus, c’est le stress. Ton corps reste en alerte parce que ta tête est déjà à la suite. Plus ta présence monte, plus il redescend.","Tes tensions et ta fatigue",["plus tes tensions montent","tes tensions descendent"]],"decision":["J’hésite tout le temps","Ce qui te pèse le plus, c’est de décider. Ta tête passe en revue tous les scénarios. Plus ta présence monte, plus tu sens ce qui est juste pour toi.","Tes hésitations",["plus tu hésites","tu décides plus facilement"]],"bonheur":["Je ne profite de rien","Ce qui te pèse le plus, c’est de ne pas profiter de ce que tu vis. Ta tête est déjà à la suite. Plus ta présence monte, plus tu es là quand c’est beau.","L’impression de passer à côté",["moins tu profites","tu profites à nouveau"]],"procrastination":["Je remets tout à plus tard","Ce qui te pèse le plus, c’est de tout remettre à plus tard. Ta tête attend le bon moment. Plus ta présence monte, plus tu agis maintenant.","Ce que tu remets à plus tard",["plus tu repousses","tu passes à l’action"]]},"choix":["pensees","temps","jugement","concentration","confiance"],"sans":"Ta fatigue et ton brouillard mental","suite":["plus ça t’épuise","ton énergie revient"],"cles":["pensees","temps","jugement","concentration","confiance","stress","decision","bonheur","procrastination"]};
+
+/* ------------------------------------------------------------------ les cinq piliers, chacun a sa zone dans le cerveau de l'arbre */
+const PILIERS = ['corps', 'calme', 'pensees', 'emotions', 'quotidien'], PRIORITE = ['pensees', 'quotidien', 'calme', 'corps', 'emotions'], CLES = D.cles, N = D.questions.length, OUVERTE = N + 1, ADRESSE = N + 2, FINI = N + 3;
+const ZONES = { corps: [31, 30, 29, 27, 26], calme: [28, 25, 24], pensees: [[3, 23], [1, 21], [2, 22]], emotions: [8, 5, 4], quotidien: [11, 10, 9, 7, 6] }; /* les plis de chaque zone, du tronc vers l'extérieur */
+const OU = { corps: [-.74, .27], calme: [-.74, .7], pensees: [0, 1.05], emotions: [.74, .7], quotidien: [.74, .27] }; /* les étiquettes se posent autour, dans les coins laissés libres par le feuillage */
+const points = (q, v) => q.inverse ? 100 - (v - 1) * 25 : (v - 1) * 25;
+const PARTS = Object.fromEntries(PILIERS.map(p => [p, D.questions.filter(q => q.pilier === p).length]));
+/* personne n'est à zéro, donc on part de 10. Une réponse compte pour sa part de pilier, donc une zone s'allume petit à petit et ne s'éteint jamais */
+function calcule(r) { const s = {}; let tout = 0; for (const p of PILIERS) s[p] = 0; r.forEach((v, i) => { if (v) { const q = D.questions[i], n = 10 + .9 * points(q, v); s[q.pilier] += n; tout += n; } }); for (const p of PILIERS) s[p] /= PARTS[p]; return { ...s, presence: tout / N }; }
+/* et si la présence montait, ou descendait, chaque pilier suit */
+function simule(s, v) { const p = s.presence, o = { presence: v }; for (const k of PILIERS) o[k] = v >= p ? s[k] + (100 - s[k]) * (p < 100 ? (v - p) / (100 - p) : 0) : p ? s[k] * v / p : 0; return o; }
+const E = { k: -1, pese: '', r: [], pensee: '', fini: false, mail: '' };
+
+/* ------------------------------------------------------------------ l'arbre */
+const toile = $('#arbre'), scene = $('#scene'), terre = $('#resultat'); let A = null; const relief = new Image(); relief.decoding = 'async';
+function plante() { try { A = new Arbre(toile, FEUILLES, relief); racine.classList.add('vit'); } catch (e) { A = null; racine.classList.add('sans3d'); console.warn('arbre', e.message); } mesure(true); }
+relief.onload = plante; relief.onerror = () => racine.classList.add('sans3d'); relief.src = '/assets/accueil/relief.webp';
+toile.addEventListener('webglcontextlost', e => { e.preventDefault(); A = null; }); toile.addEventListener('webglcontextrestored', plante);
+const DEPART = { g: .05, pelote: .86, fouillis: .84, saute: .3, vif: 0, parPli: 0, eclat: 1, vent: .85, air: .3, jour: 0, lueurs: 0, seve: 0, halo: .8, r1: .2, r2: .2, r3: .2, a1: .12, a2: .12, a3: .12 };
+let but = { ...DEPART }, et = { ...DEPART }, pose = { sol: 300, T: 200, R: 60 }, vise = { ...pose }, W = 0, H = 0, P0 = 525, dernier = 0, tourne = false, force = 0; const plis = new Float32Array(40), voulu = new Float32Array(40), eveil = {}; for (const p of PILIERS) eveil[p] = 0;
+function allume(s) { for (const p of PILIERS) { const Z = ZONES[p]; Z.forEach((z, i) => { for (const id of [z].flat()) voulu[id] = borne(s[p] / 100 * Z.length - i); }); } }
+function regle(faux) {
+  const s = faux || calcule(E.r), n = E.r.filter(Boolean).length, x = s.presence / 100; allume(s); if (E.k < 1 && !n) { but = { ...DEPART }; if (E.k === 0) but.vent = .6; return; }
+  if (E.k <= N) but = { ...DEPART, parPli: 1, saute: 0, vent: .5, pelote: entre(.8, .16, n / N), fouillis: entre(.82, .5, n / N), jour: .12 };
+  else { const b = bas(calcule(E.r)), k = ['respiration', 'pleine conscience', 'visualisation'].indexOf(D.piliers[b].racine), r = [(s.corps + s.calme) / 200, (s.pensees + s.quotidien) / 200, s.emotions / 100].map(v => .22 + .78 * v); but = { ...DEPART, parPli: 1, saute: 0, vent: .45, g: .05 + .6 * x, pelote: E.k === FINI ? .95 * (1 - x) ** 1.5 : .5 * (1 - x) + .05, fouillis: .6, jour: .12 + .4 * x, lueurs: x > .5 ? .7 : .2, seve: .3, r1: r[0], r2: r[1], r3: r[2] }; if (E.k === FINI) but['a' + (k + 1)] = 1; }
+}
+const tri = s => [...PILIERS].sort((a, b) => s[a] - s[b] || PRIORITE.indexOf(a) - PRIORITE.indexOf(b)), bas = s => tri(s)[0];
+function mesure(net) {
+  W = innerWidth; if (E.fini) { const v = terre.clientHeight ? innerHeight : 0; scene.style.setProperty('--reste', borne(v - $('#haut-resultat').offsetHeight - 6, 232, Math.min(innerHeight * .62, 560)).toFixed() + 'px'); } H = scene.clientHeight; if (!H) return; P0 = borne(H * .75, 440, 660); const h2 = $('#texte');
+  if (!E.fini) { const m = h2.cloneNode(); m.removeAttribute('id'); m.style.cssText = `position:absolute;visibility:hidden;width:${h2.parentNode.clientWidth}px`; h2.parentNode.append(m); let max = 0; for (const q of D.questions) { m.textContent = q.texte; max = Math.max(max, m.offsetHeight); } m.remove(); scene.style.setProperty('--phrase', max + 'px'); }
+  if (E.fini) { const fond = borne(H * .17, 34, 100), sol = H - fond; vise = { sol, T: Math.min(sol - 70, W * .84, 470), R: fond - 4 }; }
+  else { const b = $('.ecran.la'), haut = b.offsetTop, marge = E.k < 0 ? borne(H * .05, 28, 52) : 24, sol = haut - marge; vise = { sol, T: Math.max(20, Math.min(sol - 60, W * .87, 480)), R: Math.max(20, marge - 4) }; }
+  if (net) pose = { ...vise }; if (A) A.taille(); for (const c of PUCES) { c.l = c.m.offsetWidth; c.h = c.m.offsetHeight; } reveille();
+}
+let PUCES = [];
+function image(ms) {
+  tourne = false; const t = ms / 1000, dt = Math.min(.05, Math.max(.001, t - dernier)); dernier = t; if (!H) mesure(true); if (document.hidden || !H) return;
+  const k = calme ? 1 : 1 - Math.exp(-dt * 3.2), kp = calme ? 1 : 1 - Math.exp(-dt * 5.5); for (const c in but) et[c] += (but[c] - et[c]) * k; for (const c in vise) pose[c] += (vise[c] - pose[c]) * kp;
+  const ici = E.k >= 1 && E.k <= N ? D.questions[E.k - 1].pilier : ''; for (const p of PILIERS) { eveil[p] *= Math.exp(-dt * 2.6); if (p === ici) eveil[p] = Math.max(eveil[p], calme ? .3 : .27 + .13 * Math.sin(t * 2.4)); /* la zone dont on parle respire */ for (const id of ZONES[p].flat()) { const v = Math.max(voulu[id], eveil[p]); plis[id] += (v - plis[id]) * (calme ? 1 : 1 - Math.exp(-dt * (v > plis[id] ? 9 : 3))); } }
+  const defile = E.fini ? scrollY : 0, sol = pose.sol - defile; if (sol < -160) return;
+  if (A) {
+    const T = pose.T, amp = .1 * (1 - .3 * et.r1), w = calme ? 0 : et.vent * (.34 * Math.sin(t * .5) + .24 * Math.sin(t * 1.13 + 1.2) + .12 * Math.sin(t * 2.3 + .4)); force *= Math.exp(-dt * 1.9); for (let i = 0; i < 3; i++) { A.om += ((amp * (w * .8 + 2.6 * force) - A.th) * 22 - A.om * 2.7) * dt / 3; A.th += A.om * dt / 3; } A.th = borne(A.th, -.4, .4); A.vent = w + 1.2 * force + A.om * .8; A.agite = calme ? 0 : .14 + .4 * Math.abs(w) + .9 * Math.min(1.2, Math.abs(force) + Math.abs(A.om) * .55);
+    A.regle({ phi: 0, cam: [0, 0, P0], ancre: [.5, 1 - sol / toile.clientHeight], g: et.g, S: T / P0, rl: pose.R / (1.06 * P0), epR: .5, rac: [et.r1, et.r2, et.r3], actif: [et.a1, et.a2, et.a3], penche: 0, tombe: 0, orage: .6, filets: .2, air: et.air, jour: et.jour, halo: et.halo, seve: et.seve, alarme: 0, vitesse: .16, lueurs: et.lueurs, etoiles: 0, astre: 1, brume: 0, pelote: et.pelote, fouillis: et.fouillis, fil: [0, 0, 0], eclat: et.eclat, saute: et.saute, vif: et.vif, plis, parPli: et.parPli, feuille: 16.5, dens: .95 });
+    A.peint(t % 1000); cadence(dt);
+    for (const c of PUCES) { const [x, y] = A.point(...c.p); c.m.style.transform = `translate3d(${borne(x - c.l / 2, 6, W - c.l - 6).toFixed(1)}px,${Math.max(58, y + defile - c.h / 2).toFixed(1)}px,0)`; }
+  }
+  reveille();
+}
+function reveille() { if (!tourne) { tourne = true; requestAnimationFrame(image); } }
+let lent = 0, vues = 0; function cadence(dt) { if (++vues < 20 || dt >= .05) return; lent = lent * .95 + dt * .05; if (vues % 50 === 0 && lent > .023 && (A.dpr || 2) > 1) { A.dpr = Math.max(1, (A.dpr || Math.min(2, devicePixelRatio || 1)) - .35); A.taille(); lent = .016; } }
+{ let x = null, tx = 0; addEventListener('pointermove', e => { const n = performance.now(); if (x !== null && n - tx < 120 && e.clientY < pose.sol + 30 && !calme) force = borne(force + borne((e.clientX - x) / Math.max(8, n - tx) * .06, -.16, .16), -1.3, 1.3); x = e.clientX; tx = n; }, { passive: true }); }
+
+/* ------------------------------------------------------------------ le chemin, une question à la fois */
+const GUIDE = 'meditation-test', PAGE = GUIDE, SITE = 'clarity', ENVOI = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-inscription';
+const MAQUETTE = !/(^|\.)innerclarity\.io$|^127\.0\.0\.1$/.test(location.hostname), lien = new URLSearchParams(location.search), ESSAI = lien.has('essai') || MAQUETTE;
+const memoire = { lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, ecrit(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } }, cours = { lit() { try { return JSON.parse(sessionStorage.getItem('clarity-test')) || {}; } catch (e) { return {}; } }, ecrit() { try { sessionStorage.setItem('clarity-test', JSON.stringify({ pese: E.pese, r: E.r, pensee: E.pensee })); } catch (e) { } }, vide() { try { sessionStorage.removeItem('clarity-test'); } catch (e) { } } };
+/* on compte les passages par jour, sans cookie et sans rien garder sur la personne. ?moi une fois dans l'adresse, et ce navigateur ne compte plus */
+const COMPTEUR = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-visites', dejaCompte = new Set(); if (lien.has('moi')) memoire.ecrit(SITE + '-moi', '1');
+const muet = ESSAI || navigator.webdriver || !!memoire.lit(SITE + '-moi') || ((performance.getEntriesByType('navigation')[0] || {}).type || 'navigate') !== 'navigate';
+const origine = (() => {
+  const l = k => (lien.get(k) || '').toLowerCase(), c = l('de') + ' ' + l('utm_content') + ' ' + l('utm_medium'), s = l('utm_source'), r = document.referrer; if (location.hash === '#lire') return 'accueil';
+  for (const k of ['bio', 'story', 'video', 'mail', 'partage', 'youtube', 'tiktok', 'facebook']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
+  if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
+})();
+function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { navigator.sendBeacon ? navigator.sendBeacon(COMPTEUR, t) : fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true }).catch(() => {}); } catch (e) {} }
+setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
+/* une faute de frappe dans gmail.com ou hotmail.com : on propose la bonne adresse, sans l'imposer */
+const PROCHES = ['gmail.com', 'hotmail.com', 'hotmail.fr', 'hotmail.be', 'outlook.com', 'outlook.fr', 'outlook.be', 'icloud.com', 'yahoo.com', 'yahoo.fr', 'skynet.be', 'telenet.be', 'laposte.net', 'orange.fr', 'wanadoo.fr'];
+const CONNUS = /^((hotmail|outlook|yahoo|live|orange|gmx|msn)\.(com|[a-z]{2})|(ymail|mail|email|me|mac|proton|protonmail|aol)\.[a-z]{2,3}|free\.fr|sfr\.fr|bbox\.fr|voo\.be|proximus\.be|pm\.me)$/;
+function ecart(a, b) { let l = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); l = n; } return l[b.length]; }
+function mieux(m) {
+  const k = m.lastIndexOf('@'), d = m.slice(k + 1).toLowerCase(); if (d.length < 6 || PROCHES.includes(d) || (CONNUS.test(d) && !/\.co$/.test(d))) return '';
+  if (/^gmail\./.test(d)) return m.slice(0, k + 1) + 'gmail.com';
+  const p = PROCHES.map(x => [ecart(d, x), x]).sort((a, b) => a[0] - b[0])[0]; return p[0] <= 2 ? m.slice(0, k + 1) + p[1] : '';
+}
+const direct = [(location.pathname.match(/\/test\/([a-z]+)/i) || [])[1], lien.get('theme')].map(t => (t || '').toLowerCase()).find(t => D.pese[t]) || '';
+const code = () => String(CLES.indexOf(E.pese) + 1) + E.r.join(''), decode = c => c && c.length === N + 1 && /^\d[1-5]+$/.test(c) ? { pese: CLES[+c[0] - 1] || '', r: [...c.slice(1)].map(Number) } : null;
+const moment = ms => new Promise(r => setTimeout(r, calme ? 0 : ms)); let occupe = false;
+
+function bouton(t, pris, f) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (pris) b.className = 'pris'; b.addEventListener('click', async () => { if (occupe) return; occupe = true; for (const x of b.parentNode.children) x.className = x === b ? 'pris' : ''; f(); await moment(300); occupe = false; va(E.k + 1); }); return b; }
+function pose1() { $('#choix').replaceChildren(...D.choix.map(c => bouton(D.pese[c][0], E.pese === c, () => { E.pese = c; cours.ecrit(); force = .9; }))); }
+function poseQ(i) {
+  const q = D.questions[i]; { const neuf = !i || D.questions[i - 1].pilier !== q.pilier, c = $('#conseil'), n = document.createElement('b'); n.textContent = D.piliers[q.pilier].nom; c.replaceChildren(n); if (q.conseil || neuf) c.append(q.conseil ? '. ' + q.conseil + '.' : '. À quel point ça te ressemble\u00a0?'); } $('#texte').textContent = q.texte;
+  $('#reponses').replaceChildren(...(q.reponses || D.echelle).map((t, k) => bouton(t, E.r[i] === k + 1, () => { E.r[i] = k + 1; cours.ecrit(); eveil[q.pilier] = .95; force = i % 2 ? .8 : -.8; regle(); if (i % 4 === 3) compte('partie' + (i + 1) / 4); })));
+}
+/* k : -1 l'entrée, 0 ce qui pèse, puis les questions, la pensée qui revient, l'adresse et les résultats */
+async function va(k, sans) {
+  if (k === 0 && direct) { E.pese = direct; k = sans ? -1 : 1; } const vieux = E.k, doux2 = vieux >= 1 && vieux <= N && k >= 1 && k <= N; E.k = k; if (k === FINI) return resultat();
+  if (E.fini) { E.fini = false; racine.classList.remove('fini'); terre.hidden = true; scrollTo(0, 0); }
+  if (!sans) history.pushState({ k }, '', k < 0 ? location.pathname + (ESSAI ? '?essai' : '') : undefined);
+  const id = k < 0 ? 'debut' : k === 0 ? 'pese' : k <= N ? 'question' : k === OUVERTE ? 'ouverte' : 'adresse';
+  if (doux2) { racine.classList.add('change'); await moment(120); poseQ(k - 1); racine.classList.remove('change'); } else { if (k === 0) pose1(); if (k >= 1 && k <= N) poseQ(k - 1); }
+  for (const e of $$('.ecran')) e.classList.toggle('la', e.id === id); racine.classList.toggle('passe', k >= 0 && k <= OUVERTE); racine.classList.toggle('adresse', k === ADRESSE);
+  $('#fil i').style.transform = `scaleX(${borne(Math.max(k - 1, 0) / N + (k > 0 ? .02 : 0))})`; $('#compte').textContent = k >= 1 && k <= N ? `${k} sur ${N}` : ''; regle(); mesure(); if (k === ADRESSE) { compte('fin'); monte($('#score'), Math.round(calcule(E.r).presence)); }
+  const t = $('#' + id + ' [tabindex]'); if (t && !(sans && vieux === -1 && k === -1)) t.focus({ preventScroll: true });
+}
+function monte(el, n) { if (calme) { el.textContent = n; return; } const t0 = performance.now(), f = t => { const x = doux(borne((t - t0 - 250) / 1100)); el.textContent = Math.round(n * x); if (x < 1) requestAnimationFrame(f); }; el.textContent = 0; requestAnimationFrame(f); }
+/* la pensée qui revient, avec ses mots. On peut passer */
+function nomme() { $('#continue').textContent = $('#pensee').value.trim() ? 'Continuer' : 'Passer'; }
+$('#pensee').addEventListener('input', () => { E.pensee = $('#pensee').value.replace(/\s+/g, ' ').trim(); cours.ecrit(); nomme(); }); $('#pensee').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#continue').click(); } }); $('#continue').addEventListener('click', () => { if (!occupe) va(ADRESSE); });
+$('#commence').addEventListener('click', () => { compte('ouvert'); va(0); });
+$('#retour').addEventListener('click', () => { if (occupe) return; history.state && history.state.k === E.k && E.k > -1 ? history.back() : va(E.k - 1, true); });
+addEventListener('popstate', e => { const k = e.state && typeof e.state.k === 'number' ? e.state.k : -1, libre = E.r.findIndex(v => !v), max = E.r.length < N || libre >= 0 ? (libre >= 0 ? libre : E.r.length) + 1 : ADRESSE; va(Math.min(k, k === FINI && E.r.length === N ? FINI : max), true); });
+addEventListener('keydown', e => { if (E.k < 0 || E.k > N || e.metaKey || e.ctrlKey || e.altKey || !/^[1-9]$/.test(e.key)) return; const b = $$('.ecran.la .reponses button')[e.key - 1]; if (b) b.click(); });
+
+/* ------------------------------------------------------------------ l'adresse, puis les résultats */
+const F = $('#formulaire'), JUSTE = /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/, FAUTE = 'Vérifie ton adresse mail, il manque quelque chose.', phrase = e => e.textContent.replace(/\s+/g, ' ').trim(); let garde = '', ratees = 0, suiteDemandee = false;
+const reseau = () => { const s = (lien.get('utm_source') || '').toLowerCase(), r = document.referrer; return /^(ig|instagram)/.test(s) || /instagram\.com/.test(r) ? 'instagram' : /^(fb|facebook)/.test(s) || /facebook\.com/.test(r) ? 'facebook' : ''; }, heureIci = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+const dit = t => { $('#etat').textContent = t; if (E.k === ADRESSE) mesure(); }, poste = async o => { if (MAQUETTE) { await new Promise(r => setTimeout(r, 450)); return { r: { ok: true, status: 200 }, j: { ok: true } }; } try { const r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); return { r, j: await r.json() }; } catch (e) { return { r: null, j: null }; } };
+async function envoie() {
+  const mail = F.adresse.value.trim(), b = $('button[type=submit]', F); if (!JUSTE.test(mail)) { dit(FAUTE); F.adresse.focus(); return; }
+  const bon = mail !== garde && mieux(mail); if (bon) { garde = mail; dit(`Tu voulais dire ${bon}\u00a0? `); const o = document.createElement('button'); o.type = 'button'; o.textContent = 'Oui, corriger'; o.addEventListener('click', () => { F.adresse.value = bon; envoie(); }); $('#etat').append(o); mesure(); return; }
+  b.disabled = true; dit('Un instant…'); const accord = F.suite.checked, { r, j } = await poste({ guide: GUIDE, mail, accord, accord_texte: accord ? phrase($('#accord')) : null, prenom: F.prenom.value.trim(), fuseau: heureIci, mot: lien.get('mot') || direct || null, plateforme: reseau(), site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value, test: { pese: E.pese, r: E.r, pensee: E.pensee } }); b.disabled = false;
+  if (r && r.status === 422) { dit(j && j.message || FAUTE); F.adresse.focus(); return; }
+  const ok = r && r.ok && j && j.ok; if (!ok && ++ratees < 2) { dit(j && j.message || 'Ça n’a pas marché. Réessaie dans un instant.'); return; }
+  dit(''); if (ok) { E.mail = mail; suiteDemandee = accord; compte('inscrit'); if (!ESSAI) { memoire.ecrit(SITE + '-mail', mail); if (accord) memoire.ecrit(SITE + '-suite', new Date().toDateString()); } } if (document.activeElement) document.activeElement.blur(); history.replaceState({ k: FINI }, '', location.pathname + '?r=' + code() + (ESSAI ? '&essai' : '')); E.k = FINI; resultat();
+}
+F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); const montrePrenom = () => { if (F.adresse.value.trim() && !$('.prenom').classList.contains('la')) { $('.prenom').classList.add('la'); setTimeout(mesure, 320); } }; F.adresse.addEventListener('input', () => { if ($('#etat').textContent) dit(''); montrePrenom(); }); F.adresse.addEventListener('change', montrePrenom);
+{ const m = memoire.lit(SITE + '-mail'); if (m && !ESSAI) { F.adresse.value = m; $('.prenom').classList.add('la'); } }
+
+/* on fait monter sa présence avec le doigt : l'arbre s'allume, et tout le reste descend */
+const curseur = $('#curseur'), glisse = $('#glisse'), EFFETS = $$('#effets i').map((m, i) => ({ m, f: [.93, .88, .84][i] })), melange = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')'; let vraie = null, demo = 0;
+function monteA(v) { const s = simule(vraie, v), x = v / 100; curseur.value = Math.round(v); glisse.style.setProperty('--v', v.toFixed(2)); $('#vers').textContent = Math.round(v) + '\u00a0%'; for (const { m, f } of EFFETS) { m.style.setProperty('--e', (1 - f * x).toFixed(3)); m.style.setProperty('--c', melange([247, 165, 65], [143, 207, 165], pas(.25, .85, x))); } PUCES.forEach(c => { c.v.textContent = Math.round(s[c.k]) + '\u00a0%'; }); regle(s); reveille(); }
+curseur.addEventListener('input', () => { demo++; monteA(+curseur.value); }); curseur.addEventListener('pointerdown', () => { demo++; });
+/* une fois, tout seul, pour montrer que ça bouge */
+function montre() { if (calme) return; const n = ++demo, d = vraie.presence, haut = Math.min(100, d + Math.max(35, (100 - d) * .85)), t0 = performance.now() + 1900, f = t => { if (n !== demo || !E.fini) return; const a = (t - t0) / 1000, k = a < 0 ? 0 : a < 1.7 ? doux(a / 1.7) : a < 2.7 ? 1 : a < 4.2 ? 1 - doux((a - 2.7) / 1.5) : 0; monteA(entre(d, haut, k)); if (a < 4.2) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const PDF = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/test-pdf', dansAppli = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
+
+function resultat() {
+  const s = vraie = calcule(E.r), ordre = tri(s), b = ordre[0], f = ordre[4], P = D.piliers, pc = v => Math.round(v) + '\u00a0%', met = (id, t) => { $(id).textContent = t; }; E.fini = true; for (const e of $$('.ecran')) e.classList.remove('la'); racine.classList.remove('passe', 'adresse'); racine.classList.add('fini'); terre.hidden = false; scrollTo(0, 0);
+  monte($('#total'), Math.round(s.presence)); met('#niveau', D.niveaux.find(n => s.presence < n[0])[1]); met('#symptome', E.pese ? D.pese[E.pese][2] : D.sans); met('#bas-nom', P[b].nom); met('#bas-score', pc(s[b])); met('#bas-texte', s[b] >= 60 ? D.solide : P[b].bas); met('#bas-essai', P[b].essai); { const t = E.pensee.replace(/[.\s]+$/, ''); if (t && t.length <= 90) met('#texte-appel', `Une demi-heure en visio, c’est gratuit. On part de la pensée qui revient chez toi, «\u00a0${t}\u00a0», et on commence à la décortiquer ensemble.`); } met('#bas-racine', `C’est la ${P[b].racine} qui fait grandir ce pilier. C’est par là qu’on commencerait ensemble.`);
+  const nom = P[f].nom.toLowerCase(); met('#fort', s[f] >= 50 ? `Ton point fort, ${nom}. ${P[f].fort}` : `Ton pilier le plus haut pour l’instant, ${nom}. Appuie-toi dessus, les autres suivront.`);
+  $('#barres').replaceChildren(...PILIERS.map(p => { const li = document.createElement('li'), d = document.createElement('div'), n = document.createElement('span'), v = document.createElement('span'), i = document.createElement('i'), q = document.createElement('p'); n.textContent = P[p].nom; v.textContent = pc(s[p]); i.style.setProperty('--v', s[p] + '%'); q.textContent = P[p].def; d.append(n, v); li.append(d, i, q); if (p === b) li.className = 'bas'; return li; }));
+  PUCES = PILIERS.map(p => { const m = document.createElement('span'), v = document.createElement('b'); m.append(P[p].nom + ' ', v); v.textContent = pc(s[p]); if (p === b) m.className = 'bas'; return { m, v, k: p, p: OU[p], l: 0, h: 0 }; }); $('#zones').replaceChildren(...PUCES.map(c => c.m));
+  const deja = suiteDemandee || !!(!ESSAI && memoire.lit(SITE + '-suite')); $('#mails').hidden = deja && !suiteDemandee; $('#veut').hidden = deja; $('#note').hidden = !suiteDemandee; if (!E.mail) E.mail = ESSAI ? '' : memoire.lit(SITE + '-mail');
+  $('#pdf').href = PDF + '?r=' + code() + (dansAppli ? '' : '&garde'); monteA(s.presence); mesure(); montre(); $('#titre-resultat').focus({ preventScroll: true });
+}
+$('#pdf').addEventListener('click', e => { if (MAQUETTE) { e.preventDefault(); $('#ou-pdf').textContent = 'Sur le vrai site, ton PDF se télécharge ici.'; } });
+$('#veux').addEventListener('click', async e => { if (!E.mail && !MAQUETTE) { location.href = '/#mails'; return; } const b = e.currentTarget; b.disabled = true; const { r, j } = await poste({ guide: GUIDE, mail: E.mail, etape: 'suite', accord_texte: 'Je les veux aussi. ' + phrase($('#accord2')), prenom: F.prenom.value.trim(), fuseau: heureIci }); b.disabled = false; if (r && r.ok && j && j.ok) { suiteDemandee = true; if (!ESSAI) memoire.ecrit(SITE + '-suite', new Date().toDateString()); $('#veut').hidden = true; $('#note').hidden = false; } else $('#etat2').textContent = 'Ça n’a pas marché. Réessaie dans un instant.'; });
+$('#appel').addEventListener('click', () => compte('appel'));
+$('#refaire').addEventListener('click', () => { demo++; E.pensee = ''; $('#pensee').value = ''; nomme(); E.r = []; E.pese = ''; suiteDemandee = false; cours.vide(); PUCES = []; $('#zones').replaceChildren(); va(-1); });
+
+addEventListener('resize', () => { if (innerWidth !== W || Math.abs(scene.clientHeight - H) > 1) mesure(true); }); addEventListener('scroll', reveille, { passive: true }); addEventListener('visibilitychange', reveille);
+{ const d = decode(lien.get('r')), c = cours.lit(); history.replaceState({ k: d ? FINI : -1 }, ''); if (d) { E.pese = d.pese; E.r = d.r; E.k = FINI; resultat(); } else if (Array.isArray(c.r) && c.r.length && c.r.every(v => v >= 1 && v <= 5)) { E.pese = c.pese || ''; E.r = c.r.slice(0, N); E.pensee = typeof c.pensee === 'string' ? c.pensee : ''; $('#pensee').value = E.pensee; nomme(); regle(); va(E.r.length + 1); } else va(-1, true); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => mesure(true)); reveille();
+window.TEST = { E, calcule, va, D, simule, monteA: v => { demo++; monteA(v); } };
+})();
+
+</script>
 </body>
 </html>

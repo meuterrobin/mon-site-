@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr" data-site="clarity">
+<head>
+<meta charset="utf-8">
+<title>Réserver un appel avec Robin Meuter | Inner Clarity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Trente minutes en visio avec Robin Meuter, gratuites et sans engagement. Choisis ton jour et ton heure.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://innerclarity.io/appel">
+<meta name="author" content="Robin Meuter">
+<meta name="theme-color" content="#0D281D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:site_name" content="Inner Clarity">
+<meta property="og:title" content="On se parle trente minutes ?">
+<meta property="og:description" content="Trente minutes en visio avec Robin Meuter, gratuites et sans engagement. Choisis ton jour et ton heure.">
+<meta property="og:url" content="https://innerclarity.io/appel">
+<meta property="og:image" content="https://innerclarity.io/assets/accueil/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://ytrjfjfeyzbzyrefyqgb.supabase.co" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--fond)}
+body,h1,h2,h3,p,form,blockquote{margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--texte);font:400 var(--corps)/1.45 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2{text-wrap:balance}h2:focus{outline:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:12px}
+.haut{display:flex;align-items:center;min-height:58px;padding:calc(6px + env(safe-area-inset-top)) var(--marge) 6px}
+.haut a{text-decoration:none}
+main{flex:1;width:100%;max-width:36rem;margin:0 auto;padding:0 var(--marge) 2rem}
+
+.avec{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem;margin-top:.35rem}
+.avec img{display:block;width:92px;height:92px;border-radius:50%;object-fit:cover}
+.avec p{margin-top:.35rem;color:var(--doux);line-height:1.34;text-wrap:pretty}
+
+/* une étape à la fois. Celle qui arrive glisse à peine, dans le sens où on avance */
+.etape{display:none}
+.etape.la{display:block;animation:vient .28s ease-out}
+.etape.la.recule{animation-name:revient}
+@keyframes vient{from{opacity:0;transform:translateX(14px)}}@keyframes revient{from{opacity:0;transform:translateX(-14px)}}
+.etape h2{margin-top:1.35rem}
+
+/* les jours en ligne, on glisse du doigt. Les heures en grille */
+.jours{display:flex;gap:8px;margin:.6rem calc(-1*var(--marge)) 0;padding:3px var(--marge);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 var(--marge)}
+.jours::-webkit-scrollbar{display:none}
+.jours>*{flex:none;width:6.1rem;scroll-snap-align:start}
+.jours button{display:grid;align-content:center;min-height:64px;padding:.35rem .2rem;border-radius:var(--rond-jour);text-align:center;line-height:1.15}
+.jours small{display:block;font-size:.88em;color:var(--doux)}
+.jours b{font-weight:700}
+.heures{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:.6rem}
+.heures button{min-height:48px;padding:0;border-radius:var(--rond);font-weight:600;white-space:nowrap}
+.jours button,.heures button{background:var(--case);box-shadow:inset 0 0 0 1.5px var(--filet);transition:background .12s,color .12s,transform .12s}
+@media (hover:hover){.jours button:hover,.heures button:hover{background:var(--survol)}}
+.jours button:active,.heures button:active{transform:scale(.97)}
+.jours [aria-pressed=true],.jours [aria-pressed=true]:hover,.heures [aria-pressed=true],.heures [aria-pressed=true]:hover{background:var(--or);color:var(--encre);box-shadow:none}
+.jours [aria-pressed=true] small{color:inherit}
+.jours i,.heures i{display:block;border-radius:var(--rond);background:var(--case);animation:attend 1.1s ease-in-out infinite alternate}
+.jours i{height:64px;border-radius:var(--rond-jour)}.heures i{height:48px}
+@keyframes attend{to{opacity:.45}}
+.petit{margin-top:.75rem;font-size:.95rem;line-height:1.4;color:var(--doux);text-wrap:pretty}
+.petit+.petit{margin-top:.3rem}
+form .petit a,form .petit button,#bouger a{white-space:nowrap}
+.alerte:not(:empty){margin-top:1.1rem;padding:.75rem 1rem;border-radius:16px;background:var(--case);box-shadow:inset 0 0 0 1.5px var(--or);font-weight:600;line-height:1.35}
+
+/* le prénom et l'adresse */
+[data-etape=toi] .avec,[data-etape=fin] .avec{display:none}
+.retenu{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.9rem;margin-top:.5rem}
+.retenu img{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover}
+.retenu h2{margin:0}
+.souligne{padding:0;min-height:34px;color:var(--doux);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+form{margin-top:.9rem}
+blockquote{margin:.35rem 0 .2rem;padding-left:1rem;border-left:3px solid var(--or);line-height:1.35;text-wrap:pretty}
+blockquote small{display:block;margin-bottom:.25rem;font:400 .95rem/1.3 var(--sans);color:var(--doux)}
+label{display:block;margin:1rem 0 .35rem;font-weight:600}
+label span{font-weight:400;color:var(--doux);white-space:nowrap}
+form input,textarea{display:block;width:100%;height:54px;padding:0 1.05rem;border:0;border-radius:var(--rond-champ);background:var(--champ);color:var(--surChamp);font-size:max(1.08rem,16px);outline:0;appearance:none}
+textarea{height:auto;padding:.8rem 1.05rem;line-height:1.4;resize:none}
+form input:focus,textarea:focus{box-shadow:0 0 0 3px var(--or)}
+form input[aria-invalid=true]{box-shadow:0 0 0 3px var(--or)}
+textarea::placeholder{color:var(--exemple);opacity:1}
+.miel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.etat{font-weight:600;color:var(--or)}
+.etat:not(:empty){margin-top:.9rem}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:1.2rem;padding:0 1.6rem;border-radius:var(--rond-btn);background:var(--bouton);color:var(--encre);font-weight:700;font-size:1.16rem;text-decoration:none;text-align:center}
+.btn[disabled]{opacity:.65}
+
+/* c'est réservé */
+#fin{text-align:center;padding-top:.5rem}
+#fin svg{display:block;margin:0 auto}
+#fin h2{margin-top:.6rem}
+#fin p{margin:.7rem auto 0;max-width:27rem;text-wrap:balance}
+#fin .quand{margin-top:.35rem;font-weight:600;color:var(--or)}
+#fin b{font-weight:600;overflow-wrap:anywhere}
+#fin .petit{margin-top:1.4rem}
+.avant{margin:1.2rem auto 0;max-width:27rem;padding:1.05rem 1.1rem 1.1rem;border-radius:20px;background:var(--case);box-shadow:inset 0 0 0 1.5px var(--filet)}
+#fin .avant p{margin-top:0}
+.avant .btn{margin-top:.9rem;min-height:56px}
+.pied{padding:0 var(--marge) calc(1.1rem + env(safe-area-inset-bottom));text-align:center;font-size:.95rem;color:var(--doux)}
+.pied>*{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem}
+@media (max-width:359px){.heures{grid-template-columns:repeat(3,1fr)}.avec img{width:72px;height:72px}}
+@media (min-width:700px){.avec{gap:1.6rem;margin-top:3vh}.avec img{width:132px;height:132px}.jours,.heures{display:grid;grid-template-columns:repeat(5,1fr)}.jours{margin-inline:0;padding-inline:0;overflow:visible}.jours>*{width:auto}main{max-width:40rem;padding-bottom:3rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:'DM Sans';font-style:normal;font-display:swap;font-weight:100 1000;src:url(/assets/fonts/dm-sans-latin-wght-normal.woff2) format('woff2')}
+:root{--fond:#0F241B;--texte:#F7F2E5;--doux:#C3DACB;--or:#F7A541;--bouton:#F7A541;--encre:#10281D;--filet:rgba(143,207,165,.26);--case:rgba(143,207,165,.15);--survol:rgba(143,207,165,.26);--champ:#F7F2E5;--surChamp:#10281D;--exemple:#5E7267;--sans:'DM Sans',system-ui,-apple-system,sans-serif;--corps:1.09rem;--marge:20px;--rond:14px;--rond-jour:16px;--rond-champ:16px;--rond-btn:16px}
+body{background:linear-gradient(#0D281D,#1B5039 42vh,var(--fond) 78vh) no-repeat var(--fond)}
+h1,h2{font-weight:700;letter-spacing:-.032em;line-height:1.12}
+h1{font-size:clamp(1.55rem,7vw,2.6rem)}
+h2{font-size:1.28rem}
+#toi h2{font-size:clamp(1.32rem,6vw,2rem)}#fin h2{font-size:clamp(1.7rem,8vw,2.4rem)}
+.marque{display:flex;align-items:center;gap:.5rem;min-height:46px;font-weight:700;font-size:1.13rem;letter-spacing:-.025em;white-space:nowrap}
+.marque svg{width:42px;height:42px;display:block}.bois{fill:#F7F2E5}.lobe{fill:#8FCFA5}
+/* l'arbre s'allume, de la racine à la cime */
+#fin svg{width:150px;height:150px}
+#fin .f{fill:#3C7A58}
+.etape.la .f{animation:allume .5s ease-out forwards;animation-delay:calc(.25s + var(--k)*.09s)}
+@keyframes allume{to{fill:#F7A541}}
+@media (prefers-reduced-motion:reduce){#fin .f{fill:#F7A541}}
+</style>
+</head>
+<body>
+<header class="haut"><a class="marque" href="/"><svg viewBox="-560 -10 1120 1120" aria-hidden="true"><path id="m-bois" class="bois" d="M-13 1082C-18 1079-15 1070-17 1064C-20 1058-30 1053-30 1044C-32 961-32 644-30 563C-30 559-22 559-19 561C-14 564-6 579 1 579C8 578 15 562 24 560C42 557 91 559 107 560C113 561 118 564 123 568C133 578 159 607 168 618C171 623 174 628 175 634C176 646 175 682 175 694C175 697 174 702 170 704C165 708 151 711 142 715C134 719 125 725 119 729C114 733 109 737 105 742C100 749 92 760 87 768C82 776 79 787 75 793C71 798 64 799 62 804C60 812 59 830 60 840C61 848 66 855 68 863C71 875 74 900 77 914C80 923 82 933 88 942C94 952 106 966 118 975C129 985 145 994 156 1000C166 1005 176 1008 187 1011C198 1014 211 1017 224 1019C244 1023 297 1027 312 1033C319 1035 316 1049 315 1054C314 1058 310 1062 306 1062C289 1063 234 1059 211 1057C196 1055 182 1054 168 1050C150 1046 121 1032 102 1029C87 1026 66 1029 56 1030C50 1030 45 1032 42 1035C35 1040 23 1052 18 1060C14 1066 18 1078 13 1082C7 1085-8 1084-13 1082zM13 692C18 689 22 683 24 676C27 669 31 655 28 646C24 636 10 624 4 619C2 618-1 617-4 619C-8 622-19 632-24 638C-26 642-28 646-28 651C-29 657-29 668-25 675C-21 683-13 694-7 697C-0 700 8 696 13 692z"/><use href="#m-bois" class="bois" transform="scale(-1 1)"/><path id="m-lobe" class="lobe" d="M36 179C33 179 28 178 25 175C23 171 22 162 22 156C22 141 22 101 22 86C22 81 22 75 25 70C28 64 37 54 43 50C48 46 54 45 60 44C67 43 77 43 86 43C94 44 102 45 111 48C120 51 138 57 144 61C148 64 149 70 148 74C147 77 144 81 140 84C133 89 114 97 105 104C98 110 93 118 88 126C82 136 79 158 70 167C62 176 44 177 36 179zM226 168C224 168 221 168 220 166C217 162 212 151 207 143C199 132 176 106 170 95C168 91 168 81 173 80C185 79 223 83 239 85C250 87 261 92 270 96C278 101 286 108 291 113C295 117 300 123 301 127C302 131 300 137 297 139C290 143 274 144 262 148C251 153 233 165 226 168zM36 303C32 302 29 298 28 294C26 287 24 274 24 264C23 255 24 242 26 234C28 226 33 218 37 213C40 209 45 206 50 204C56 201 65 197 74 197C86 197 115 203 126 204C130 204 136 205 138 202C140 200 141 192 138 190C132 186 110 184 102 180C97 178 92 172 93 167C94 159 100 139 108 130C117 121 136 114 144 111C147 110 152 111 156 112C160 115 165 120 169 124C174 130 181 140 185 148C189 155 194 163 196 171C198 181 201 194 197 204C193 215 184 227 175 234C165 242 153 246 142 251C129 255 110 257 100 262C93 264 88 269 83 275C78 281 74 294 70 299C67 302 63 304 59 305C53 305 41 305 36 303zM34 609C28 613 29 595 29 588C29 574 35 546 35 530C34 516 29 502 27 490C26 478 24 468 24 456C24 440 25 407 27 390C28 379 29 366 33 357C37 348 45 339 52 333C60 327 71 326 78 319C86 312 91 297 96 291C99 287 102 282 107 281C113 281 123 288 129 286C135 285 138 277 144 274C154 268 181 257 192 250C200 246 206 239 212 232C218 224 225 210 231 202C236 195 242 187 247 182C252 179 257 176 262 174C270 171 284 168 295 166C306 164 320 163 328 163C335 163 342 163 348 166C356 169 369 176 375 183C381 190 385 200 384 209C382 218 371 230 365 237C360 242 354 247 347 247C340 248 330 240 326 240C321 241 321 248 321 252C323 260 333 275 336 286C338 294 338 304 337 312C336 321 335 330 330 336C324 344 315 353 306 357C296 362 285 363 274 362C259 361 229 352 214 350C204 348 190 348 186 346C183 345 189 340 192 338C201 334 228 327 240 321C250 317 259 311 265 304C271 297 275 289 278 280C281 269 288 244 288 235C287 230 278 222 274 226C269 232 261 262 256 274C252 281 247 288 241 293C234 298 225 303 216 306C205 310 187 313 174 318C163 323 148 339 142 337C136 335 139 311 136 306C133 301 124 302 121 306C118 311 120 327 116 337C112 347 106 357 98 366C89 376 72 388 64 397C57 404 50 415 47 421C45 426 45 434 47 436C49 438 54 437 57 435C62 432 69 420 74 417C76 415 80 414 81 416C82 420 80 430 80 438C80 452 83 488 83 503C83 511 82 519 79 528C76 537 71 548 65 558C58 572 40 604 34 609zM372 343C368 343 360 345 359 341C358 335 365 320 365 309C365 297 358 281 360 271C362 262 369 256 376 250C384 244 396 234 406 233C415 231 427 236 434 241C442 246 447 254 450 262C453 271 455 287 454 296C453 303 450 311 444 316C437 322 421 331 409 336C397 340 380 342 372 343zM362 482C356 483 349 481 343 479C332 476 314 466 300 461C284 455 265 450 253 446C243 443 234 439 224 439C209 439 177 443 164 445C156 447 150 451 145 455C138 461 130 479 124 478C119 478 116 464 114 455C113 445 113 428 115 419C116 411 120 404 125 398C131 392 143 383 151 378C159 374 167 373 176 372C186 371 199 372 210 373C225 376 249 384 266 385C280 387 295 385 310 382C324 379 338 369 350 366C361 363 372 365 384 363C395 362 406 359 418 356C430 352 444 342 456 339C466 337 481 338 489 339C494 340 498 344 501 348C504 354 510 368 512 377C514 385 516 393 515 401C515 409 513 419 510 426C507 432 500 438 495 441C490 444 484 447 478 447C472 447 461 447 458 442C455 437 460 422 459 416C458 412 454 407 452 406C449 406 444 410 442 413C438 418 434 429 428 437C423 445 413 456 407 462C403 466 398 469 392 472C385 475 371 481 362 482zM384 588C376 586 368 584 360 581C350 577 337 570 325 566C311 562 291 557 278 556C267 555 247 559 245 557C243 555 258 547 266 543C274 539 287 536 299 533C312 530 330 526 346 525C363 524 383 526 398 528C411 529 427 534 436 534C444 534 456 533 458 530C459 526 453 517 447 514C438 509 413 505 406 502C405 502 403 499 404 498C410 494 428 482 440 477C453 473 468 473 482 470C494 467 509 459 518 459C526 460 534 466 536 473C539 481 537 496 535 506C532 517 528 529 523 537C519 544 514 550 508 556C502 562 495 567 487 571C478 575 465 579 454 582C441 585 420 587 408 588C400 589 392 589 384 588zM54 652C59 639 67 619 76 604C86 587 102 569 114 552C126 534 136 514 149 500C161 487 181 475 190 469C195 466 201 464 206 464C215 463 232 463 245 466C261 469 290 479 300 483C303 484 308 487 306 488C301 492 280 497 268 502C257 507 247 513 236 519C222 528 202 545 183 556C164 569 140 581 124 592C112 600 99 611 90 619C82 626 76 633 70 642C64 652 53 681 50 682C47 684 51 662 54 652zM337 697C331 697 326 695 320 692C313 687 301 679 293 671C285 663 280 652 271 645C262 637 250 630 239 626C229 622 218 619 208 618C194 617 162 620 155 619C150 617 162 610 167 608C176 603 193 596 208 593C222 590 243 589 255 588C263 587 272 587 280 588C289 590 298 591 306 595C315 599 326 606 334 614C344 624 356 644 366 656C376 667 396 679 397 685C398 691 380 692 371 694C361 696 345 698 337 697zM428 664C418 665 406 660 400 657C394 655 390 650 387 646C383 640 376 629 374 624C373 621 374 616 378 615C384 613 399 616 410 614C426 612 460 603 472 602C477 601 483 604 485 608C486 611 483 619 480 624C476 631 468 643 460 650C451 656 438 663 428 664zM68 782C69 774 72 752 75 742C77 733 80 724 84 716C87 708 92 699 98 691C104 683 114 674 120 668C125 664 130 660 136 658C145 655 160 650 170 649C178 647 186 648 194 649C202 650 211 651 220 654C230 657 242 663 251 668C260 674 272 686 274 690C276 693 266 692 262 692C253 691 229 687 214 686C202 685 188 685 178 687C169 688 161 690 153 693C143 698 128 705 119 712C110 718 103 725 97 734C89 747 75 782 71 790C69 792 68 784 68 782z"/><use href="#m-lobe" class="lobe" transform="scale(-1 1)"/></svg>Inner Clarity</a></header>
+<main id="rdv">
+
+<section class="avec">
+  <img src="/assets/guides/robin.webp" alt="Robin Meuter" width="104" height="104">
+  <div>
+    <h1>On se parle trente minutes</h1>
+    <p>En visio, c’est gratuit. Tu me racontes une pensée qui tourne en ce moment, et on commence à la décortiquer ensemble.</p>
+  </div>
+</section>
+
+<section class="etape la" id="moment" aria-label="Choisir un moment">
+  <p class="alerte" id="alerte" role="status"></p>
+  <h2 id="t-jour">Quel jour ?</h2>
+  <div class="jours" id="jours" role="group" aria-labelledby="t-jour"><i></i><i></i><i></i><i></i></div>
+  <h2 id="t-heure">À quelle heure ?</h2>
+  <div class="heures" id="heures" role="group" aria-labelledby="t-heure"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="petit" id="lieu">&nbsp;</p>
+  <p class="petit">Aucune heure ne te va ? <a href="https://ig.me/m/robin_meuter" target="_blank" rel="noopener">Écris-moi sur Instagram</a>, on en trouve une autre.</p>
+</section>
+
+<section class="etape" id="toi" aria-labelledby="t-toi">
+  <div class="retenu"><img src="/assets/guides/robin.webp" alt="" width="64" height="64"><div><h2 id="t-toi" tabindex="-1"><span id="choisi"></span></h2><button type="button" class="souligne" id="change">Changer d’heure</button></div></div>
+  <form id="formulaire" novalidate>
+    <blockquote hidden><small>On partira de ta question</small><span id="question"></span></blockquote>
+    <label for="prenom">Ton prénom</label>
+    <input id="prenom" name="prenom" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="next">
+    <label for="mail">Ton adresse mail</label>
+    <input id="mail" name="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="254" enterkeyhint="next">
+    <label for="message">De quoi tu aimerais parler ? <span>Si tu veux</span></label>
+    <textarea id="message" name="message" rows="3" maxlength="600" placeholder="Par exemple, ce qui tourne dans ta tête le soir"></textarea>
+    <p class="miel" aria-hidden="true"><label>Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
+    <p class="etat" id="etat" role="alert"></p>
+    <button type="submit" class="btn" id="envoyer">Réserver cette heure</button>
+    <a class="btn" id="secours" hidden rel="noopener">Confirmer sur Calendly</a>
+    <p class="petit">C’est gratuit et sans engagement. Mon agenda passe par Calendly, qui t’envoie l’invitation. <a href="/mentions-legales">En savoir plus</a>.</p>
+  </form>
+</section>
+
+<section class="etape" id="fin" aria-labelledby="t-fin">
+  <svg viewBox="-560 -10 1120 1120" aria-hidden="true"><use href="#m-bois" class="bois"/><use href="#m-bois" class="bois" transform="scale(-1 1)"/><g class="f" style="--k:0"><path id="f0" d="M68 782C69 774 72 752 75 742C77 733 80 724 84 716C87 708 92 699 98 691C104 683 114 674 120 668C125 664 130 660 136 658C145 655 160 650 170 649C178 647 186 648 194 649C202 650 211 651 220 654C230 657 242 663 251 668C260 674 272 686 274 690C276 693 266 692 262 692C253 691 229 687 214 686C202 685 188 685 178 687C169 688 161 690 153 693C143 698 128 705 119 712C110 718 103 725 97 734C89 747 75 782 71 790C69 792 68 784 68 782z"/><use href="#f0" transform="scale(-1 1)"/></g><g class="f" style="--k:1"><path id="f1" d="M337 697C331 697 326 695 320 692C313 687 301 679 293 671C285 663 280 652 271 645C262 637 250 630 239 626C229 622 218 619 208 618C194 617 162 620 155 619C150 617 162 610 167 608C176 603 193 596 208 593C222 590 243 589 255 588C263 587 272 587 280 588C289 590 298 591 306 595C315 599 326 606 334 614C344 624 356 644 366 656C376 667 396 679 397 685C398 691 380 692 371 694C361 696 345 698 337 697z"/><use href="#f1" transform="scale(-1 1)"/></g><g class="f" style="--k:2"><path id="f2" d="M428 664C418 665 406 660 400 657C394 655 390 650 387 646C383 640 376 629 374 624C373 621 374 616 378 615C384 613 399 616 410 614C426 612 460 603 472 602C477 601 483 604 485 608C486 611 483 619 480 624C476 631 468 643 460 650C451 656 438 663 428 664z"/><use href="#f2" transform="scale(-1 1)"/></g><g class="f" style="--k:3"><path id="f3" d="M54 652C59 639 67 619 76 604C86 587 102 569 114 552C126 534 136 514 149 500C161 487 181 475 190 469C195 466 201 464 206 464C215 463 232 463 245 466C261 469 290 479 300 483C303 484 308 487 306 488C301 492 280 497 268 502C257 507 247 513 236 519C222 528 202 545 183 556C164 569 140 581 124 592C112 600 99 611 90 619C82 626 76 633 70 642C64 652 53 681 50 682C47 684 51 662 54 652z"/><use href="#f3" transform="scale(-1 1)"/></g><g class="f" style="--k:4"><path id="f4" d="M384 588C376 586 368 584 360 581C350 577 337 570 325 566C311 562 291 557 278 556C267 555 247 559 245 557C243 555 258 547 266 543C274 539 287 536 299 533C312 530 330 526 346 525C363 524 383 526 398 528C411 529 427 534 436 534C444 534 456 533 458 530C459 526 453 517 447 514C438 509 413 505 406 502C405 502 403 499 404 498C410 494 428 482 440 477C453 473 468 473 482 470C494 467 509 459 518 459C526 460 534 466 536 473C539 481 537 496 535 506C532 517 528 529 523 537C519 544 514 550 508 556C502 562 495 567 487 571C478 575 465 579 454 582C441 585 420 587 408 588C400 589 392 589 384 588z"/><use href="#f4" transform="scale(-1 1)"/></g><g class="f" style="--k:5"><path id="f5" d="M362 482C356 483 349 481 343 479C332 476 314 466 300 461C284 455 265 450 253 446C243 443 234 439 224 439C209 439 177 443 164 445C156 447 150 451 145 455C138 461 130 479 124 478C119 478 116 464 114 455C113 445 113 428 115 419C116 411 120 404 125 398C131 392 143 383 151 378C159 374 167 373 176 372C186 371 199 372 210 373C225 376 249 384 266 385C280 387 295 385 310 382C324 379 338 369 350 366C361 363 372 365 384 363C395 362 406 359 418 356C430 352 444 342 456 339C466 337 481 338 489 339C494 340 498 344 501 348C504 354 510 368 512 377C514 385 516 393 515 401C515 409 513 419 510 426C507 432 500 438 495 441C490 444 484 447 478 447C472 447 461 447 458 442C455 437 460 422 459 416C458 412 454 407 452 406C449 406 444 410 442 413C438 418 434 429 428 437C423 445 413 456 407 462C403 466 398 469 392 472C385 475 371 481 362 482z"/><use href="#f5" transform="scale(-1 1)"/></g><g class="f" style="--k:6"><path id="f6" d="M34 609C28 613 29 595 29 588C29 574 35 546 35 530C34 516 29 502 27 490C26 478 24 468 24 456C24 440 25 407 27 390C28 379 29 366 33 357C37 348 45 339 52 333C60 327 71 326 78 319C86 312 91 297 96 291C99 287 102 282 107 281C113 281 123 288 129 286C135 285 138 277 144 274C154 268 181 257 192 250C200 246 206 239 212 232C218 224 225 210 231 202C236 195 242 187 247 182C252 179 257 176 262 174C270 171 284 168 295 166C306 164 320 163 328 163C335 163 342 163 348 166C356 169 369 176 375 183C381 190 385 200 384 209C382 218 371 230 365 237C360 242 354 247 347 247C340 248 330 240 326 240C321 241 321 248 321 252C323 260 333 275 336 286C338 294 338 304 337 312C336 321 335 330 330 336C324 344 315 353 306 357C296 362 285 363 274 362C259 361 229 352 214 350C204 348 190 348 186 346C183 345 189 340 192 338C201 334 228 327 240 321C250 317 259 311 265 304C271 297 275 289 278 280C281 269 288 244 288 235C287 230 278 222 274 226C269 232 261 262 256 274C252 281 247 288 241 293C234 298 225 303 216 306C205 310 187 313 174 318C163 323 148 339 142 337C136 335 139 311 136 306C133 301 124 302 121 306C118 311 120 327 116 337C112 347 106 357 98 366C89 376 72 388 64 397C57 404 50 415 47 421C45 426 45 434 47 436C49 438 54 437 57 435C62 432 69 420 74 417C76 415 80 414 81 416C82 420 80 430 80 438C80 452 83 488 83 503C83 511 82 519 79 528C76 537 71 548 65 558C58 572 40 604 34 609z"/><use href="#f6" transform="scale(-1 1)"/></g><g class="f" style="--k:7"><path id="f7" d="M372 343C368 343 360 345 359 341C358 335 365 320 365 309C365 297 358 281 360 271C362 262 369 256 376 250C384 244 396 234 406 233C415 231 427 236 434 241C442 246 447 254 450 262C453 271 455 287 454 296C453 303 450 311 444 316C437 322 421 331 409 336C397 340 380 342 372 343z"/><use href="#f7" transform="scale(-1 1)"/></g><g class="f" style="--k:8"><path id="f8" d="M36 303C32 302 29 298 28 294C26 287 24 274 24 264C23 255 24 242 26 234C28 226 33 218 37 213C40 209 45 206 50 204C56 201 65 197 74 197C86 197 115 203 126 204C130 204 136 205 138 202C140 200 141 192 138 190C132 186 110 184 102 180C97 178 92 172 93 167C94 159 100 139 108 130C117 121 136 114 144 111C147 110 152 111 156 112C160 115 165 120 169 124C174 130 181 140 185 148C189 155 194 163 196 171C198 181 201 194 197 204C193 215 184 227 175 234C165 242 153 246 142 251C129 255 110 257 100 262C93 264 88 269 83 275C78 281 74 294 70 299C67 302 63 304 59 305C53 305 41 305 36 303z"/><use href="#f8" transform="scale(-1 1)"/></g><g class="f" style="--k:9"><path id="f9" d="M226 168C224 168 221 168 220 166C217 162 212 151 207 143C199 132 176 106 170 95C168 91 168 81 173 80C185 79 223 83 239 85C250 87 261 92 270 96C278 101 286 108 291 113C295 117 300 123 301 127C302 131 300 137 297 139C290 143 274 144 262 148C251 153 233 165 226 168z"/><use href="#f9" transform="scale(-1 1)"/></g><g class="f" style="--k:10"><path id="f10" d="M36 179C33 179 28 178 25 175C23 171 22 162 22 156C22 141 22 101 22 86C22 81 22 75 25 70C28 64 37 54 43 50C48 46 54 45 60 44C67 43 77 43 86 43C94 44 102 45 111 48C120 51 138 57 144 61C148 64 149 70 148 74C147 77 144 81 140 84C133 89 114 97 105 104C98 110 93 118 88 126C82 136 79 158 70 167C62 176 44 177 36 179z"/><use href="#f10" transform="scale(-1 1)"/></g></svg>
+  <h2 id="t-fin" tabindex="-1">C’est réservé</h2>
+  <p class="quand" id="quand"></p>
+  <p>L’invitation arrive à <b id="ou"></b>, avec le lien de la visio. Si tu ne la vois pas, regarde dans tes indésirables. <span id="rappels" hidden>Je t’écris aussi la veille et une heure avant.</span></p>
+  <div class="avant" id="test" hidden><p>Si tu as 5 minutes, prends le temps de faire ce test. Ça me donnera une bonne indication pour voir où tu en es.</p><a class="btn" href="/test?rdv">Faire le test</a></div>
+  <p id="attendre" hidden>D’ici là, tu peux commencer par <a href="/#mails">les 5 mails</a>, un par matin.</p>
+  <p class="petit" id="bouger" hidden>Un empêchement ? <a id="deplacer" rel="noopener">Change d’heure</a> ou <a id="annuler" rel="noopener">annule ton appel</a>.</p>
+</section>
+
+<noscript><p class="petit">Pour choisir un moment, <a href="https://calendly.com/meuter-robin/30min?utm_source=innerclarity&utm_medium=appel">ouvre mon agenda ici</a>.</p></noscript>
+</main>
+<footer class="pied"><a href="/">Retour au site</a><a href="/mentions-legales">Mentions légales</a></footer>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SITE = document.documentElement.dataset.site, PAGE = 'appel', RDV = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/rendez-vous', CALENDLY = 'https://calendly.com/meuter-robin/30min?utm_source=innerclarity&utm_medium=appel';
+const lien = new URLSearchParams(location.search), ESSAI = lien.has('essai'); /* avec ?essai dans l'adresse, rien n'est réservé */
+const memoire = { lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, ecrit(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const onglet = { lit(k) { try { return JSON.parse(sessionStorage.getItem(k)) || null; } catch (e) { return null; } }, ecrit(k, v) { try { v ? sessionStorage.setItem(k, JSON.stringify(v)) : sessionStorage.removeItem(k); } catch (e) {} } };
+/* on compte les passages par jour, sans cookie et sans rien garder sur la personne. ?moi une fois dans l'adresse, et ce navigateur ne compte plus */
+const COMPTEUR = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/guides-visites', dejaCompte = new Set(); if (lien.has('moi')) memoire.ecrit(SITE + '-moi', '1');
+const muet = ESSAI || navigator.webdriver || !!memoire.lit(SITE + '-moi') || ((performance.getEntriesByType('navigation')[0] || {}).type || 'navigate') !== 'navigate';
+const origine = (() => {
+  const l = k => (lien.get(k) || '').toLowerCase(), c = l('de') + ' ' + l('utm_content') + ' ' + l('utm_medium'), s = l('utm_source'), r = document.referrer; if (location.hash === '#lire') return 'accueil';
+  for (const k of ['bio', 'story', 'video', 'mail', 'partage', 'youtube', 'tiktok', 'facebook']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
+  if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
+})();
+/* une étape part tout de suite, ou attend un peu les suivantes. Tout part si la page se ferme */
+const aCompter = []; let quandCompter = 0;
+function envoieComptes() { clearTimeout(quandCompter); quandCompter = 0; if (!aCompter.length) return; const t = JSON.stringify({ page: PAGE, etapes: aCompter.splice(0), origine }); try { fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} }
+function compte(etape, attend) { if (muet || dejaCompte.has(etape)) return; for (const e of ['visite', etape]) if (!dejaCompte.has(e)) { dejaCompte.add(e); aCompter.push(e); } if (!attend) envoieComptes(); else if (!quandCompter) quandCompter = setTimeout(envoieComptes, 1500); }
+addEventListener('pagehide', envoieComptes); document.addEventListener('visibilitychange', () => { if (document.hidden) envoieComptes(); });
+setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
+/* une faute de frappe dans gmail.com ou hotmail.com : on propose la bonne adresse, sans l'imposer */
+const PROCHES = ['gmail.com', 'hotmail.com', 'hotmail.fr', 'hotmail.be', 'outlook.com', 'outlook.fr', 'outlook.be', 'icloud.com', 'yahoo.com', 'yahoo.fr', 'skynet.be', 'telenet.be', 'laposte.net', 'orange.fr', 'wanadoo.fr'];
+const CONNUS = /^((hotmail|outlook|yahoo|live|orange|gmx|msn)\.(com|[a-z]{2})|(ymail|mail|email|me|mac|proton|protonmail|aol)\.[a-z]{2,3}|free\.fr|sfr\.fr|bbox\.fr|voo\.be|proximus\.be|pm\.me)$/;
+function ecart(a, b) { let l = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); l = n; } return l[b.length]; }
+function mieux(m) {
+  const k = m.lastIndexOf('@'), d = m.slice(k + 1).toLowerCase(); if (d.length < 6 || PROCHES.includes(d) || (CONNUS.test(d) && !/\.co$/.test(d))) return '';
+  if (/^gmail\./.test(d)) return m.slice(0, k + 1) + 'gmail.com';
+  const p = PROCHES.map(x => [ecart(d, x), x]).sort((a, b) => a[0] - b[0])[0]; return p[0] <= 2 ? m.slice(0, k + 1) + p[1] : '';
+}
+compte('visite');
+
+/* ---------- les heures, chez la personne ---------- */
+let fuseau = 'Europe/Paris'; try { fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone || fuseau; } catch (e) {}
+const deux = n => String(n).padStart(2, '0'), cleJour = d => d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate()), heure = d => d.getHours() + '\u00a0h' + (d.getMinutes() ? '\u00a0' + deux(d.getMinutes()) : '');
+const dit = (d, o) => d.toLocaleDateString('fr-FR', o), grand = t => t.charAt(0).toUpperCase() + t.slice(1);
+const quantieme = d => d.getDate() === 1 ? '1er' : d.getDate(), enEntier = d => `${dit(d, { weekday: 'long' })} ${quantieme(d)} ${dit(d, { month: 'long' })} à ${heure(d)}`;
+/* seulement les heures de la journée : de 7 h à 21 h 30 là où elle vit */
+const jourLa = d => d.getHours() >= 7 && d.getHours() < 22;
+
+/* ---------- une étape à la fois ---------- */
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+const ETAPES = ['moment', 'toi', 'fin']; let ici = 'moment', fini = false;
+function va(nom, dansHistorique = true) {
+  const recule = ETAPES.indexOf(nom) < ETAPES.indexOf(ici); if (nom === ici) return;
+  for (const n of ETAPES) { const e = $('#' + n); e.classList.toggle('la', n === nom); e.classList.toggle('recule', recule); } ici = nom; document.body.dataset.etape = nom;
+  if (dansHistorique) try { nom === 'toi' ? history.pushState({ etape: 'toi' }, '') : history.replaceState({ etape: nom }, ''); } catch (e) {}
+  scrollTo({ top: 0, behavior: 'instant' }); const t = $('#' + nom + ' h2'); if (t && nom !== 'moment') t.focus({ preventScroll: true });
+}
+addEventListener('popstate', () => { if (!fini && ici === 'toi') va('moment', false); });
+
+/* ---------- choisir un jour, puis une heure ---------- */
+const JOURS = $('#jours'), HEURES = $('#heures'); let parJour = new Map(), jour = '', choisie = '', cle = '', rappels = false;
+const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16));
+function bouton(html, actif, fait) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; b.setAttribute('aria-pressed', actif); b.addEventListener('click', fait); return b; }
+function montreHeures() {
+  HEURES.replaceChildren(...parJour.get(jour).map(x => { const b = bouton(heure(new Date(x)), x === choisie, () => { choisie = x; cle = uuid(); $$('button', HEURES).forEach(o => o.setAttribute('aria-pressed', o === b)); compte('heure'); prepare(); setTimeout(() => va('toi'), calme ? 0 : 130); }); return b; }));
+}
+function montreJours() {
+  JOURS.replaceChildren(...[...parJour].map(([k, l]) => { const d = new Date(l[0]), b = bouton(`<small>${dit(d, { weekday: 'long' })}</small><b>${quantieme(d)} ${dit(d, { month: 'short' })}</b>`, k === jour, () => { jour = k; $$('button', JOURS).forEach(o => o.setAttribute('aria-pressed', o === b)); b.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' }); montreHeures(); }); return b; }));
+  montreHeures();
+}
+function pose(creneaux) {
+  parJour = new Map(); for (const x of creneaux) { const d = new Date(x); if (!jourLa(d)) continue; const k = cleJour(d); if (!parJour.has(k)) parJour.set(k, []); parJour.get(k).push(x); }
+  if (!parJour.has(jour)) jour = [...parJour.keys()][0] || '';
+  if (jour) { montreJours(); return; }
+  /* aucune heure à proposer : la nuit chez elle, ou plus rien de libre */
+  for (const e of [JOURS, HEURES, $('#t-jour'), $('#t-heure'), $('#lieu')]) e.hidden = true; $('#alerte').textContent = creneaux.length ? 'Chez toi, mes heures libres tombent la nuit.' : 'Je n’ai plus de moment libre pour l’instant.';
+}
+const depart = onglet.lit(SITE + '-appel') || {}, dejaPris = onglet.lit(SITE + '-reserve');
+function autrePage(vers) { location.replace(vers || CALENDLY); }
+async function ouvre() {
+  let j = null; const trop = setTimeout(() => { const a = document.createElement('a'); a.href = CALENDLY; a.textContent = 'Ouvre-le ici'; $('#alerte').replaceChildren('Mon agenda met du temps à s’afficher. ', a, '.'); }, 9000);
+  try { const r = await fetch(RDV + '?creneaux=1&fuseau=' + encodeURIComponent(fuseau), { credentials: 'omit' }); j = await r.json(); } catch (e) { return; /* pas de réseau : le lien arrive avec le message */ }
+  clearTimeout(trop); $('#alerte').textContent = ''; if (!j || !j.ok) { autrePage(); return; }
+  rappels = !!j.rappels; $('#lieu').textContent = 'À l’' + j.lieu.replace(/'/g, '’') + '.'; pose(j.creneaux);
+}
+
+/* ---------- son prénom et son adresse ---------- */
+const F = $('#formulaire'), E = $('#etat'), B = $('#envoyer'), S = $('#secours'); let garde = '', occupe = false;
+function prepare() { $('#choisi').textContent = grand(enEntier(new Date(choisie))); E.textContent = ''; S.hidden = true; B.hidden = false; }
+$('#change').addEventListener('click', () => { if (history.state && history.state.etape === 'toi') history.back(); else va('moment', false); });
+if (!ESSAI) { F.mail.value = memoire.lit(SITE + '-mail'); F.prenom.value = memoire.lit(SITE + '-prenom'); } /* ce qu'elle a déjà donné sur le site n'est pas redemandé */
+if (depart.question) { const q = $('#question'); q.textContent = depart.question; q.parentNode.hidden = false; }
+for (const c of [F.prenom, F.mail, F.message]) c.addEventListener('input', () => { compte('champ'); c.removeAttribute('aria-invalid'); if (E.textContent && !occupe) E.textContent = ''; });
+function manque(champ, t) { E.textContent = t; champ.setAttribute('aria-invalid', 'true'); champ.focus(); }
+F.addEventListener('submit', async e => {
+  e.preventDefault(); if (occupe) return; const prenom = F.prenom.value.trim(), mail = F.mail.value.trim();
+  if (!prenom) return manque(F.prenom, 'Il me manque ton prénom.'); if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(mail)) return manque(F.mail, 'Vérifie ton adresse mail, il manque quelque chose.');
+  const bon = mail !== garde && mieux(mail); if (bon) { garde = mail; const o = document.createElement('button'); o.type = 'button'; o.className = 'souligne'; o.style.color = 'inherit'; o.textContent = 'Oui, corriger'; o.addEventListener('click', () => { F.mail.value = bon; E.textContent = ''; }); E.replaceChildren(`Tu voulais dire ${bon}\u00a0? `, o); return; }
+  occupe = true; B.disabled = true; B.textContent = 'Je réserve…'; E.textContent = ''; let j = null, r = null;
+  if (ESSAI) { await new Promise(f => setTimeout(f, 600)); j = { ok: true, apres: SITE === 'clarity' ? 'test' : 'mails', deplacer: 'https://calendly.com/', annuler: 'https://calendly.com/' }; }
+  else try { r = await fetch(RDV, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cle, debut: choisie, prenom, mail, fuseau, question: depart.question, message: F.message.value.trim(), de: depart.de || (origine === 'interne' ? 'accueil' : origine), site: F.site.value }) }); j = await r.json(); } catch (x) { /* pas de réseau : on peut renvoyer, la même demande ne réserve pas deux fois */ }
+  occupe = false; B.disabled = false; B.textContent = 'Réserver cette heure';
+  if (j && j.ok) { compte('reserve'); onglet.ecrit(SITE + '-appel', null); const x = { debut: choisie, mail, rappels, apres: j.apres, deplacer: j.deplacer, annuler: j.annuler }; if (!ESSAI) { onglet.ecrit(SITE + '-reserve', x); memoire.ecrit(SITE + '-mail', mail); memoire.ecrit(SITE + '-prenom', prenom); } reserve(x); return; }
+  if (j && j.raison === 'pris') { choisie = ''; pose(j.creneaux); $('#alerte').textContent = 'Cette heure vient d’être prise. Choisis-en une autre, j’ai gardé le reste.'; if (history.state && history.state.etape === 'toi') history.back(); else va('moment', false); return; }
+  if (j && j.raison === 'deja') { E.textContent = 'Tu as déjà un appel de prévu avec cette adresse. L’heure est dans l’invitation reçue par mail, et tu peux la changer depuis là.'; return; }
+  if (j && j.raison === 'secours') { E.textContent = 'Il reste un clic. Confirme cette heure sur Calendly.'; S.href = j.lien; S.hidden = false; B.hidden = true; return; }
+  if (j && j.raison === 'prenom') return manque(F.prenom, j.message); if (j && j.raison === 'mail') return manque(F.mail, j.message);
+  E.textContent = (j && j.message ? j.message.replace(/'/g, '’') : 'Ça n’a pas marché. Réessaie dans un instant.');
+});
+
+/* ---------- c'est réservé ---------- */
+function reserve(x) {
+  fini = true; $('#quand').textContent = grand(enEntier(new Date(x.debut))); $('#ou').textContent = x.mail; $('#rappels').hidden = !x.rappels;
+  /* une seule chose à faire en attendant, et jamais ce qui est déjà fait */
+  const T = $('#test'); if (T) T.hidden = x.apres !== 'test'; $('#attendre').hidden = x.apres !== 'mails' || !!memoire.lit(SITE + '-suite');
+  const sur = u => /^https:\/\/calendly\.com\//.test(u || ''); $('#bouger').hidden = !(sur(x.deplacer) && sur(x.annuler)); if (!$('#bouger').hidden) { $('#deplacer').href = x.deplacer; $('#annuler').href = x.annuler; } va('fin');
+}
+$$('#bouger a').forEach(a => a.addEventListener('click', () => onglet.ecrit(SITE + '-reserve', null))); /* partie changer ou annuler : la page repart de zéro si elle revient */
+if (dejaPris && !ESSAI && +new Date(dejaPris.debut) > Date.now()) reserve(dejaPris); else ouvre();
+const L = $('#legal'); if (L) { $$('[data-legal]').forEach(b => b.addEventListener('click', () => L.showModal())); $('[data-ferme]', L).addEventListener('click', () => L.close()); L.addEventListener('click', e => { if (e.target === L) L.close(); }); }
+})();
+</script>
+</body>
+</html>

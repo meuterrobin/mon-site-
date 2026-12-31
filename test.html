@@ -264,7 +264,7 @@ footer p{margin-top:.5rem;font-size:.88rem;line-height:1.45}
   <section class="cadre centre appel" aria-labelledby="titre-appel">
     <h2 id="titre-appel">On regarde tes résultats ensemble&nbsp;?</h2>
     <p id="texte-appel">Une demi-heure en visio, c’est gratuit. Tu me racontes une pensée qui tourne en ce moment, et on commence à la décortiquer ensemble.</p>
-    <a class="btn grand" id="appel" href="https://calendly.com/meuter-robin/30min?utm_source=innerclarity&utm_medium=test&utm_content=resultats" target="_blank" rel="noopener">Réserver mon créneau gratuit</a>
+    <a class="btn grand" id="appel" href="/appel">Réserver mon créneau gratuit</a>
     <p class="petit">Je t’explique aussi comment se passe l’accompagnement, le temps que ça prend et le prix. Tu décides tranquillement.</p>
   </section>
 
@@ -628,6 +628,8 @@ addEventListener('popstate', e => { const k = e.state && typeof e.state.k === 'n
 addEventListener('keydown', e => { if (E.k < 0 || E.k > N || e.metaKey || e.ctrlKey || e.altKey || !/^[1-9]$/.test(e.key)) return; const b = $$('.ecran.la .reponses button')[e.key - 1]; if (b) b.click(); });
 
 /* ------------------------------------------------------------------ l'adresse, puis les résultats */
+/* son appel est déjà réservé : elle vient de la confirmation ou du rappel (?rdv), ou elle a réservé dans cet onglet */
+const RDV = lien.has('rdv') || (() => { try { const x = JSON.parse(sessionStorage.getItem(SITE + '-reserve')); return !!x && +new Date(x.debut) > Date.now(); } catch (e) { return false; } })();
 const F = $('#formulaire'), JUSTE = /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/, FAUTE = 'Vérifie ton adresse mail, il manque quelque chose.', phrase = e => e.textContent.replace(/\s+/g, ' ').trim(); let garde = '', ratees = 0, suiteDemandee = false;
 const reseau = () => { const s = (lien.get('utm_source') || '').toLowerCase(), r = document.referrer; return /^(ig|instagram)/.test(s) || /instagram\.com/.test(r) ? 'instagram' : /^(fb|facebook)/.test(s) || /facebook\.com/.test(r) ? 'facebook' : ''; }, heureIci = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
 const dit = t => { $('#etat').textContent = t; if (E.k === ADRESSE) mesure(); }, poste = async o => { if (MAQUETTE) { await new Promise(r => setTimeout(r, 450)); return { r: { ok: true, status: 200 }, j: { ok: true } }; } try { const r = await fetch(ENVOI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); return { r, j: await r.json() }; } catch (e) { return { r: null, j: null }; } };
@@ -637,10 +639,10 @@ async function envoie() {
   b.disabled = true; dit('Un instant…'); const accord = F.suite.checked, { r, j } = await poste({ guide: GUIDE, mail, accord, accord_texte: accord ? phrase($('#accord')) : null, prenom: F.prenom.value.trim(), fuseau: heureIci, mot: lien.get('mot') || direct || null, plateforme: reseau(), site: ESSAI && /@exemple\.com$/i.test(mail) ? 'essai' : F.site.value, test: { pese: E.pese, r: E.r, pensee: E.pensee } }); b.disabled = false;
   if (r && r.status === 422) { dit(j && j.message || FAUTE); F.adresse.focus(); return; }
   const ok = r && r.ok && j && j.ok; if (!ok && ++ratees < 2) { dit(j && j.message || 'Ça n’a pas marché. Réessaie dans un instant.'); return; }
-  dit(''); if (ok) { E.mail = mail; suiteDemandee = accord; compte('inscrit'); if (!ESSAI) { memoire.ecrit(SITE + '-mail', mail); if (accord) memoire.ecrit(SITE + '-suite', new Date().toDateString()); } } if (document.activeElement) document.activeElement.blur(); history.replaceState({ k: FINI }, '', location.pathname + '?r=' + code() + (ESSAI ? '&essai' : '')); E.k = FINI; cours.vide(); resultat();
+  dit(''); if (ok) { E.mail = mail; suiteDemandee = accord; compte('inscrit'); if (!ESSAI) { memoire.ecrit(SITE + '-mail', mail); if (accord) memoire.ecrit(SITE + '-suite', new Date().toDateString()); if (F.prenom.value.trim()) memoire.ecrit(SITE + '-prenom', F.prenom.value.trim()); if (RDV) try { const x = JSON.parse(sessionStorage.getItem(SITE + '-reserve')); if (x) { x.apres = null; sessionStorage.setItem(SITE + '-reserve', JSON.stringify(x)); } } catch (e) {} } } if (document.activeElement) document.activeElement.blur(); history.replaceState({ k: FINI }, '', location.pathname + '?r=' + code() + (RDV ? '&rdv' : '') + (ESSAI ? '&essai' : '')); E.k = FINI; cours.vide(); resultat();
 }
 F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); const montrePrenom = () => { if (F.adresse.value.trim() && !$('.prenom').classList.contains('la')) { $('.prenom').classList.add('la'); setTimeout(mesure, 320); } }; F.adresse.addEventListener('input', () => { if ($('#etat').textContent) dit(''); montrePrenom(); compte('champ', true); }); F.adresse.addEventListener('change', montrePrenom);
-{ const m = memoire.lit(SITE + '-mail'); if (m && !ESSAI) { F.adresse.value = m; $('.prenom').classList.add('la'); } }
+{ const m = memoire.lit(SITE + '-mail'); if (m && !ESSAI) { F.adresse.value = m; F.prenom.value = memoire.lit(SITE + '-prenom'); $('.prenom').classList.add('la'); } if (memoire.lit(SITE + '-suite') && !ESSAI) $('.case', F).hidden = true; if (RDV) $('#debut .petit').textContent = 'À la fin, tu reçois tes résultats par mail. Je les regarde avant notre appel.'; }
 
 /* on fait monter sa présence avec le doigt : l'arbre s'allume, et tout le reste descend */
 const curseur = $('#curseur'), glisse = $('#glisse'), EFFETS = $$('#effets i').map((m, i) => ({ m, f: [.93, .88, .84][i] })), melange = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')'; let vraie = null, demo = 0;
@@ -653,6 +655,7 @@ const PDF = 'https://ytrjfjfeyzbzyrefyqgb.supabase.co/functions/v1/test-pdf', da
 function resultat() {
   const s = vraie = calcule(E.r), ordre = tri(s), b = ordre[0], f = ordre[4], P = D.piliers, pc = v => Math.round(v) + '\u00a0%', met = (id, t) => { $(id).textContent = t; }; E.fini = true; for (const e of $$('.ecran')) e.classList.remove('la'); racine.classList.remove('passe', 'adresse'); racine.classList.add('fini'); terre.hidden = false; scrollTo(0, 0);
   monte($('#total'), Math.round(s.presence)); met('#niveau', D.niveaux.find(n => s.presence < n[0])[1]); met('#symptome', E.pese ? D.pese[E.pese][2] : D.sans); met('#bas-nom', P[b].nom); met('#bas-score', pc(s[b])); met('#bas-texte', s[b] >= 60 ? D.solide : P[b].bas); met('#bas-essai', P[b].essai); { const t = E.pensee.replace(/[.\s]+$/, ''); if (t && t.length <= 90) met('#texte-appel', `Une demi-heure en visio, c’est gratuit. On part de la pensée qui revient chez toi, «\u00a0${t}\u00a0», et on commence à la décortiquer ensemble.`); } met('#bas-racine', `C’est la ${P[b].racine} qui fait grandir ce pilier. C’est par là qu’on commencerait ensemble.`);
+  if (RDV) { met('#titre-appel', 'On en parle pendant notre\u00a0appel'); met('#texte-appel', 'J’ai tes réponses, on partira de là.'); $('#appel').hidden = true; $('.appel .petit').hidden = true; }
   const nom = P[f].nom.toLowerCase(); met('#fort', s[f] >= 50 ? `Ton point fort, ${nom}. ${P[f].fort}` : `Ton pilier le plus haut pour l’instant, ${nom}. Appuie-toi dessus, les autres suivront.`);
   $('#barres').replaceChildren(...PILIERS.map(p => { const li = document.createElement('li'), d = document.createElement('div'), n = document.createElement('span'), v = document.createElement('span'), i = document.createElement('i'), q = document.createElement('p'); n.textContent = P[p].nom; v.textContent = pc(s[p]); i.style.setProperty('--v', s[p] + '%'); q.textContent = P[p].def; d.append(n, v); li.append(d, i, q); if (p === b) li.className = 'bas'; return li; }));
   PUCES = PILIERS.map(p => { const m = document.createElement('span'), v = document.createElement('b'); m.append(P[p].nom + ' ', v); v.textContent = pc(s[p]); if (p === b) m.className = 'bas'; return { m, v, k: p, p: OU[p], l: 0, h: 0 }; }); $('#zones').replaceChildren(...PUCES.map(c => c.m));
@@ -661,7 +664,7 @@ function resultat() {
 }
 $('#pdf').addEventListener('click', e => { if (MAQUETTE) { e.preventDefault(); $('#ou-pdf').textContent = 'Sur le vrai site, ton PDF se télécharge ici.'; } });
 $('#veux').addEventListener('click', async e => { if (!E.mail && !MAQUETTE) { location.href = '/#mails'; return; } const b = e.currentTarget; b.disabled = true; const { r, j } = await poste({ guide: GUIDE, mail: E.mail, etape: 'suite', accord_texte: 'Je les veux aussi. ' + phrase($('#accord2')), prenom: F.prenom.value.trim(), fuseau: heureIci }); b.disabled = false; if (r && r.ok && j && j.ok) { suiteDemandee = true; if (!ESSAI) memoire.ecrit(SITE + '-suite', new Date().toDateString()); $('#veut').hidden = true; $('#note').hidden = false; } else $('#etat2').textContent = 'Ça n’a pas marché. Réessaie dans un instant.'; });
-$('#appel').addEventListener('click', () => compte('appel'));
+$('#appel').addEventListener('click', () => { compte('appel'); try { sessionStorage.setItem(SITE + '-appel', JSON.stringify({ de: 'test' })); } catch (e) {} });
 $('#refaire').addEventListener('click', () => { demo++; E.pensee = ''; $('#pensee').value = ''; nomme(); E.r = []; E.pese = ''; suiteDemandee = false; cours.vide(); PUCES = []; $('#zones').replaceChildren(); va(-1); });
 
 addEventListener('resize', () => { if (innerWidth !== W || Math.abs(scene.clientHeight - H) > 1) mesure(true); }); addEventListener('scroll', reveille, { passive: true }); addEventListener('visibilitychange', reveille);

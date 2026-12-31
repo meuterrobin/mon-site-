@@ -674,10 +674,12 @@ function idee(t, e) {
 
 /* une seule main à la fois, là où le doigt doit aller. Sur l'arbre, elle montre le geste à faire. Sur le côté, elle montre comment continuer */
 const G = { m: $('#geste'), main: $('#main'), etat: '', vu: '', k: null, cle: -1, depuis: 0, lit: 5, su: 0, neuf: false, bouge: -9, o: 0, ph: 0, arbre: false }, ARRET = k => k.a > 90 ? 8.82 : k.de < .5 ? .56 : (k.de + k.a) / 2;
+/* jusqu'où les gens lisent : un texte resté à l'écran compte, et ceux d'avant avec lui */
+let ecranVu = 0; function jusquA(n) { while (ecranVu < n) compte('ecran' + ++ecranVu, true); }
 function guide(t, dt, e, la, enJeu) {
   const ici = la ? la.m.id : '', cle = la ? MOTS.indexOf(la) * 10 + (ici === 'jeu' ? jeu.etat : ici === 'secoue' && S.touche ? 2 : 1) : -1;
   if (cle !== G.cle) { G.neuf = !!la && la === G.k; if (la && G.k && MOTS.indexOf(la) > MOTS.indexOf(G.k)) G.su++; G.k = la; G.cle = cle; G.depuis = t; if (la) { const n = [...la.m.children].filter(c => !c.hidden).map(c => c.textContent).join(' ').trim().split(/\s+/).length; G.lit = G.neuf ? borne(.8 + n * .12, 1.8, 3.6) : G.su < 2 ? 2 : borne(1 + n * .17, 2.4, 7); } }
-  const a = t - G.depuis; let q = ''; if (la && Pv > .3) { q = 'suite'; if (A && !calme && e.T >= 118) { if (enJeu && jeu.etat < 3 && !(jeu.etat === 1 && a > 11)) q = jeu.etat === 1 ? 'chasse' : ''; else if (ici === 'secoue' && !S.touche) q = S.tombe ? '' : 'secoue'; } }
+  const a = t - G.depuis; if (la && a > .6) jusquA(MOTS.indexOf(la) + 1); let q = ''; if (la && Pv > .3) { q = 'suite'; if (A && !calme && e.T >= 118) { if (enJeu && jeu.etat < 3 && !(jeu.etat === 1 && a > 11)) q = jeu.etat === 1 ? 'chasse' : ''; else if (ici === 'secoue' && !S.touche) q = S.tombe ? '' : 'secoue'; } }
   G.etat = q;
   /* sur le côté, juste au-dessus du texte : elle dort pendant qu'on lit. Les mots viennent seulement au début, et après un geste sur l'arbre */
   const la2 = q === 'suite' && la.o > .6 && t - G.bouge > .7, eveil = la2 && a > G.lit, vu = !la2 ? '' : !eveil ? 'la' : G.su < 2 || G.neuf ? 'la eveil mots' : 'la eveil'; if (vu !== G.vu) { if (vu && !G.vu) G.m.style.top = (la.y - 80).toFixed(1) + 'px'; G.vu = vu; G.m.className = 'geste ' + vu; }
@@ -737,7 +739,11 @@ const origine = (() => {
   for (const k of ['bio', 'story', 'video', 'mail', 'partage', 'youtube', 'tiktok', 'facebook']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
   if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
 })();
-function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} }
+/* une étape part tout de suite, ou attend un peu les suivantes. Tout part si la page se ferme */
+const aCompter = []; let quandCompter = 0;
+function envoieComptes() { clearTimeout(quandCompter); quandCompter = 0; if (!aCompter.length) return; const t = JSON.stringify({ page: PAGE, etapes: aCompter.splice(0), origine }); try { fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} }
+function compte(etape, attend) { if (muet || dejaCompte.has(etape)) return; for (const e of ['visite', etape]) if (!dejaCompte.has(e)) { dejaCompte.add(e); aCompter.push(e); } if (!attend) envoieComptes(); else if (!quandCompter) quandCompter = setTimeout(envoieComptes, 1500); }
+addEventListener('pagehide', envoieComptes); document.addEventListener('visibilitychange', () => { if (document.hidden) envoieComptes(); });
 setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
 /* une faute de frappe dans gmail.com ou hotmail.com : on propose la bonne adresse, sans l'imposer */
 const PROCHES = ['gmail.com', 'hotmail.com', 'hotmail.fr', 'hotmail.be', 'outlook.com', 'outlook.fr', 'outlook.be', 'icloud.com', 'yahoo.com', 'yahoo.fr', 'skynet.be', 'telenet.be', 'laposte.net', 'orange.fr', 'wanadoo.fr'];
@@ -769,13 +775,16 @@ for (const F of FORMES) {
     if (++ratees > 1) { location.href = PORTE; return; } /* si le service est en panne, le guide s'ouvre quand même */
     dit(j && j.message || 'Ça n’a pas marché. Réessaie dans un instant.');
   }
-  F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); F.adresse.addEventListener('input', () => { dit(''); montre(); }); F.adresse.addEventListener('change', montre);
+  F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); F.adresse.addEventListener('input', () => { dit(''); montre(); compte('champ', true); }); F.adresse.addEventListener('change', montre);
 }
 /* l'en-tête mène aux mails tant qu'on ne les a pas demandés, puis à l'appel. Il se tait quand un formulaire est à l'écran */
 const bloc = $('#mails'); $$('[data-appel]').forEach(a => a.addEventListener('click', () => compte('appel')));
 function situe() { const r = bloc.getBoundingClientRect(), passe = r.bottom < innerHeight * .4, forme = FORMES[1].getBoundingClientRect(), a = $('#appel').getBoundingClientRect(), devant = !inscrit && (scrollY < innerHeight * .3 || (forme.top < innerHeight && forme.bottom > 0)) || (a.top < innerHeight * .8 && a.bottom > 60); tete.classList.toggle('plein', film.getBoundingClientRect().bottom < innerHeight - 24); tete.classList.toggle('pendant', devant); tete.classList.toggle('apres', inscrit || passe); if (r.top < innerHeight * .6 && !passe) compte('bloc'); }
+/* sous l'histoire, un bloc compte quand on s'y arrête */
+const SUITE = [['#appel', 18], ['#robin', 19], ['#test', 20], ['.guides', 21]].map(([s, n]) => [$(s), 'ecran' + n]); let tempsPause = 0;
+function pause() { clearTimeout(tempsPause); tempsPause = setTimeout(() => { for (const [m, e] of SUITE) { const r = m.getBoundingClientRect(); if (r.top < innerHeight * .55 && r.bottom > innerHeight * .35) compte(e, true); } }, 450); }
 $('#descends').addEventListener('click', e => { e.currentTarget.blur(); scrollTo({ top: film.offsetTop + .56 * H * PAS, behavior: calme ? 'instant' : 'smooth' }); });
-addEventListener('scroll', () => { reveille(); situe(); }, { passive: true }); addEventListener('resize', () => { if (innerWidth !== W || Math.abs(scene.clientHeight - H) > 1 || barre()) mesure(); situe(); }); addEventListener('visibilitychange', reveille); if (window.ResizeObserver) { new ResizeObserver(() => { if (Pv < .4) mesure(); }).observe(porte); new ResizeObserver(() => { if (barre()) mesure(); }).observe(sonde); }
+addEventListener('scroll', () => { reveille(); situe(); pause(); }, { passive: true }); addEventListener('resize', () => { if (innerWidth !== W || Math.abs(scene.clientHeight - H) > 1 || barre()) mesure(); situe(); }); addEventListener('visibilitychange', reveille); if (window.ResizeObserver) { new ResizeObserver(() => { if (Pv < .4) mesure(); }).observe(porte); new ResizeObserver(() => { if (barre()) mesure(); }).observe(sonde); }
 function accueille() { const m = memoire.lit(SITE + '-mail'); if (!ESSAI && memoire.lit(SITE + '-suite')) fait(false); else if (m && !ESSAI) for (const F of FORMES) if (!F.adresse.value) { F.adresse.value = m; $('.prenom', F).classList.add('la'); } situe(); reveille(); }
 addEventListener('pageshow', accueille); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesure); mesure(); accueille();
 window.INNER = { S, get plie() { return A ? A.th : 0; }, G, jeu, va: p => scrollTo({ top: film.offsetTop + p * H * PAS, behavior: 'instant' }) };

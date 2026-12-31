@@ -582,7 +582,11 @@ const origine = (() => {
   for (const k of ['bio', 'story', 'video', 'mail', 'partage', 'youtube', 'tiktok', 'facebook']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
   if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
 })();
-function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} }
+/* une étape part tout de suite, ou attend un peu les suivantes. Tout part si la page se ferme */
+const aCompter = []; let quandCompter = 0;
+function envoieComptes() { clearTimeout(quandCompter); quandCompter = 0; if (!aCompter.length) return; const t = JSON.stringify({ page: PAGE, etapes: aCompter.splice(0), origine }); try { fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} }
+function compte(etape, attend) { if (muet || dejaCompte.has(etape)) return; for (const e of ['visite', etape]) if (!dejaCompte.has(e)) { dejaCompte.add(e); aCompter.push(e); } if (!attend) envoieComptes(); else if (!quandCompter) quandCompter = setTimeout(envoieComptes, 1500); }
+addEventListener('pagehide', envoieComptes); document.addEventListener('visibilitychange', () => { if (document.hidden) envoieComptes(); });
 setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
 /* une faute de frappe dans gmail.com ou hotmail.com : on propose la bonne adresse, sans l'imposer */
 const PROCHES = ['gmail.com', 'hotmail.com', 'hotmail.fr', 'hotmail.be', 'outlook.com', 'outlook.fr', 'outlook.be', 'icloud.com', 'yahoo.com', 'yahoo.fr', 'skynet.be', 'telenet.be', 'laposte.net', 'orange.fr', 'wanadoo.fr'];
@@ -635,7 +639,7 @@ async function envoie() {
   const ok = r && r.ok && j && j.ok; if (!ok && ++ratees < 2) { dit(j && j.message || 'Ça n’a pas marché. Réessaie dans un instant.'); return; }
   dit(''); if (ok) { E.mail = mail; suiteDemandee = accord; compte('inscrit'); if (!ESSAI) { memoire.ecrit(SITE + '-mail', mail); if (accord) memoire.ecrit(SITE + '-suite', new Date().toDateString()); } } if (document.activeElement) document.activeElement.blur(); history.replaceState({ k: FINI }, '', location.pathname + '?r=' + code() + (ESSAI ? '&essai' : '')); E.k = FINI; cours.vide(); resultat();
 }
-F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); const montrePrenom = () => { if (F.adresse.value.trim() && !$('.prenom').classList.contains('la')) { $('.prenom').classList.add('la'); setTimeout(mesure, 320); } }; F.adresse.addEventListener('input', () => { if ($('#etat').textContent) dit(''); montrePrenom(); }); F.adresse.addEventListener('change', montrePrenom);
+F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); const montrePrenom = () => { if (F.adresse.value.trim() && !$('.prenom').classList.contains('la')) { $('.prenom').classList.add('la'); setTimeout(mesure, 320); } }; F.adresse.addEventListener('input', () => { if ($('#etat').textContent) dit(''); montrePrenom(); compte('champ', true); }); F.adresse.addEventListener('change', montrePrenom);
 { const m = memoire.lit(SITE + '-mail'); if (m && !ESSAI) { F.adresse.value = m; $('.prenom').classList.add('la'); } }
 
 /* on fait monter sa présence avec le doigt : l'arbre s'allume, et tout le reste descend */

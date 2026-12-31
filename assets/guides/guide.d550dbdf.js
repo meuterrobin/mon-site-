@@ -67,7 +67,11 @@ const origine = (() => {
   for (const k of ['bio', 'story', 'video', 'mail', 'partage', 'youtube', 'tiktok', 'facebook']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
   if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
 })();
-function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} }
+/* une étape part tout de suite, ou attend un peu les suivantes. Tout part si la page se ferme */
+const aCompter = []; let quandCompter = 0;
+function envoieComptes() { clearTimeout(quandCompter); quandCompter = 0; if (!aCompter.length) return; const t = JSON.stringify({ page: PAGE, etapes: aCompter.splice(0), origine }); try { fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} }
+function compte(etape, attend) { if (muet || dejaCompte.has(etape)) return; for (const e of ['visite', etape]) if (!dejaCompte.has(e)) { dejaCompte.add(e); aCompter.push(e); } if (!attend) envoieComptes(); else if (!quandCompter) quandCompter = setTimeout(envoieComptes, 1500); }
+addEventListener('pagehide', envoieComptes); document.addEventListener('visibilitychange', () => { if (document.hidden) envoieComptes(); });
 setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
 const F = $('#formulaire'), etat = $('#etat'), bouton = $('button[type=submit]', F); let ratees = 0, garde = '';
 /* la case des cinq mails : le prénom apparaît quand on la coche, et les cinq points s'allument une fois l'adresse valable */
@@ -106,7 +110,7 @@ async function envoie() {
   if (!ESSAI && ++ratees > 1) { ouvre(true); return; } /* si le service est en panne, on ne retient pas la personne plus de deux fois */
   dit(j && j.message || "Ça n’a pas marché. Réessaie dans un instant.");
 }
-F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); F.adresse.addEventListener('input', () => { dit(''); if (/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(F.adresse.value.trim())) appelle(); });
+F.addEventListener('submit', e => { e.preventDefault(); envoie(); }); F.adresse.addEventListener('input', () => { dit(''); compte('champ', true); if (/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(F.adresse.value.trim())) appelle(); });
 
 /* ---------- où on en est dans la lecture ---------- */
 let lecture = false;

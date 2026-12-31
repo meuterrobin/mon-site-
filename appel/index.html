@@ -56,9 +56,10 @@ main{flex:1;width:100%;max-width:36rem;margin:0 auto;padding:0 var(--marge) 2rem
 .jours b{font-weight:700}
 .heures{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:.6rem}
 .heures button{min-height:48px;padding:0;border-radius:var(--rond);font-weight:600;white-space:nowrap}
-.prise{display:grid;align-content:center;justify-items:center;min-height:48px;border-radius:var(--rond);background:color-mix(in srgb,var(--case) 45%,transparent);color:var(--doux);line-height:1.12;white-space:nowrap}
-.prise s{text-decoration-thickness:1px}
-.prise small{font-size:.76em}
+.barre{position:relative;display:grid;align-content:center;justify-items:center;min-height:48px;border-radius:var(--rond);background:color-mix(in srgb,var(--case) 40%,transparent);color:var(--doux);text-align:center;line-height:1.15;white-space:nowrap;opacity:.8}
+.barre s{text-decoration-thickness:1px}
+.jours .barre{min-height:64px;padding:.35rem .2rem;border-radius:var(--rond-jour)}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .jours button,.heures button{background:var(--case);box-shadow:inset 0 0 0 1.5px var(--filet);transition:background .12s,color .12s,transform .12s}
 @media (hover:hover){.jours button:hover,.heures button:hover{background:var(--survol)}}
 .jours button:active,.heures button:active{transform:scale(.97)}
@@ -256,26 +257,29 @@ function va(nom, dansHistorique = true) {
 addEventListener('popstate', () => { if (!fini && ici === 'toi') va('moment', false); });
 
 /* ---------- choisir un jour, puis une heure ---------- */
-const JOURS = $('#jours'), HEURES = $('#heures'); let parJour = new Map(), jour = '', choisie = '', cle = '', rappels = false, pris = [];
+const JOURS = $('#jours'), HEURES = $('#heures'); let parJour = new Map(), jour = '', choisie = '', cle = '', rappels = false, barrees = [];
 const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16));
 function bouton(html, actif, fait) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; b.setAttribute('aria-pressed', actif); b.addEventListener('click', fait); return b; }
-/* les heures que quelqu'un a déjà réservées restent visibles, sans pouvoir être touchées */
-function reservee(x) { const e = document.createElement('span'); e.className = 'prise'; e.innerHTML = `<s>${heure(new Date(x))}</s> <small>réservé</small>`; return e; }
+/* barré, il n'est pas disponible : l'heure ou le jour restent visibles, sans pouvoir être touchés */
+function barre(html) { const e = document.createElement('span'); e.className = 'barre'; e.innerHTML = html + '<span class="cache">, pas disponible</span>'; return e; }
 function montreHeures() {
-  const libres = parJour.get(jour), autres = pris.filter(x => { const d = new Date(x); return !libres.includes(x) && jourLa(d) && cleJour(d) === jour; });
-  HEURES.replaceChildren(...[...libres, ...autres].sort().map(x => { if (autres.includes(x)) return reservee(x); const b = bouton(heure(new Date(x)), x === choisie, () => { choisie = x; cle = uuid(); $$('button', HEURES).forEach(o => o.setAttribute('aria-pressed', o === b)); compte('heure'); prepare(); setTimeout(() => va('toi'), calme ? 0 : 130); }); return b; }));
+  const { libres, prises } = parJour.get(jour);
+  HEURES.replaceChildren(...[...libres, ...prises].sort().map(x => { if (prises.includes(x)) return barre(`<s>${heure(new Date(x))}</s>`); const b = bouton(heure(new Date(x)), x === choisie, () => { choisie = x; cle = uuid(); $$('button', HEURES).forEach(o => o.setAttribute('aria-pressed', o === b)); compte('heure'); prepare(); setTimeout(() => va('toi'), calme ? 0 : 130); }); return b; }));
 }
 function montreJours() {
   JOURS.classList.toggle('peu', parJour.size < 5); /* jusqu'à quatre jours, tout tient sans glisser */
-  JOURS.replaceChildren(...[...parJour].map(([k, l]) => { const d = new Date(l[0]), b = bouton(`<small>${dit(d, { weekday: 'long' })}</small><b>${quantieme(d)} ${dit(d, { month: 'short' })}</b>`, k === jour, () => { jour = k; $$('button', JOURS).forEach(o => o.setAttribute('aria-pressed', o === b)); b.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' }); montreHeures(); }); return b; }));
+  JOURS.replaceChildren(...[...parJour].map(([k, { libres, prises }]) => { const d = new Date(libres[0] || prises[0]); if (!libres.length) return barre(`<small>${dit(d, { weekday: 'long' })}</small><s>${quantieme(d)} ${dit(d, { month: 'short' })}</s>`); const b = bouton(`<small>${dit(d, { weekday: 'long' })}</small><b>${quantieme(d)} ${dit(d, { month: 'short' })}</b>`, k === jour, () => { jour = k; $$('button', JOURS).forEach(o => o.setAttribute('aria-pressed', o === b)); b.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' }); montreHeures(); }); return b; }));
   montreHeures();
 }
 function pose(creneaux) {
-  parJour = new Map(); for (const x of creneaux) { const d = new Date(x); if (!jourLa(d)) continue; const k = cleJour(d); if (!parJour.has(k)) parJour.set(k, []); parJour.get(k).push(x); }
-  if (!parJour.has(jour)) jour = [...parJour.keys()][0] || '';
+  /* une heure qui vient de partir se barre elle aussi */
+  barrees = [...new Set([...barrees, ...[...parJour.values()].flatMap(j => j.libres)])].filter(x => !creneaux.includes(x));
+  const jours = new Map(); for (const [liste, ou] of [[creneaux, 'libres'], [barrees, 'prises']]) for (const x of liste) { const d = new Date(x); if (!jourLa(d)) continue; const k = cleJour(d); if (!jours.has(k)) jours.set(k, { libres: [], prises: [] }); jours.get(k)[ou].push(x); }
+  parJour = new Map([...jours].sort(([a], [b]) => a < b ? -1 : 1));
+  if (!(parJour.get(jour) || { libres: [] }).libres.length) jour = ([...parJour].find(([, j]) => j.libres.length) || [''])[0];
   if (jour) { montreJours(); return; }
   /* aucune heure à proposer : la nuit chez elle, ou plus rien de libre */
-  for (const e of [JOURS, HEURES, $('#t-jour'), $('#t-heure'), $('#lieu')]) e.hidden = true; $('#alerte').textContent = creneaux.length ? 'Chez toi, mes heures libres tombent la nuit.' : 'Je n’ai plus d’heure libre dans les sept prochains jours.';
+  for (const e of [JOURS, HEURES, $('#t-jour'), $('#t-heure'), $('#lieu')]) e.hidden = true; $('#alerte').textContent = creneaux.length ? 'Chez toi, mes heures libres tombent la nuit.' : 'Je n’ai plus d’heure libre dans les dix prochains jours.';
 }
 const depart = onglet.lit(SITE + '-appel') || {}, dejaPris = onglet.lit(SITE + '-reserve');
 function autrePage(vers) { location.replace(vers || CALENDLY); }
@@ -283,7 +287,7 @@ async function ouvre() {
   let j = null; const trop = setTimeout(() => { const a = document.createElement('a'); a.href = CALENDLY; a.textContent = 'Ouvre-le ici'; $('#alerte').replaceChildren('Mon agenda met du temps à s’afficher. ', a, '.'); }, 9000);
   try { const r = await fetch(RDV + '?creneaux=1&fuseau=' + encodeURIComponent(fuseau), { credentials: 'omit' }); j = await r.json(); } catch (e) { return; /* pas de réseau : le lien arrive avec le message */ }
   clearTimeout(trop); $('#alerte').textContent = ''; if (!j || !j.ok) { autrePage(); return; }
-  rappels = !!j.rappels; pris = j.pris || []; $('#lieu').textContent = 'À l’' + j.lieu.replace(/'/g, '’') + '. J’ouvre mon agenda une semaine à l’avance.'; pose(j.creneaux);
+  rappels = !!j.rappels; barrees = j.barrees || []; $('#lieu').textContent = 'À l’' + j.lieu.replace(/'/g, '’') + '. J’ouvre mon agenda dix jours à l’avance.'; pose(j.creneaux);
 }
 
 /* ---------- son prénom et son adresse ---------- */

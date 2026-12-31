@@ -67,7 +67,7 @@ const origine = (() => {
   for (const k of ['bio', 'story', 'video', 'mail', 'partage', 'youtube', 'tiktok', 'facebook']) if (c.includes(k)) return k; if (lien.get('mot')) return 'message';
   if (/^(ig|instagram)/.test(s) || /instagram\.com/.test(r)) return 'instagram'; if (/^(fb|facebook)/.test(s) || /facebook\.com/.test(r)) return 'facebook'; if (/\.google\./.test(r)) return 'google'; return !r ? 'direct' : r.startsWith(location.origin) ? 'interne' : 'autre';
 })();
-function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { navigator.sendBeacon ? navigator.sendBeacon(COMPTEUR, t) : fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true }).catch(() => {}); } catch (e) {} }
+function compte(etape) { if (muet || dejaCompte.has(etape)) return; dejaCompte.add(etape); const t = JSON.stringify({ page: PAGE, etape, origine }); try { fetch(COMPTEUR, { method: 'POST', body: t, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} }
 setTimeout(() => { if (!document.hidden) compte('visite'); else document.addEventListener('visibilitychange', () => compte('visite'), { once: true }); }, 1800);
 const F = $('#formulaire'), etat = $('#etat'), bouton = $('button[type=submit]', F); let ratees = 0, garde = '';
 /* la case des cinq mails : le prénom apparaît quand on la coche, et les cinq points s'allument une fois l'adresse valable */

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>MetaLab, calcule ton profil métabolique avec ton vélo</title>
-<meta name="description" content="Calcule ton profil métabolique avec ton vélo, chez toi ou sur ta route. Ce que ton corps brûle, ce qu’il peut tenir, ce qui te freine. Un rapport complet, 24,99 €, sans abonnement.">
+<meta name="description" content="Calcule ton profil métabolique sur ton terrain d’entraînement, avec ton vélo et ton capteur de puissance. Ce que ton corps brûle, ce qu’il peut tenir, ce qui te freine. Un rapport complet, 24,99 €, sans abonnement.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="Calcule ton profil métabolique, avec ton vélo"><meta property="og:description" content="Ce que ton corps brûle, ce qu’il peut tenir, et ce qui te freine. Chez toi, en deux sorties."><meta property="og:type" content="website"><meta property="og:image" content="https://claritylab.be/img/partage.jpg"><meta property="og:url" content="https://claritylab.be/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Calcule ton profil métabolique, avec ton vélo"><meta property="og:description" content="Ce que ton corps brûle, ce qu’il peut tenir, et ce qui te freine. Sur ton terrain d’entraînement, avec ton vélo et ton capteur de puissance."><meta property="og:type" content="website"><meta property="og:image" content="https://claritylab.be/img/partage.jpg"><meta property="og:url" content="https://claritylab.be/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/scene.webp" as="image">
-<link rel="stylesheet" href="css/site.69c87cec58.css">
+<link rel="stylesheet" href="css/site.f67b209026.css">
 </head>
 <body>
 <header class="tete">
@@ -24,13 +24,13 @@
 <main id="v-accueil" data-vue="accueil">
 <section class="recit" id="recit">
   <div class="fixe">
-    <canvas class="toile" id="r-toile" role="img" aria-label="Le cycliste MetaLab. En défilant, on entre dans son corps, puis on le voit faire son test chez lui, et son rapport s’affiche."></canvas>
+    <canvas class="toile" id="r-toile" role="img" aria-label="Le cycliste MetaLab. En défilant, on entre dans son corps, puis il roule et passe devant les cinq efforts du test, deux sprints de 20 secondes, 3, 6 et 12 minutes. À la fin, son rapport s’affiche."></canvas>
     <div class="feuille-r" id="r-feuille" aria-hidden="true"><img src="img/rapport.3418fa8d9a.webp" alt="" width="624" height="7251"></div>
-    <div class="ec heros" data-s="hero" data-d=".42"><h1>Calcule ton profil métabolique dès maintenant, avec ton vélo</h1><p>Ce que ton corps brûle, et ce qui te freine.<br>Chez toi, en deux sorties.</p></div>
+    <div class="ec heros" data-s="hero" data-d=".42"><h1>Calcule ton profil métabolique dès maintenant, avec ton vélo</h1><p>Ce que ton corps brûle,<br>et ce qui te freine.</p></div>
     <div class="ec" data-s="corps" data-d="1.7"><h2>Qu’est-ce qui te freine ?</h2><p>Ton test te le dit, chiffres à l’appui.</p></div>
     <dl class="noms" id="r-noms"><div style="--c:#29A8FF"><dt>VO2max</dt><dd>l’oxygène que<br>tu utilises</dd></div><div style="--c:#FF8C1A"><dt>VLamax</dt><dd>le sucre que<br>tu brûles</dd></div><div style="--c:#FFD700"><dt>Seuil</dt><dd>les watts que<br>tu tiens</dd></div></dl>
-    <div class="ec" data-s="chez" data-d="1.15"><h2>Tu fais le test chez toi</h2><p>Ou sur ta route. Deux sorties de 1 h 10, dont 22 minutes à fond.</p></div>
-    <div class="ec" data-s="rapport" data-d="1.45"><h2>Tu reçois un rapport complet</h2><p>Tes trois chiffres, tes zones,<br>et par quoi commencer.</p></div>
+    <div class="ec" data-s="route" data-d="2.1"><h2>Fais le test sur ton terrain d’entraînement</h2><p>Avec ton vélo et ton capteur de puissance,<br>pour plus de reproductibilité.</p></div>
+    <div class="ec" data-s="rapport" data-d="1.3"><h2>Tu reçois un rapport complet</h2><p>Tes trois chiffres, tes zones,<br>et par quoi commencer.</p></div>
     <button class="suite" type="button" id="r-suite" aria-label="Voir la suite"><span>Défile</span><svg width="22" height="24" viewBox="0 0 14 16" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5M2 9l5 5 5-5"/></svg></button>
   </div>
 </section>
@@ -80,7 +80,7 @@
     <h2>Tes questions</h2>
     <div>
       <details><summary>Je reçois quoi ?</summary><ul><li><b>Ta VO2max.</b> L’oxygène que tu utilises.</li><li><b>Ta VLamax.</b> Le sucre que tu brûles.</li><li><b>Ton seuil, ou FTP.</b> Les watts que tu tiens.</li><li><b>Tes 7 zones.</b> En watts, et en battements avec une ceinture cardiaque.</li><li><b>Ce que tu brûles.</b> Sucre et graisses, selon ton allure.</li><li><b>Par quoi commencer.</b> Ce qui te freine, et la séance qui va avec.</li></ul><p><a href="#exemple">Voir un rapport</a></p></details>
-      <details><summary>C’est dur ?</summary><p>Il y a cinq efforts à fond. Le plus long dure 12 minutes, et entre deux efforts tu roules tranquille. En deux jours, ça passe bien pour presque tout le monde. Si tu as un problème de cœur, un traitement, une douleur dans la poitrine, ou si tu reprends le sport après une longue pause, parles-en d’abord à ton médecin.</p></details>
+      <details><summary>C’est dur ?</summary><p>Il y a cinq efforts à fond, répartis sur deux sorties de 1 h 10. Le plus long dure 12 minutes, et entre deux efforts tu roules tranquille. En deux jours, ça passe bien pour presque tout le monde. Si tu as un problème de cœur, un traitement, une douleur dans la poitrine, ou si tu reprends le sport après une longue pause, parles-en d’abord à ton médecin.</p></details>
       <details><summary>Il me faut quoi ?</summary><p>Un capteur de puissance sur ton vélo, ou un home trainer connecté. Avec une ceinture cardiaque en plus, tu reçois aussi tes zones en battements. Sans elle, le test marche quand même.</p></details>
       <details id="fiable"><summary>C’est fiable ?</summary><p>L’outil a été comparé avec des cyclistes mesurés en laboratoire. L’écart moyen est de 4 % sur la VO2max, avec 120 cyclistes, et de 3 % sur le seuil, avec 105 cyclistes. Pour toi seul, il peut être plus grand, alors chaque chiffre a sa marge. <a href="#preuves">Voir les comparaisons</a></p></details>
       <details><summary>Et si je rate un effort ?</summary><p>Le site te dit lequel. S’il manque le 6 minutes ou un des deux sprints, le calcul marche quand même. Sinon, tu gardes ton crédit, et tu refais la sortie quand tu veux. Pour voir comment ça marche, tu peux <a href="#essai">essayer avec des fichiers d’exemple</a>.</p></details>
@@ -394,6 +394,6 @@
 <p>Les textes, les images et les calculs du site appartiennent à Robin Meuter. Les calculs s’appuient sur des études publiées, citées dans les preuves. Une partie du calcul des muscles vient d’une étude publiée sous licence CC BY 4.0 (Dunst, 2026).</p>
 <div class="rang bloc"><a class="lien" href="#accueil">Retour à l’accueil</a></div>
 </div></main>
-<script src="js/metalab.4283e5613d.js" defer></script>
+<script src="js/metalab.0b06b52770.js" defer></script>
 </body>
 </html>

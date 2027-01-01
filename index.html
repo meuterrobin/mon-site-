@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/scene.webp" as="image">
-<link rel="stylesheet" href="css/site.579cb7610a.css">
+<link rel="stylesheet" href="css/site.69c87cec58.css">
 </head>
 <body>
 <header class="tete">
@@ -25,11 +25,12 @@
 <section class="recit" id="recit">
   <div class="fixe">
     <canvas class="toile" id="r-toile" role="img" aria-label="Le cycliste MetaLab. En défilant, on entre dans son corps, puis on le voit faire son test chez lui, et son rapport s’affiche."></canvas>
-    <div class="feuille-r" id="r-feuille" aria-hidden="true"><img src="img/rapport.webp" alt="" width="624" height="6627"></div>
-    <div class="ec heros" data-s="hero" data-d=".44"><h1>Calcule ton profil métabolique dès maintenant, avec ton vélo</h1><p>Ce que ton corps brûle, et ce qui te freine.<br>Chez toi, en deux sorties.</p></div>
-    <div class="ec" data-s="corps" data-d="1.55"><h2>Qu’est-ce qui te freine ?</h2><p>Ton moteur, ou ce qu’il brûle ?<br>Ton test te le dit.</p></div>
+    <div class="feuille-r" id="r-feuille" aria-hidden="true"><img src="img/rapport.webp" alt="" width="624" height="7251"></div>
+    <div class="ec heros" data-s="hero" data-d=".42"><h1>Calcule ton profil métabolique dès maintenant, avec ton vélo</h1><p>Ce que ton corps brûle, et ce qui te freine.<br>Chez toi, en deux sorties.</p></div>
+    <div class="ec" data-s="corps" data-d="1.7"><h2>Qu’est-ce qui te freine ?</h2><p>Ton test te le dit, chiffres à l’appui.</p></div>
+    <dl class="noms" id="r-noms"><div style="--c:#29A8FF"><dt>VO2max</dt><dd>l’oxygène que<br>tu utilises</dd></div><div style="--c:#FF8C1A"><dt>VLamax</dt><dd>le sucre que<br>tu brûles</dd></div><div style="--c:#FFD700"><dt>Seuil</dt><dd>les watts que<br>tu tiens</dd></div></dl>
     <div class="ec" data-s="chez" data-d="1.15"><h2>Tu fais le test chez toi</h2><p>Ou sur ta route. Deux sorties de 1 h 10, dont 22 minutes à fond.</p></div>
-    <div class="ec" data-s="rapport" data-d="1.45"><h2>Tu reçois un rapport complet</h2><p>Tes zones, ce que tu brûles, et par quoi commencer.</p></div>
+    <div class="ec" data-s="rapport" data-d="1.45"><h2>Tu reçois un rapport complet</h2><p>Tes trois chiffres, tes zones,<br>et par quoi commencer.</p></div>
     <button class="suite" type="button" id="r-suite" aria-label="Voir la suite"><span>Défile</span><svg width="22" height="24" viewBox="0 0 14 16" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5M2 9l5 5 5-5"/></svg></button>
   </div>
 </section>
@@ -39,7 +40,7 @@
     <p class="n">24,99 €</p>
     <p class="une">Une fois, sans abonnement.</p>
     <div class="rang"><a class="btn" href="#commande">Faire le test</a><a class="btn creux" href="#exemple">Voir un rapport</a></div>
-    <p class="petit">Il te faut un capteur de puissance ou un home trainer connecté. En moyenne, l’écart avec un laboratoire est de 4 %.</p>
+    <p class="petit">Il te faut un capteur de puissance ou un home trainer connecté. Sur la VO2max, l’écart moyen avec un laboratoire est de 4 %.</p>
   </div>
 </section>
 <section class="sec quel" id="profil">
@@ -66,7 +67,7 @@
           <p><b>Tu es quelque part dans ce cercle.</b> Le test te met au bon endroit, avec 4 % d’écart en moyenne face au laboratoire.</p>
           <div class="rang"><a class="btn" href="#commande">Faire le test</a><button type="button" class="btn creux" id="q-affine">Resserrer le cercle</button></div>
           <p class="petit">24,99 €, sans abonnement. Deux sorties de 1 h 10, avec un capteur de puissance ou un home trainer connecté. <button type="button" class="lien" id="q-pas">Je n’en ai pas</button></p>
-          <div id="q-mail" data-accord hidden><p>Commence par mes 7 mails. Un par jour, et tu comprends comment marche ton moteur.</p>
+          <div id="q-mail" data-accord hidden><p>Commence par mes 7 mails. Un par jour, et tu comprends ta VO2max, ta VLamax et ton seuil.</p>
             <form class="champ" data-inscr="liste" novalidate><input type="text" name="vide" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache"><input type="email" name="email" autocomplete="email" placeholder="Ton adresse mail" aria-label="Ton adresse mail"><button class="btn">Les recevoir</button></form>
             <p class="petit">Gratuit. Après les 7 mails, tu as de mes nouvelles de temps en temps. Tu arrêtes quand tu veux.</p></div>
         </div>
@@ -78,9 +79,10 @@
   <div class="large faq">
     <h2>Tes questions</h2>
     <div>
+      <details><summary>Je reçois quoi ?</summary><ul><li><b>Ta VO2max.</b> L’oxygène que tu utilises.</li><li><b>Ta VLamax.</b> Le sucre que tu brûles.</li><li><b>Ton seuil, ou FTP.</b> Les watts que tu tiens.</li><li><b>Tes 7 zones.</b> En watts, et en battements avec une ceinture cardiaque.</li><li><b>Ce que tu brûles.</b> Sucre et graisses, selon ton allure.</li><li><b>Par quoi commencer.</b> Ce qui te freine, et la séance qui va avec.</li></ul><p><a href="#exemple">Voir un rapport</a></p></details>
       <details><summary>C’est dur ?</summary><p>Il y a cinq efforts à fond. Le plus long dure 12 minutes, et entre deux efforts tu roules tranquille. En deux jours, ça passe bien pour presque tout le monde. Si tu as un problème de cœur, un traitement, une douleur dans la poitrine, ou si tu reprends le sport après une longue pause, parles-en d’abord à ton médecin.</p></details>
       <details><summary>Il me faut quoi ?</summary><p>Un capteur de puissance sur ton vélo, ou un home trainer connecté. Avec une ceinture cardiaque en plus, tu reçois aussi tes zones en battements. Sans elle, le test marche quand même.</p></details>
-      <details id="fiable"><summary>C’est fiable ?</summary><p>L’outil a été comparé avec des cyclistes mesurés en laboratoire. L’écart moyen est de 4 % sur la taille du moteur, avec 120 cyclistes, et de 3 % sur le seuil, avec 105 cyclistes. Pour toi seul, il peut être plus grand, alors chaque chiffre a sa marge. <a href="#preuves">Voir les comparaisons</a></p></details>
+      <details id="fiable"><summary>C’est fiable ?</summary><p>L’outil a été comparé avec des cyclistes mesurés en laboratoire. L’écart moyen est de 4 % sur la VO2max, avec 120 cyclistes, et de 3 % sur le seuil, avec 105 cyclistes. Pour toi seul, il peut être plus grand, alors chaque chiffre a sa marge. <a href="#preuves">Voir les comparaisons</a></p></details>
       <details><summary>Et si je rate un effort ?</summary><p>Le site te dit lequel. S’il manque le 6 minutes ou un des deux sprints, le calcul marche quand même. Sinon, tu gardes ton crédit, et tu refais la sortie quand tu veux. Pour voir comment ça marche, tu peux <a href="#essai">essayer avec des fichiers d’exemple</a>.</p></details>
       
       <details><summary>Qui a fait ce test ?</summary><p>Robin Meuter, kinésithérapeute, coach et spécialiste du bike fitting depuis cinq ans. Le calcul s’appuie sur les travaux du physiologiste Alois Mader, et sur les mesures publiées depuis. <a href="#comprendre">Comprendre comment ça marche</a></p></details>
@@ -90,7 +92,7 @@
 <section class="sec mails" id="mails">
   <div class="large">
     <h2>Pas encore prêt ?</h2>
-    <p class="chapo">Reçois mes 7 mails. Un par jour, et tu comprends comment marche ton moteur.</p>
+    <p class="chapo">Reçois mes 7 mails. Un par jour, et tu comprends ta VO2max, ta VLamax et ton seuil.</p>
     <div class="inscr">
       <form class="champ" data-inscr="liste" novalidate><input type="text" name="vide" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache"><input type="email" id="mail-liste" name="email" autocomplete="email" placeholder="Ton adresse mail" aria-label="Ton adresse mail"><button class="btn">Les recevoir</button></form>
       <p class="petit">Gratuit. Après les 7 mails, tu as de mes nouvelles de temps en temps. Tu arrêtes quand tu veux.</p>
@@ -218,7 +220,7 @@
     <p id="c-sous">Un crédit, à utiliser quand tu es prêt.</p>
     <p class="alerte" id="c-refus" role="alert" style="margin-top:20px" hidden><b>Ton paiement n’est pas passé.</b> Rien n’a été débité. Réessaie, ou prends un autre moyen de paiement.</p>
     <form class="form bloc" id="c-form" style="margin-top:26px" novalidate>
-      <div class="pan panier"><div class="ticket" id="c-ligne"><span>Le test MetaLab</span><span>24,99 €</span></div>
+      <div class="pan panier"><div class="ticket" id="c-ligne"><span>Le test MetaLab<small>VO2max, VLamax, seuil et zones</small></span><span>24,99 €</span></div>
         
         <div class="ticket" aria-live="polite"><span>Total</span><span id="c-total">24,99 €</span></div></div>
       <label class="f" for="c-nom" id="c-nom-l">Ton prénom<input type="text" id="c-nom" autocomplete="given-name" maxlength="40"></label>
@@ -392,6 +394,6 @@
 <p>Les textes, les images et les calculs du site appartiennent à Robin Meuter. Les calculs s’appuient sur des études publiées, citées dans les preuves. Une partie du calcul des muscles vient d’une étude publiée sous licence CC BY 4.0 (Dunst, 2026).</p>
 <div class="rang bloc"><a class="lien" href="#accueil">Retour à l’accueil</a></div>
 </div></main>
-<script src="js/metalab.a7ce9f10c9.js" defer></script>
+<script src="js/metalab.4283e5613d.js" defer></script>
 </body>
 </html>

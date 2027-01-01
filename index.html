@@ -2,16 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>MetaLab, pourquoi ta FTP ne monte plus</title>
-<meta name="description" content="Un test sur ton vélo, en une seule sortie. Tu sais ce qui te freine, tu reçois tes vraies zones, et combien de watts tu peux gagner. 24,99 €, sans abonnement.">
+<title>MetaLab, calcule ton profil métabolique avec ton vélo</title>
+<meta name="description" content="Calcule ton profil métabolique avec ton vélo, chez toi ou sur ta route. Ce que ton corps brûle, ce qu’il peut tenir, ce qui te freine. Un rapport complet, 24,99 €, sans abonnement.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="MetaLab, pourquoi ta FTP ne monte plus"><meta property="og:description" content="Un test sur ton vélo te dit ce qui te freine, et combien de watts tu peux gagner."><meta property="og:type" content="website"><meta property="og:image" content="https://claritylab.be/img/partage.jpg"><meta property="og:url" content="https://claritylab.be/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Calcule ton profil métabolique, avec ton vélo"><meta property="og:description" content="Ce que ton corps brûle, ce qu’il peut tenir, et ce qui te freine. Chez toi, en une sortie."><meta property="og:type" content="website"><meta property="og:image" content="https://claritylab.be/img/partage.jpg"><meta property="og:url" content="https://claritylab.be/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/scene.webp" as="image">
-<link rel="stylesheet" href="css/site.8861a24681.css">
+<link rel="stylesheet" href="css/site.c2862023e1.css">
 </head>
 <body>
 <header class="tete">
@@ -22,122 +22,108 @@
 </header>
 <!-- ================= ACCUEIL ================= -->
 <main id="v-accueil" data-vue="accueil">
-<section class="film" data-film="court">
-  <div class="colle">
-    <canvas class="toile" role="img" aria-label="Le cycliste MetaLab sur son vélo. Son corps est transparent, on voit ses poumons, son cœur et les muscles de ses jambes."></canvas>
-    <div class="mots">
-      <div class="mot hero" data-s="hero" data-d="0.85">
-        <h1>Pourquoi ta FTP ne monte plus</h1>
-        <div class="pied-h">
-          <p>Un test sur ton vélo te dit ce qui te freine, et combien de watts tu peux gagner.</p>
-          <div class="rang"><a class="btn" href="#commande">Faire le test</a><a class="btn creux" href="#exemple">Voir un résultat</a></div>
-          <p class="petit prix-h">24,99 €, sans abonnement</p>
-          <button class="defile" type="button" data-suite aria-label="Défiler vers le bas"><svg width="18" height="20" viewBox="0 0 14 16" fill="none" stroke="#FFD700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5M2 9l5 5 5-5"/></svg></button>
-        </div>
-      </div>
-      <div class="mot" data-s="duo" data-d="1.1">
-        <h2>Tom et Jules ont la même FTP</h2>
-        <p>274 watts tous les deux, et le même poids. Leur compteur leur donne les mêmes zones.</p>
-      </div>
-      <div class="mot" data-s="route" data-d="1.4">
-        <h2>Sur la route, rien à voir</h2>
-        <p>Après quatre heures à 200 watts, Jules est presque vide. Tom a encore du sucre. Mais au sprint, Jules lui met 300 watts.</p>
-        <p class="fin">La même FTP, et deux moteurs différents.</p>
-      </div>
-      <div class="mot" data-s="moteur" data-d="1.25">
-        <h2>Un moteur, c’est une taille</h2>
-        <p>C’est l’oxygène que ton corps arrive à utiliser. Plus il en utilise, plus tu fais de watts. Jules a un grand moteur. Celui de Tom est plus petit.</p>
-      </div>
-      <div class="mot" data-s="conso" data-d="1.25">
-        <h2>Et c’est ce qu’il consomme</h2>
-        <p>Le moteur de Jules brûle beaucoup de sucre, même quand il roule tranquille. Ça l’aide au sprint, et ça lui coûte cher dans les longues montées.</p>
-      </div>
-      <div class="mot bas" data-s="plan" data-d="1.6">
-        <h2>Le même plan ne leur va pas</h2>
-        <p>Jules doit consommer un peu moins, et il gagne 15 watts. Tom doit agrandir son moteur, et il en gagne 18.</p>
-        <p class="fin">S’ils font les mêmes séances, l’un des deux perd son temps.</p>
-      </div>
-      <div class="mot" data-s="fin" data-d="0.9">
-        <h2>Et toi, <span style="white-space:nowrap">qu’est-ce</span> qui te freine ?</h2>
-        <p>Ta FTP ne peut pas te le dire. Ce test, oui.</p>
-        <div class="rang"><a class="btn" href="#commande">Faire le test</a><a class="btn creux" href="#exemple">Voir un résultat</a></div>
-      </div>
+<section class="entree">
+  <canvas class="toile" id="h-toile" role="img" aria-label="Le cycliste MetaLab. Son corps est transparent, on voit ses poumons, son cœur et les muscles de ses jambes."></canvas>
+  <div class="ent">
+    <h1>Calcule ton profil métabolique dès maintenant, avec ton vélo</h1>
+    <div class="pied-h">
+      <p>Ce que ton corps brûle, ce qu’il peut tenir, et ce qui te freine. Tu roules chez toi ou sur ta route, et tu reçois un rapport complet.</p>
+      <div class="rang"><a class="btn" href="#profil">Calculer mon profil</a><a class="btn creux" href="#exemple">Voir un rapport</a></div>
+      <p class="petit">Une première idée gratuite, en 30 secondes.</p>
     </div>
-    <table class="fiche simple">
-      <thead><tr><th></th><th scope="col">Tom</th><th scope="col">Jules</th><th scope="col">Toi</th></tr></thead>
-      <tbody>
-        <tr data-des="moteur" style="--c:#29A8FF"><th scope="row">Son moteur</th><td data-v="moyen">–</td><td data-v="grand">–</td><td class="q">?</td></tr>
-        <tr data-des="conso" style="--c:#FF8C1A"><th scope="row">Il consomme</th><td data-v="peu">–</td><td data-v="beaucoup">–</td><td class="q">?</td></tr>
-        <tr data-des="duo" style="--c:#FFD700"><th scope="row">Sa FTP</th><td data-v="274 W">–</td><td data-v="274 W">–</td><td class="q">?</td></tr>
-      </tbody>
-    </table>
-    <div class="trace" aria-hidden="true"><i></i></div>
   </div>
 </section>
-<section class="sec" id="recois">
+<section class="sec quel" id="profil">
   <div class="large">
-    <h2>Voilà ce que tu reçois</h2>
-    <p class="chapo">Ici, c’est le résultat de Jules. Le tien s’affiche dès que ton fichier est déposé.</p>
-    <div class="apercu">
-      <article><div class="vis"><ul class="mz" id="a-zones" aria-label="Les zones de Jules"></ul></div><h3>Tes vraies zones</h3><p>En watts et en battements. Tu les recopies dans ton compteur, et tes sorties faciles redeviennent faciles.</p></article>
-      <article><div class="vis" id="a-frein"></div><h3>Ce qui te freine</h3><p>La taille de ton moteur, ou ce qu’il consomme. Et combien de watts tu gagnes si tu le travailles.</p></article>
-      <article><div class="vis"><canvas id="a-carte" role="img" aria-label="Une carte. Tom a un moteur moyen qui consomme peu, Jules un grand moteur qui consomme beaucoup. Ta place est à trouver."></canvas></div><h3>Ta place parmi les autres</h3><p>Du débutant au pro, et du diesel au sprinteur. Tu vois tout de suite quel cycliste tu es.</p></article>
+    <div class="q-tete"><h2>Quel cycliste es-tu ?</h2>
+    <p class="chapo">Trois questions, et tu as une première idée. C’est gratuit.</p></div>
+    <div class="q" id="q-bloc">
+      <canvas id="q-carte" role="img"></canvas>
+      <div class="q-zone">
+        <div id="q-quiz">
+          <fieldset data-q="heures"><legend>Tu roules combien par semaine ?</legend><button type="button" data-v="0">moins de 3 h</button><button type="button" data-v="1">3 à 6 h</button><button type="button" data-v="2">plus de 6 h</button></fieldset>
+          <fieldset data-q="sprint" hidden><legend>Au sprint entre amis, tu finis où ?</legend><button type="button" data-v="0">derrière</button><button type="button" data-v="1">au milieu</button><button type="button" data-v="2">devant</button></fieldset>
+          <fieldset data-q="long" hidden><legend>Et après trois heures de vélo ?</legend><button type="button" data-v="0">je tiens</button><button type="button" data-v="1">je baisse</button><button type="button" data-v="2">je suis vide</button></fieldset>
+          <div class="q-pied"><p class="q-n" id="q-n" aria-live="polite"></p><button type="button" class="lien" id="q-direct">Je connais mes chiffres</button></div>
+        </div>
+        <div id="q-rep" aria-live="polite" hidden><p class="q-nom" id="q-nom"></p><p id="q-dit"></p></div>
+        <div id="q-watts" hidden>
+          <div class="reg"><label for="q-kg">Ton poids <output></output></label><input type="range" id="q-kg" min="45" max="110" step="1" value="75"></div>
+          <div class="reg"><label for="q-ftp">Ta FTP <output></output></label><input type="range" id="q-ftp" min="90" max="420" step="5" value="220"></div>
+          <div class="reg"><label for="q-p5">Ton record sur 5 minutes <output></output></label><input type="range" id="q-p5" min="110" max="530" step="5" value="270"></div>
+          <div class="seg" id="q-sexe" role="group" aria-label="Les niveaux"><button type="button" data-v="h" aria-pressed="true">Homme</button><button type="button" data-v="f" aria-pressed="false">Femme</button></div>
+        </div>
+        <div class="q-fin" id="q-fin" hidden>
+          <p><b>Tu es quelque part dans ce cercle.</b> Le test te met au bon endroit, avec 4 % d’écart en moyenne face au laboratoire.</p>
+          <div class="rang"><a class="btn" href="#commande">Faire le test</a><button type="button" class="btn creux" id="q-affine">Resserrer le cercle</button></div>
+          <p class="petit">24,99 €, sans abonnement. Une sortie de 1 h 40, avec un capteur de puissance ou un home trainer connecté. <button type="button" class="lien" id="q-pas">Je n’en ai pas</button></p>
+          <div id="q-mail" data-accord hidden><p>Commence par mes 7 mails. Un par jour, et tu comprends comment marche ton moteur.</p>
+            <form class="champ" data-inscr="liste" novalidate><input type="text" name="vide" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache"><input type="email" name="email" autocomplete="email" placeholder="Ton adresse mail" aria-label="Ton adresse mail"><button class="btn">Les recevoir</button></form>
+            <p class="petit">Gratuit. Après les 7 mails, tu as de mes nouvelles de temps en temps. Tu arrêtes quand tu veux.</p></div>
+        </div>
+      </div>
     </div>
-    <div class="rang centre"><a class="btn" href="#exemple">Voir tout le résultat de Jules</a></div>
+  </div>
+</section>
+<section class="sec chez" id="test">
+  <div class="large">
+    <div class="ch-t"><h2>Tu fais le test <span id="m-ou">chez toi</span></h2>
+    <div class="seg" id="m-choix" role="group" aria-label="L’endroit"><button type="button" data-v="maison" aria-pressed="true">Chez toi</button><button type="button" data-v="route" aria-pressed="false">Sur ta route</button></div></div>
+    <canvas id="m-toile" role="img" aria-label="Le cycliste MetaLab pédale chez lui, sur un home trainer."></canvas>
+    <ol class="pas3"><li>Tu roules 1 h 40, dont 16 min à fond</li><li>Tu déposes ton fichier</li><li>Ton rapport s’affiche</li></ol>
+    <p class="ch-m">Sans masque ni prise de sang. Il te faut un capteur de puissance ou un home trainer connecté. <a href="#mails">Tu n’en as pas ?</a></p>
+    <div class="rang ch-b"><a class="btn" href="#commande">Faire le test</a><span>24,99 €, sans abonnement</span></div>
+  </div>
+</section>
+<section class="sec rapport" id="rapport">
+  <div class="large">
+    <h2>Un rapport complet sur toi</h2>
+    <p class="chapo">Les questions qu’on se pose tous sur le vélo, et tes chiffres pour y répondre. En voici un exemple.</p>
+    <div class="feuille">
+      <article class="fr"><h3>Qu’est-ce qui me freine ?</h3><div id="a-frein"></div></article>
+      <article class="zo"><h3>À combien je dois rouler ?</h3><div class="zb" id="a-zones" role="img" aria-label="Les sept zones, de la récup au sprint, avec leurs watts"></div></article>
+      <article><h3>Qu’est-ce que je brûle ?</h3><canvas id="a-brule" role="img" aria-label="Plus tu roules fort, plus tu brûles de sucre et moins tu brûles de graisses."></canvas></article>
+      <article><h3>Combien de temps je tiens ?</h3><ol class="tn" id="a-tenue"></ol></article>
+      <article><h3>Où je me situe ?</h3><canvas id="a-carte" role="img" aria-label="La place du cycliste sur la carte, du débutant au pro et du diesel au sprinteur."></canvas></article>
+      <article><h3>Par quoi je commence ?</h3><div class="sb" id="a-debut"></div></article>
+    </div>
+    <div class="rang"><a class="btn creux" href="#exemple">Ouvrir l’exemple en entier</a></div>
   </div>
 </section>
 <section class="sec prix" id="prix">
   <div class="large deux">
     <div>
-      <h2>Un bilan complet, pas juste une FTP</h2>
+      <h2>Ton rapport complet</h2>
       <p class="n">24,99 €</p>
       <p class="une">Une fois, sans abonnement.</p>
+      <ul class="oui"><li><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg><span>Ce qui te freine, et les watts que tu peux gagner</span></li><li><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg><span>Tes 7 zones, en watts et en battements</span></li><li><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg><span>Ce que tu brûles, et ce que tu peux tenir</span></li><li><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg><span>Ta VO2max, ta VLamax et ton seuil, avec leur marge</span></li></ul>
       <div class="rang"><a class="btn" href="#commande">Faire le test</a></div>
-      <p class="petit">Tu reçois un crédit, et tu l’utilises quand tu es prêt. Si ton fichier ne permet pas de calculer, tu gardes ton crédit.</p>
+      <p class="petit">Si ton fichier ne permet pas de calculer, tu gardes ton crédit. <a href="#essai">Essaie d’abord avec un fichier d’exemple</a></p>
     </div>
-    <div>
-      <table class="coupe">
-        <thead><tr><td></td><th scope="col">Un test FTP</th><th scope="col">Le test MetaLab</th><th scope="col">Version approfondie</th></tr></thead>
-        <tbody>
-<tr><th scope="row">Ta FTP</th><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Des zones à ta mesure</th><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Tes zones en battements</th><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Ce qui te freine</th><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Les watts que tu peux gagner</th><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Ta place parmi les autres</th><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Tes séances, réglées sur tes watts</th><td><i aria-label="Non" role="img"></i></td><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Ton plan d’entraînement avec Claude</th><td><i aria-label="Non" role="img"></i></td><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Ta course, côte par côte</th><td><i aria-label="Non" role="img"></i></td><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-<tr><th scope="row">Tout le détail du calcul</th><td><i aria-label="Non" role="img"></i></td><td><i aria-label="Non" role="img"></i></td><td><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg></td></tr>
-        <tr class="p"><th scope="row">Prix</th><td>gratuit</td><td>24,99 €</td><td>39,99 €</td></tr>
-        </tbody>
-      </table>
-      <p class="petit" style="margin-top:14px">La version approfondie, c’est 15 € de plus. Tu la prends avec le test, ou plus tard. Tu la paies une fois, et elle reste ouverte pour tous tes prochains tests.</p>
-    </div>
-  </div>
-</section>
-<section class="film route" id="test">
-  <div class="colle">
-    <canvas id="route-toile" role="img" aria-label="Le cycliste MetaLab roule le long de quatre blocs orange, un par effort."></canvas>
-    <div class="mots">
-      <div class="mot" data-e="0"><h2>Une seule sortie, 1 h 40</h2><p>Sur ta route ou ton home trainer, avec un capteur de puissance. Pas de masque, pas de prise de sang.</p></div>
-      <div class="mot" data-e="1"><h2>Deux sprints de 20 secondes</h2><p>Assis, à fond. Ils montrent ce que ton moteur consomme.</p></div>
-      <div class="mot" data-e="2"><h2>Puis 3 minutes à fond</h2><p>Elles montrent la taille de ton moteur.</p></div>
-      <div class="mot" data-e="3"><h2>Et 12 minutes</h2><p>Après une demi-heure tranquille. Elles montrent ce que tu sais tenir.</p></div>
-      <div class="mot derniere" data-e="4"><h2>Tu déposes ton fichier</h2><p>Le site retrouve tes quatre efforts tout seul. Tu vérifies, et ton résultat s’affiche. Essaie avec le fichier de Jules.</p><div class="rang"><a class="btn" href="#essai">Essayer gratuitement</a></div></div>
+    <div class="plus15">
+      <h3>Pour aller plus loin, 15 € de plus</h3>
+      <ul class="oui"><li><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg><span>Toutes tes séances, réglées sur tes watts</span></li><li><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg><span>Ton plan d’entraînement, construit avec Claude</span></li><li><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg><span>Ta course, côte par côte</span></li><li><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oui"><path d="M2 8l5.5 5.5L18 2"/></svg><span>Ton cœur, ton endurance et tout le détail du calcul</span></li></ul>
     </div>
   </div>
 </section>
 <section class="sec fiable" id="fiable">
   <div class="large deux">
     <div><h2>C’est fiable ?</h2>
-      <p class="chapo">On a pris des études où des cyclistes ont été mesurés en laboratoire, et on a passé leurs watts dans l’outil.</p></div>
-    <div><dl><div><dt>4 %</dt><dd>d’écart moyen avec le laboratoire sur la taille du moteur. C’était sur 120 cyclistes.</dd></div><div><dt>3 %</dt><dd>d’écart moyen sur le seuil. C’était sur 105 cyclistes.</dd></div></dl>
-      <p>Pour une personne seule, l’écart peut être plus grand. C’est pour ça que chaque chiffre est donné avec sa marge.</p>
-      <div class="rang" style="margin-top:14px;gap:4px 24px"><a class="lien" href="#preuves">Voir les comparaisons</a><a class="lien" href="#comprendre">Comprendre comment ça marche</a></div></div>
+      <p class="chapo">On a comparé l’outil avec des cyclistes mesurés en laboratoire.</p>
+      <dl><div><dt>4 %</dt><dd>d’écart moyen sur la taille du moteur, avec 120 cyclistes.</dd></div><div><dt>3 %</dt><dd>d’écart moyen sur le seuil, avec 105 cyclistes.</dd></div></dl>
+      <p>Pour toi seul, l’écart peut être plus grand. Chaque chiffre a donc sa marge. <a href="#preuves">Voir les comparaisons</a></p></div>
+    <div class="qui"><img src="img/robin-metalab.webp" alt="Le cycliste MetaLab, vu de trois quarts" width="900" height="700" loading="lazy"><p><b>Je suis Robin.</b> Kinésithérapeute, coach et spécialiste du bike fitting depuis cinq ans. Le test s’appuie sur les travaux du physiologiste Alois Mader, et sur les mesures publiées depuis.</p></div>
   </div>
 </section>
-<section class="sec" style="padding-top:0" id="questions">
+<section class="sec duo" id="pourquoi">
+  <div class="large deux">
+    <canvas id="d-toile" role="img" aria-label="Tom et Jules, la même FTP de 274 watts. Après quatre heures à 200 watts, il reste 23 % de sucre à Tom, et 6 % à Jules. Au sprint, Tom fait 585 watts et Jules 900."></canvas>
+    <div><h2>Ta FTP ne dit pas tout</h2>
+    <p>Ces deux-là ont la même. Après quatre heures, Jules n’a presque plus de sucre. Au sprint, c’est lui qui gagne.</p>
+    <p class="fin">Si tu suis le plan de l’autre, tu perds ton temps.</p></div>
+  </div>
+</section>
+<section class="sec" id="questions">
   <div class="large faq">
     <h2>Tes questions</h2>
     <div>
@@ -147,28 +133,6 @@
       <details><summary>Je dois avoir un abonnement à Claude ?</summary><p>Non, un compte Claude gratuit suffit pour construire ton plan. Claude est un assistant d’intelligence artificielle. Tu lui donnes accès à ton test, et il s’en sert pour te répondre.</p></details>
       <details><summary>Et si je rate un effort ?</summary><p>Le site te dit lequel. Tu gardes ton crédit, et tu refais la sortie quand tu veux.</p></details>
       <details><summary>Je le refais quand ?</summary><p>Toutes les six à huit semaines, sur la même route et avec le même capteur. Tu vois si tes watts ont vraiment bougé.</p></details>
-    </div>
-  </div>
-</section>
-<section class="sec moi">
-  <div class="large deux">
-    <img src="img/robin-metalab.webp" alt="Le cycliste MetaLab, vu de trois quarts" width="900" height="700" loading="lazy">
-    <div>
-      <h2>Je suis Robin</h2>
-      <p class="chapo">Kinésithérapeute, coach et spécialiste du bike fitting depuis cinq ans.</p>
-      <p style="margin-top:16px">Le test s’appuie sur les travaux du physiologiste allemand Alois Mader, et sur les mesures publiées depuis. J’en ai fait un outil simple, que tu utilises sur ta route, sans rendez-vous.</p>
-    </div>
-  </div>
-</section>
-<section class="sec" id="guides">
-  <div class="large">
-    <h2>Mes guides</h2>
-    <p class="chapo">Pour avancer pendant que tu prépares ton test.</p>
-    <div class="guides">
-      <a href="https://payhip.com/b/4cm89" target="_blank" rel="noopener"><img src="img/g-cales.webp" alt="Le pied du cycliste sur la pédale" width="640" height="480" loading="lazy"><b>Règle tes cales</b><span>Étape par étape, avec ce que tu as chez toi.</span><em>Gratuit</em></a>
-      <a href="https://payhip.com/b/wu1aU" target="_blank" rel="noopener"><img src="img/g-vo2.webp" alt="Le cœur et les poumons du cycliste" width="640" height="480" loading="lazy"><b>Les 3 meilleures séances pour ta VO2 max</b><span>Avec tes watts, selon ta FTP.</span><em>Gratuit</em></a>
-      <a href="https://payhip.com/b/zDKVw" target="_blank" rel="noopener"><img src="img/g-reglage.webp" alt="Le cycliste de profil sur son vélo" width="640" height="480" loading="lazy"><b>Le guide ultime du réglage vélo</b><span>Des pieds aux mains, en 10 étapes.</span><em>14,99 €, puis 25 € après le 4 janvier</em></a>
-      <div class="g"><img src="img/g-renfort.webp" alt="Le cycliste fait une fente à côté de son vélo" width="640" height="480" loading="lazy"><b>Le guide du renforcement sans matériel</b><span>8 exercices, 3 niveaux, 8 semaines.</span><em>Bientôt</em></div>
     </div>
   </div>
 </section>
@@ -192,10 +156,22 @@
     </ol></details>
   </div>
 </section>
+<section class="sec" id="guides">
+  <div class="large">
+    <h2>Mes guides</h2>
+    <p class="chapo">Pour avancer pendant que tu prépares ton test.</p>
+    <div class="guides">
+      <a href="https://payhip.com/b/4cm89" target="_blank" rel="noopener"><img src="img/g-cales.webp" alt="Le pied du cycliste sur la pédale" width="640" height="480" loading="lazy"><b>Règle tes cales</b><span>Étape par étape, avec ce que tu as chez toi.</span><em>Gratuit</em></a>
+      <a href="https://payhip.com/b/wu1aU" target="_blank" rel="noopener"><img src="img/g-vo2.webp" alt="Le cœur et les poumons du cycliste" width="640" height="480" loading="lazy"><b>Les 3 meilleures séances pour ta VO2 max</b><span>Avec tes watts, selon ta FTP.</span><em>Gratuit</em></a>
+      <a href="https://payhip.com/b/zDKVw" target="_blank" rel="noopener"><img src="img/g-reglage.webp" alt="Le cycliste de profil sur son vélo" width="640" height="480" loading="lazy"><b>Le guide ultime du réglage vélo</b><span>Des pieds aux mains, en 10 étapes.</span><em>14,99 €, puis 25 € après le 4 janvier</em></a>
+      <div class="g"><img src="img/g-renfort.webp" alt="Le cycliste fait une fente à côté de son vélo" width="640" height="480" loading="lazy"><b>Le guide du renforcement sans matériel</b><span>8 exercices, 3 niveaux, 8 semaines.</span><em>Bientôt</em></div>
+    </div>
+  </div>
+</section>
 <section class="cloture">
   <div class="large">
-    <h2>Et toi, <span style="white-space:nowrap">qu’est-ce</span> qui te freine ?</h2>
-    <div class="rang"><a class="btn" href="#commande">Faire le test</a><a class="btn creux" href="#essai">Essayer avec Jules</a></div>
+    <h2>Et toi, quel cycliste es-tu ?</h2>
+    <div class="rang"><a class="btn" href="#commande">Faire le test</a><a class="btn creux" href="#profil">Calculer mon profil</a></div>
   </div>
   <div class="geant" aria-hidden="true">METALAB</div><div class="reflet" aria-hidden="true"><span>METALAB</span></div>
   <footer class="pied"><a href="https://www.instagram.com/metalab_cycling" target="_blank" rel="noopener">Instagram</a><a href="#espace">Mon espace</a><a href="#guides">Guides</a><a href="#comprendre">Comprendre</a><a href="#preuves">Les preuves</a><a href="#mentions">Mentions légales et conditions</a></footer>
@@ -505,6 +481,6 @@
 <p>Les textes, les images et les calculs du site appartiennent à Robin Meuter. Les calculs s’appuient sur des études publiées, citées dans les preuves. Une partie du calcul des muscles vient d’une étude publiée sous licence CC BY 4.0 (Dunst, 2026).</p>
 <div class="rang bloc"><a class="lien" href="#accueil">Retour à l’accueil</a></div>
 </div></main>
-<script src="js/metalab.b698499b2f.js" defer></script>
+<script src="js/metalab.5b67d5ebf9.js" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/scene.webp" as="image">
-<link rel="stylesheet" href="css/site.f67b209026.css">
+<link rel="stylesheet" href="css/site.cf28c48dd4.css">
 </head>
 <body>
 <header class="tete">
@@ -24,12 +24,12 @@
 <main id="v-accueil" data-vue="accueil">
 <section class="recit" id="recit">
   <div class="fixe">
-    <canvas class="toile" id="r-toile" role="img" aria-label="Le cycliste MetaLab. En défilant, on entre dans son corps, puis il roule et passe devant les cinq efforts du test, deux sprints de 20 secondes, 3, 6 et 12 minutes. À la fin, son rapport s’affiche."></canvas>
-    <div class="feuille-r" id="r-feuille" aria-hidden="true"><img src="img/rapport.3418fa8d9a.webp" alt="" width="624" height="7251"></div>
+    <canvas class="toile" id="r-toile" role="img" aria-label="Le cycliste MetaLab. En défilant, on entre dans son corps, puis il roule devant les trois efforts du test, un sprint de 20 secondes, 3 minutes, puis 8 minutes. À la fin, son rapport s’affiche."></canvas>
+    <div class="feuille-r" id="r-feuille" aria-hidden="true"><img src="img/rapport.0bbae5fd2e.webp" alt="" width="624" height="7230"></div>
     <div class="ec heros" data-s="hero" data-d=".42"><h1>Calcule ton profil métabolique dès maintenant, avec ton vélo</h1><p>Ce que ton corps brûle,<br>et ce qui te freine.</p></div>
     <div class="ec" data-s="corps" data-d="1.7"><h2>Qu’est-ce qui te freine ?</h2><p>Ton test te le dit, chiffres à l’appui.</p></div>
     <dl class="noms" id="r-noms"><div style="--c:#29A8FF"><dt>VO2max</dt><dd>l’oxygène que<br>tu utilises</dd></div><div style="--c:#FF8C1A"><dt>VLamax</dt><dd>le sucre que<br>tu brûles</dd></div><div style="--c:#FFD700"><dt>Seuil</dt><dd>les watts que<br>tu tiens</dd></div></dl>
-    <div class="ec" data-s="route" data-d="2.1"><h2>Fais le test sur ton terrain d’entraînement</h2><p>Avec ton vélo et ton capteur de puissance,<br>pour plus de reproductibilité.</p></div>
+    <div class="ec" data-s="route" data-d="1.5"><h2>Fais le test sur ton terrain d’entraînement</h2><p>Trois efforts, dans une sortie d’une heure.<br>Avec ton vélo et ton capteur de puissance,<br>pour plus de reproductibilité.</p></div>
     <div class="ec" data-s="rapport" data-d="1.3"><h2>Tu reçois un rapport complet</h2><p>Tes trois chiffres, tes zones,<br>et par quoi commencer.</p></div>
     <button class="suite" type="button" id="r-suite" aria-label="Voir la suite"><span>Défile</span><svg width="22" height="24" viewBox="0 0 14 16" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5M2 9l5 5 5-5"/></svg></button>
   </div>
@@ -66,7 +66,7 @@
         <div class="q-fin" id="q-fin" hidden>
           <p><b>Tu es quelque part dans ce cercle.</b> Le test te met au bon endroit, avec 4 % d’écart en moyenne face au laboratoire.</p>
           <div class="rang"><a class="btn" href="#commande">Faire le test</a><button type="button" class="btn creux" id="q-affine">Resserrer le cercle</button></div>
-          <p class="petit">24,99 €, sans abonnement. Deux sorties de 1 h 10, avec un capteur de puissance ou un home trainer connecté. <button type="button" class="lien" id="q-pas">Je n’en ai pas</button></p>
+          <p class="petit">24,99 €, sans abonnement. Une seule sortie d’une heure, avec un capteur de puissance ou un home trainer connecté. <button type="button" class="lien" id="q-pas">Je n’en ai pas</button></p>
           <div id="q-mail" data-accord hidden><p>Commence par mes 7 mails. Un par jour, et tu comprends ta VO2max, ta VLamax et ton seuil.</p>
             <form class="champ" data-inscr="liste" novalidate><input type="text" name="vide" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache"><input type="email" name="email" autocomplete="email" placeholder="Ton adresse mail" aria-label="Ton adresse mail"><button class="btn">Les recevoir</button></form>
             <p class="petit">Gratuit. Après les 7 mails, tu as de mes nouvelles de temps en temps. Tu arrêtes quand tu veux.</p></div>
@@ -80,10 +80,10 @@
     <h2>Tes questions</h2>
     <div>
       <details><summary>Je reçois quoi ?</summary><ul><li><b>Ta VO2max.</b> L’oxygène que tu utilises.</li><li><b>Ta VLamax.</b> Le sucre que tu brûles.</li><li><b>Ton seuil, ou FTP.</b> Les watts que tu tiens.</li><li><b>Tes 7 zones.</b> En watts, et en battements avec une ceinture cardiaque.</li><li><b>Ce que tu brûles.</b> Sucre et graisses, selon ton allure.</li><li><b>Par quoi commencer.</b> Ce qui te freine, et la séance qui va avec.</li></ul><p><a href="#exemple">Voir un rapport</a></p></details>
-      <details><summary>C’est dur ?</summary><p>Il y a cinq efforts à fond, répartis sur deux sorties de 1 h 10. Le plus long dure 12 minutes, et entre deux efforts tu roules tranquille. En deux jours, ça passe bien pour presque tout le monde. Si tu as un problème de cœur, un traitement, une douleur dans la poitrine, ou si tu reprends le sport après une longue pause, parles-en d’abord à ton médecin.</p></details>
+      <details><summary>C’est dur ?</summary><p>Il y a trois efforts à fond dans une sortie d’une heure. Un sprint de 20 secondes, puis 3 minutes, puis 8 minutes. Entre deux efforts, tu roules tranquille. Si tu as un problème de cœur, un traitement, une douleur dans la poitrine, ou si tu reprends le sport après une longue pause, parles-en d’abord à ton médecin.</p></details>
       <details><summary>Il me faut quoi ?</summary><p>Un capteur de puissance sur ton vélo, ou un home trainer connecté. Avec une ceinture cardiaque en plus, tu reçois aussi tes zones en battements. Sans elle, le test marche quand même.</p></details>
       <details id="fiable"><summary>C’est fiable ?</summary><p>L’outil a été comparé avec des cyclistes mesurés en laboratoire. L’écart moyen est de 4 % sur la VO2max, avec 120 cyclistes, et de 3 % sur le seuil, avec 105 cyclistes. Pour toi seul, il peut être plus grand, alors chaque chiffre a sa marge. <a href="#preuves">Voir les comparaisons</a></p></details>
-      <details><summary>Et si je rate un effort ?</summary><p>Le site te dit lequel. S’il manque le 6 minutes ou un des deux sprints, le calcul marche quand même. Sinon, tu gardes ton crédit, et tu refais la sortie quand tu veux. Pour voir comment ça marche, tu peux <a href="#essai">essayer avec des fichiers d’exemple</a>.</p></details>
+      <details><summary>Et si je rate un effort ?</summary><p>Le site te dit lequel. Tu gardes ton crédit, et tu refais la sortie quand tu veux. Pour voir comment ça marche, tu peux <a href="#essai">essayer avec un fichier d’exemple</a>.</p></details>
       
       <details><summary>Qui a fait ce test ?</summary><p>Robin Meuter, kinésithérapeute, coach et spécialiste du bike fitting depuis cinq ans. Le calcul s’appuie sur les travaux du physiologiste Alois Mader, et sur les mesures publiées depuis. <a href="#comprendre">Comprendre comment ça marche</a></p></details>
     </div>
@@ -195,12 +195,12 @@
 <!-- ================= ESSAI ================= -->
 <main class="vue" id="v-essai" data-vue="essai" hidden>
   <div class="etroit">
-    <h1>Essaie avec les fichiers de Jules</h1>
-    <p>Il a fait son test en deux jours. Voilà ses deux sorties, telles que son compteur les a enregistrées. Dépose-les, et regarde ce que le site y trouve.</p>
+    <h1>Essaie avec le fichier de Jules</h1>
+    <p>Il vient de faire son test. Voilà sa sortie, telle que son compteur l’a enregistrée. Dépose-la, et regarde ce que le site y trouve.</p>
     <div class="depot bloc" id="e-depot" style="margin-top:28px">
-      <ul class="fich"><li><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="#29A8FF" stroke-width="2" aria-hidden="true"><path d="M3 2h13l7 7v19H3z"/><path d="M7 21l4-6 4 4 4-7"/></svg><span>jules-jour-1.fit<small>Mardi 8 décembre, 1 h 08</small></span></li><li><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="#29A8FF" stroke-width="2" aria-hidden="true"><path d="M3 2h13l7 7v19H3z"/><path d="M7 21l4-6 4 4 4-7"/></svg><span>jules-jour-2.fit<small>Jeudi 10 décembre, 1 h 09</small></span></li></ul>
-      <button class="btn" type="button" id="e-go">Déposer les deux fichiers</button>
-      <p class="petit">Jules est inventé. La lecture des fichiers et le calcul, eux, sont les vrais.</p>
+      <ul class="fich"><li><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="#29A8FF" stroke-width="2" aria-hidden="true"><path d="M3 2h13l7 7v19H3z"/><path d="M7 21l4-6 4 4 4-7"/></svg><span>test-de-jules.fit<small>Jeudi 10 décembre, 1 h 01</small></span></li></ul>
+      <button class="btn" type="button" id="e-go">Déposer le fichier</button>
+      <p class="petit">Jules est inventé. La lecture du fichier et le calcul, eux, sont les vrais.</p>
     </div>
     <div id="e-suite" hidden>
       <h2 class="bloc">Vérifie ses efforts</h2>
@@ -226,7 +226,7 @@
       <label class="f" for="c-nom" id="c-nom-l">Ton prénom<input type="text" id="c-nom" autocomplete="given-name" maxlength="40"></label>
       <label class="f" for="c-mail" id="c-mail-l">Ton adresse mail<input type="email" id="c-mail" autocomplete="email" maxlength="200"></label>
       <p class="petit" id="c-aide">Pas de mot de passe à inventer. Tu reçois un code par mail pour te connecter.</p>
-      <label class="coche" for="c-sante" id="c-sante-l"><input type="checkbox" id="c-sante"><span>Je sais que le test demande cinq efforts à fond. Si j’ai un doute sur ma santé, je vois d’abord mon médecin.</span></label>
+      <label class="coche" for="c-sante" id="c-sante-l"><input type="checkbox" id="c-sante"><span>Je sais que le test demande trois efforts à fond. Si j’ai un doute sur ma santé, je vois d’abord mon médecin.</span></label>
       <label class="coche" for="c-cgv"><input type="checkbox" id="c-cgv"><span>J’accepte les <a href="#mentions" target="_blank" rel="noopener">conditions de vente</a>.</span></label>
       <p class="rate" id="c-err" role="alert" hidden></p>
       <button class="btn" id="c-payer">Payer 24,99 €</button>
@@ -280,23 +280,12 @@
 <main class="vue" id="v-protocole" data-vue="protocole" hidden>
   <div class="etroit">
     <h1>Ton test</h1>
-    <p>Cinq efforts à fond, toujours dans le même ordre. Tu le fais en deux jours, ou en un seul.</p>
-    <p class="alerte" style="margin-top:22px"><b>Cinq efforts à fond.</b> Si tu as un problème de cœur, un traitement, une douleur dans la poitrine, ou si tu reprends le sport, vois d’abord ton médecin. Arrête tout si tu as mal à la poitrine, un malaise ou un vertige.</p>
-    <div class="seg fmt" id="p-choix" role="group" aria-label="La version du test"><button type="button" data-v="2" aria-pressed="true">En deux jours</button><button type="button" data-v="1" aria-pressed="false">En un jour</button></div>
-    <div data-fmt="2">
-      <p class="fmt-d"><b>Pour presque tout le monde.</b> Deux sorties de 1 h 10, avec un jour de repos entre les deux. Pas plus de 48 heures.</p>
-      <div class="bloc seance"><h2>Jour 1</h2><canvas role="img" aria-label="Jour 1. Deux sprints de 20 secondes, puis 12 minutes, séparés par des parties faciles"></canvas>
-      <ol><li><b>15 min</b><span>Échauffement, de plus en plus vite</span></li><li><b>3 × 10 s</b><span>Accélérations, une par minute</span></li><li><b>2 min</b><span>Très facile</span></li><li class="fort"><b>20 s à fond</b><span>Assis, départ presque arrêté</span></li><li><b>10 min</b><span>Très facile</span></li><li class="fort"><b>20 s à fond</b><span>Le même sprint</span></li><li><b>15 min</b><span>Facile</span></li><li class="fort"><b>12 min à fond</b><span>Pars un peu en dedans, finis vide</span></li><li><b>10 min</b><span>Retour au calme</span></li></ol></div>
-      <div class="bloc seance"><h2>Jour 2</h2><canvas role="img" aria-label="Jour 2. 6 minutes, puis 3 minutes, séparées par 30 minutes faciles"></canvas>
-      <ol><li><b>15 min</b><span>Échauffement, de plus en plus vite</span></li><li><b>3 × 10 s</b><span>Accélérations, une par minute</span></li><li><b>2 min</b><span>Très facile</span></li><li class="fort"><b>6 min à fond</b><span>La même force du début à la fin</span></li><li><b>30 min</b><span>Deux minutes presque sans appuyer, puis facile. Mange et bois</span></li><li class="fort"><b>3 min à fond</b><span>La même force du début à la fin</span></li><li><b>10 min</b><span>Retour au calme</span></li></ol></div>
-    </div>
-    <div data-fmt="1" hidden>
-      <p class="fmt-d"><b>Pour ceux qui roulent beaucoup.</b> Une sortie de 2 h 15. Cinq efforts à fond le même jour, c’est dur. Si tu hésites, prends la version en deux jours.</p>
-      <div class="bloc seance"><canvas role="img" aria-label="Deux sprints de 20 secondes, puis 12 minutes, 6 minutes et 3 minutes, séparés par des parties faciles"></canvas>
-      <ol><li><b>15 min</b><span>Échauffement, de plus en plus vite</span></li><li><b>3 × 10 s</b><span>Accélérations, une par minute</span></li><li><b>2 min</b><span>Très facile</span></li><li class="fort"><b>20 s à fond</b><span>Assis, départ presque arrêté</span></li><li><b>10 min</b><span>Très facile</span></li><li class="fort"><b>20 s à fond</b><span>Le même sprint</span></li><li><b>15 min</b><span>Facile</span></li><li class="fort"><b>12 min à fond</b><span>Pars un peu en dedans, finis vide</span></li><li><b>30 min</b><span>Deux minutes presque sans appuyer, puis facile. Mange et bois</span></li><li class="fort"><b>6 min à fond</b><span>La même force du début à la fin</span></li><li><b>30 min</b><span>Facile. Mange et bois encore</span></li><li class="fort"><b>3 min à fond</b><span>La même force du début à la fin</span></li><li><b>10 min</b><span>Retour au calme</span></li></ol></div>
-    </div>
+    <p>Trois efforts à fond, dans une sortie d’une heure. Enregistre toute la sortie, échauffement compris.</p>
+    <p class="alerte" style="margin-top:22px"><b>Ces efforts sont à fond.</b> Si tu as un problème de cœur, un traitement, une douleur dans la poitrine, ou si tu reprends le sport, vois d’abord ton médecin. Arrête tout si tu as mal à la poitrine, un malaise ou un vertige.</p>
+    <div class="bloc seance"><canvas role="img" aria-label="Un sprint de 20 secondes, puis 3 minutes, puis 8 minutes, séparés par 10 minutes faciles"></canvas>
+    <ol><li><b>15 min</b><span>Échauffement, de plus en plus vite</span></li><li><b>3 × 10 s</b><span>Accélérations, une par minute</span></li><li><b>2 min</b><span>Très facile</span></li><li class="fort"><b>20 s à fond</b><span>Assis, départ presque arrêté. Donne tout dès le premier coup de pédale</span></li><li><b>10 min</b><span>Très facile</span></li><li class="fort"><b>3 min à fond</b><span>Pars régulier, et tiens la plus haute puissance moyenne possible</span></li><li><b>10 min</b><span>Très facile. Bois</span></li><li class="fort"><b>8 min à fond</b><span>Pareil, la plus haute puissance moyenne possible</span></li><li><b>10 min</b><span>Retour au calme</span></li></ol></div>
     <div class="bloc"><h2>Garde tout pareil la prochaine fois</h2>
-      <ul class="jours garde"><li><b>La même version</b><span>En deux jours ou en un jour. Les deux ne se comparent pas bien entre eux.</span></li><li><b>Le même endroit</b><span>Une montée régulière entre 4 et 7 %, ou du plat sans carrefour. Ou ton home trainer.</span></li><li><b>Le même capteur, calibré juste avant</b><span>Ton compteur réglé sur un enregistrement chaque seconde, et ta ceinture cardiaque si tu en as une.</span></li><li><b>Les mêmes jambes</b><span>Rien de dur la veille du premier jour, le même repas deux à trois heures avant, et la même dose de café.</span></li></ul></div>
+      <ul class="jours garde"><li><b>Le même déroulé</b><span>Les trois efforts dans le même ordre, avec 10 minutes faciles entre les efforts.</span></li><li><b>Le même endroit</b><span>Une montée régulière entre 4 et 7 %, ou du plat sans carrefour. Ou ton home trainer.</span></li><li><b>Le même capteur, calibré juste avant</b><span>Ton compteur réglé sur un enregistrement chaque seconde, et ta ceinture cardiaque si tu en as une.</span></li><li><b>Les mêmes jambes</b><span>Rien de dur la veille, le même repas deux à trois heures avant, et la même dose de café.</span></li></ul></div>
     <div class="rang bloc"><a class="btn" href="#depot">J’ai fait mon test</a><a class="lien" href="#espace">Retour à mon espace</a></div>
     
   </div>
@@ -311,12 +300,10 @@
       <label class="f" for="d-poids">Ton poids le jour du test, en kilos<input type="text" inputmode="decimal" id="d-poids" maxlength="6"></label>
       <fieldset class="f"><legend>Tu es</legend><div class="seg plein"><label><input type="radio" name="d-sexe" value="f"><span>une femme</span></label><label><input type="radio" name="d-sexe" value="h"><span>un homme</span></label></div></fieldset>
       <label class="f" for="d-but">Ce que tu aimes sur le vélo<select id="d-but"><option value="ultra">L’ultra, le triathlon longue distance</option><option value="grimpeur">Grimper, les contre-la-montre</option><option value="rouleur" selected>Les cyclos, les courses en ligne</option><option value="puncheur">Les côtes courtes, les classiques</option><option value="sprinteur">Les critériums, le sprint</option></select></label>
-      <fieldset class="f"><legend>Tu as fait ton test</legend><div class="seg plein"><label><input type="radio" name="d-jours" value="2" checked><span>en deux jours</span></label><label><input type="radio" name="d-jours" value="1"><span>en un jour</span></label></div></fieldset>
       <label class="coche" for="d-ok"><input type="checkbox" id="d-ok"><span>J’accepte que MetaLab utilise mon poids, mes watts et mon cœur pour calculer mon résultat.</span></label>
     </form>
     <div class="depot" id="d-depot" style="margin-top:22px">
-      <p><b id="d-quoi">Tes deux sorties, ensemble ou l’une après l’autre.</b><br>Fichiers <strong>.fit</strong>, depuis ton compteur, Garmin Connect ou Strava.</p>
-      <ul class="fich" id="d-fich" hidden></ul>
+      <p><b>La sortie de ton test.</b><br>Un fichier <strong>.fit</strong>, depuis ton compteur, Garmin Connect ou Strava.</p>
       
       <div class="rang" style="justify-content:center"><button class="btn" type="button" id="d-meme" hidden>Recalculer avec le même fichier</button><label class="btn" for="d-fit" id="d-fit-l">Choisir mon fichier</label></div><input type="file" id="d-fit" class="cache">
       <p class="petit">Ton fichier est lu dans ton téléphone. Tes watts et ton cœur partent pour le calcul, jamais les endroits où tu as roulé.</p>
@@ -327,7 +314,6 @@
     <div id="d-suite" hidden>
       <h1>Vérifie tes efforts</h1>
       <p>Le site les a trouvés tout seul. Si un départ est mal placé, tu le déplaces au doigt.</p>
-      <p class="alerte" id="d-ecart" style="margin-top:16px" hidden></p>
       <div class="verif" id="d-verif"></div>
       <div class="fini" id="d-bon" hidden><p id="d-valide"><b>C’est validé.</b> En ouvrant ton résultat, tu utilises ton crédit. Tu as ensuite 14 jours pour corriger ton poids ou changer de fichier.</p><button class="btn" type="button" id="d-calc">Voir mon résultat</button></div>
       <p class="rate" id="d-calc-err" role="alert" style="margin-top:14px" hidden></p>
@@ -340,14 +326,14 @@
     <h1>Est-ce que c’est juste ?</h1>
     <p>Des chercheurs ont mesuré des cyclistes en laboratoire, et publié leurs puissances. On a remis ces puissances dans un fichier de compteur, puis on a passé ce fichier dans l’outil, comme le tien.</p>
     <section class="bloc"><h2>La VO2max</h2><p>En face, le masque à gaz. 120 cyclistes, 7 études, et 3,9&nbsp;% d’écart en moyenne.</p><canvas class="nuage" id="pr-vo2" role="img" aria-label="VO2max mesurée et calculée, onze points proches de la ligne d’égalité"></canvas><p class="lu" id="pr-vo2-dit" role="status"></p><p class="petit">Les points pleins sont des groupes, les points creux sont des personnes seules. Pour une personne seule, l’écart est plus grand. Chez les cinq qu’on a pu suivre une par une, il va de 1 à 13&nbsp;%.</p></section>
-    <section class="bloc"><h2>Le seuil</h2><p>En face, des paliers de 30 minutes avec prise de sang. 105 cyclistes, 10 groupes, et 3&nbsp;% d’écart en moyenne. Ici, avec le 3 et le 12 minutes seulement, parce que ces études n’avaient pas de sprint.</p><canvas class="nuage" id="pr-sl" role="img" aria-label="Seuil mesuré et calculé, vingt-cinq points autour de la ligne d’égalité"></canvas><p class="lu" id="pr-sl-dit" role="status"></p><p class="petit">La bande claire, c’est 5&nbsp;% d’écart. Pour Hauser et Poffé, l’étude ne donne pas les puissances. On a donc entré la VO2max et la VLamax mesurées.</p></section>
+    <section class="bloc"><h2>Le seuil</h2><p>En face, des paliers de 30 minutes avec prise de sang. 105 cyclistes, 10 groupes, et 3&nbsp;% d’écart en moyenne. Ici, avec les deux efforts longs seulement, parce que ces études n’avaient pas de sprint.</p><canvas class="nuage" id="pr-sl" role="img" aria-label="Seuil mesuré et calculé, vingt-cinq points autour de la ligne d’égalité"></canvas><p class="lu" id="pr-sl-dit" role="status"></p><p class="petit">La bande claire, c’est 5&nbsp;% d’écart. Pour Hauser et Poffé, l’étude ne donne pas les puissances. On a donc entré la VO2max et la VLamax mesurées.</p></section>
     <section class="bloc"><h2>Dans le muscle</h2><p>La batterie qui reste à la fin d’un effort, mesurée par biopsie, et calculée par l’outil.</p><p class="legende"><span style="--c:#fff">Biopsie</span><span style="--c:#FFD700">Outil</span></p><canvas class="pcr" id="pr-pcr" role="img" aria-label="Phosphocréatine restante. Effort facile, biopsie 76 %, outil 73 %. Soutenu, 34 % et 49 %. Très dur, 23 % et 25 %."></canvas></section>
     <section class="bloc"><h2>Le premier seuil</h2><p>En face, 94 cyclistes, 42 entraînés et 52 élites, mesurés au lactate ou au masque. Ces études ne donnent pas leur VLamax, alors on a essayé deux valeurs courantes. L’outil tombe entre 1 watt trop haut et 15 watts trop bas en moyenne. D’un groupe à l’autre, l’écart est de 6 à 9 %. Chaque laboratoire a aussi sa façon de le lire, alors prends ce chiffre comme une limite à une quinzaine de watts près.</p></section>
     <section class="bloc"><h2>Le sucre et les graisses</h2><p>Au masque, 201 hommes entraînés brûlaient au mieux 0,53 g de graisses par minute. Pour un cycliste moyen, l’outil dit 0,52. Chez 8 cyclistes mesurés à trois allures, la part de sucre tombe à 3 à 5 points près (van Loon, 2001), avec une VLamax choisie pour coller au mieux, parce qu’elle n’était pas mesurée. D’une personne à l’autre, et selon ce qu’elle a mangé, ça change beaucoup.</p></section>
-    <section class="bloc"><h2>Pourquoi un 6 minutes ?</h2><p>Chez 13 cyclistes mesurés en laboratoire, le seuil calculé est le même avec ou sans lui, à 1 watt près. Il sert surtout de contrôle. Dans notre simulation, avec un 12 minutes trop faible de 5 %, l’erreur sur le seuil passe d’environ 23 à 17 watts. Et quand il est vraiment raté, le site te le dit.</p></section>
+    <section class="bloc"><h2>Pourquoi trois efforts ?</h2><p>Le sprint sert à trouver ta VLamax. Le 3 et le 8 minutes donnent ta VO2max et ton seuil. On a repris 16 vrais tests plus longs, et on a refait le calcul comme si ces cyclistes avaient roulé seulement ces trois efforts. Leur seuil change de 2 watts en moyenne, et de 6 watts au maximum.</p></section>
     <section class="bloc"><h2>La fatigue</h2><p>Le calcul vient de sept études. On en a gardé une huitième à part, pour le contrôler. Après 2 h 30 de vélo, ses cyclistes avaient perdu 6 à 10&nbsp;% sans manger, et 3 à 4&nbsp;% avec 60 g de sucre par heure. L’outil dit 9 et 5&nbsp;%.</p></section>
     <section class="bloc"><h2>Sur la route</h2><p>Pour le calcul de course, on a pris une vraie sortie en Ardenne, 58 kilomètres et 1&nbsp;250 mètres de montée. On a réglé l’outil sur la première moitié. Avec les watts seuls, il a retrouvé la durée de la deuxième à 0,6&nbsp;% près.</p></section>
-    <section class="bloc"><h2>Ce qui est moins sûr</h2><ul class="promis"><li>La VLamax. Même avec des prises de sang, deux tests ne donnent pas toujours le même chiffre.</li><li>Les battements. Ils sont donnés à 5 près, parce qu’un cœur change d’un jour à l’autre.</li><li>Les très bons cyclistes. Dans deux groupes d’élites, le seuil sort 4 et 11 % trop haut. Chez 40 pros, la VO2max sort environ 9,5 % trop haute. Au-dessus de 5 watts par kilo sur 5 minutes, tes marges sont donc plus larges.</li><li>Les deux versions du test. Aucune étude n’a comparé exactement la version en deux jours et celle en un jour. Garde toujours la même.</li><li>Les femmes sont peu nombreuses dans ces études. Dans l’une d’elles, leur seuil sort 6&nbsp;% trop bas.</li><li>L’heure où ton seuil te rattrape. Ce calcul est nouveau, et personne ne l’a encore suivi sur une course entière.</li></ul></section>
+    <section class="bloc"><h2>Ce qui est moins sûr</h2><ul class="promis"><li>La VLamax. Même avec des prises de sang, deux tests ne donnent pas toujours le même chiffre.</li><li>Les battements. Ils sont donnés à 5 près, parce qu’un cœur change d’un jour à l’autre.</li><li>Les très bons cyclistes. Dans deux groupes d’élites, le seuil sort 4 et 11 % trop haut. Chez 40 pros, la VO2max sort environ 9,5 % trop haute. Au-dessus de 5 watts par kilo sur 5 minutes, tes marges sont donc plus larges.</li><li>Le test en une heure. Il est nouveau. On l’a réglé avec des cyclistes simulés et comparé à ces 16 tests plus longs, mais il n’est pas encore passé lui-même en laboratoire.</li><li>Les femmes sont peu nombreuses dans ces études. Dans l’une d’elles, leur seuil sort 6&nbsp;% trop bas.</li><li>L’heure où ton seuil te rattrape. Ce calcul est nouveau, et personne ne l’a encore suivi sur une course entière.</li></ul></section>
     <details class="bloc"><summary class="lien" style="cursor:pointer">Tous les chiffres, étude par étude</summary><div id="pr-tables"></div></details>
     <div class="rang bloc"><a class="btn" href="#essai">Essayer avec Jules</a><a class="lien" href="#prix">Le test</a></div>
   </div>
@@ -356,14 +342,14 @@
 <!-- ================= PLAN AVEC CLAUDE ================= -->
 <!-- ================= MENTIONS ================= -->
 <main class="vue" id="v-mentions" data-vue="mentions" hidden><div class="etroit textes"><h1>Mentions légales et conditions</h1>
-<p class="petit">Version du 1er janvier 2027</p>
+<p class="petit">Version du 2 janvier 2027</p>
 <h2>Qui fait ce site</h2>
 <p>Robin Meuter, indépendant en personne physique. MetaLab est le nom du site.</p>
 <p>5660 Pesche (Couvin), Belgique<br>Numéro d’entreprise BE 0770.470.703<br>Petite entreprise soumise au régime de la franchise de taxe. TVA non applicable.<br><a href="mailto:meuter.robin@gmail.com">meuter.robin@gmail.com</a></p>
 <p>Le site est hébergé par Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Les comptes et les tests sont hébergés par Supabase, en Allemagne.</p>
 <h2 id="vente">Conditions de vente</h2>
 <h3>Ce que tu achètes</h3>
-<p>Le test MetaLab coûte 24,99 €. Tu reçois un crédit, sans date limite, qui te donne droit à un calcul complet à partir de ton test, fait en un ou deux jours. Il n’y a pas d’abonnement.</p>
+<p>Le test MetaLab coûte 24,99 €. Tu reçois un crédit, sans date limite, qui te donne droit à un calcul complet à partir de ton test. Il n’y a pas d’abonnement.</p>
 <p>Il te faut un capteur de puissance ou un home trainer connecté, et un compteur qui enregistre un fichier .fit.</p>
 <h3>Le paiement</h3>
 <p>Il passe par Stripe. Ton numéro de carte n’arrive jamais sur ce site. Ton crédit s’ajoute dès que le paiement est confirmé.</p>
@@ -394,6 +380,6 @@
 <p>Les textes, les images et les calculs du site appartiennent à Robin Meuter. Les calculs s’appuient sur des études publiées, citées dans les preuves. Une partie du calcul des muscles vient d’une étude publiée sous licence CC BY 4.0 (Dunst, 2026).</p>
 <div class="rang bloc"><a class="lien" href="#accueil">Retour à l’accueil</a></div>
 </div></main>
-<script src="js/metalab.df763fd614.js" defer></script>
+<script src="js/metalab.4deecd3f23.js" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/scene.webp" as="image">
-<link rel="stylesheet" href="css/site.af0729e587.css">
+<link rel="stylesheet" href="css/site.1e2d18b645.css">
 </head>
 <body>
 <header class="tete">
@@ -244,6 +244,7 @@
       <label class="coche" for="c-cgv"><input type="checkbox" id="c-cgv"><span>J’accepte les <a href="#mentions" target="_blank" rel="noopener">conditions de vente</a>.</span></label>
       <p class="rate" id="c-err" role="alert" hidden></p>
       <button class="btn" id="c-payer">Payer 24,99 €</button>
+      <p class="petit" id="c-moyens" style="text-align:center" hidden></p>
     </form>
     
     <div class="pan bloc" id="c-ferme" hidden><h2>Le test ouvre bientôt</h2><p>Laisse ton adresse, je t’écris dès qu’il est prêt.</p><form class="champ" data-inscr="ouverture" novalidate style="margin-top:16px"><input type="text" name="vide" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache"><input type="email" name="email" autocomplete="email" placeholder="Ton adresse mail" aria-label="Ton adresse mail"><button class="btn">Me prévenir</button></form></div>
@@ -259,7 +260,7 @@
       <button class="btn" id="x-envoie">Recevoir mon code</button>
     </form>
     <form class="form bloc" id="x-code-f" style="margin-top:26px" novalidate hidden>
-      <label class="f" for="x-code">Ton code<input type="text" id="x-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="code"></label>
+      <label class="f" for="x-code">Ton code<input type="text" id="x-code" inputmode="numeric" autocomplete="one-time-code" maxlength="14" class="code"></label>
       <button class="btn" id="x-entre">Entrer</button>
       <button class="lien" type="button" id="x-encore" style="background:none;border:0;justify-self:start">Je n’ai rien reçu</button>
     </form>
@@ -329,7 +330,7 @@
       <h1>Vérifie tes efforts</h1>
       <p>Le site les a trouvés tout seul. Si un départ est mal placé, tu le déplaces au doigt.</p>
       <div class="verif" id="d-verif"></div>
-      <div class="fini" id="d-bon" hidden><p id="d-valide"><b>C’est validé.</b> En ouvrant ton résultat, tu utilises ton crédit. Tu as ensuite 14 jours pour corriger ton poids ou changer de fichier.</p><button class="btn" type="button" id="d-calc">Voir mon résultat</button></div>
+      <div class="fini" id="d-bon" hidden><p id="d-valide"><b>C’est validé.</b> En ouvrant ton résultat, tu utilises ton crédit, et ce test n’est plus remboursable. Tu as ensuite 14 jours pour corriger ton poids ou changer de fichier.</p><button class="btn" type="button" id="d-calc">Voir mon résultat</button></div>
       <p class="rate" id="d-calc-err" role="alert" style="margin-top:14px" hidden></p>
     </div>
   </div>
@@ -366,7 +367,7 @@
 <p>Chaque test MetaLab coûte 24,99 €. Pour ce prix, tu reçois un crédit, sans date limite, qui te donne droit à un calcul complet à partir d’une sortie de test. Pour refaire un test plus tard, tu achètes un nouveau crédit, au prix affiché ce jour-là. Il n’y a pas d’abonnement, et rien n’est prélevé tout seul.</p>
 <p>Il te faut un capteur de puissance ou un home trainer connecté, et un compteur qui enregistre un fichier .fit.</p>
 <h3>Le paiement</h3>
-<p>Il passe par Stripe. Ton numéro de carte n’arrive jamais sur ce site. Ton crédit s’ajoute dès que le paiement est confirmé.</p>
+<p>Il passe par Stripe, avec ta carte ou les autres moyens affichés au moment de payer, comme Bancontact. Ton numéro de carte n’arrive jamais sur ce site. Ton crédit s’ajoute dès que le paiement est confirmé.</p>
 <h3>Changer d’avis</h3>
 <p>Tu as 14 jours après ton paiement pour être remboursé, sans donner de raison, tant que tu n’as pas ouvert ton résultat. En ouvrant ton résultat, tu demandes que le service commence tout de suite, et tu renonces à ce droit pour ce test. Un mail à l’adresse plus haut suffit.</p>
 <h3>Si ça ne marche pas</h3>
@@ -394,6 +395,6 @@
 <p>Les textes, les images et les calculs du site appartiennent à Robin Meuter. Les calculs s’appuient sur des études publiées, citées dans les preuves. Une partie du calcul des muscles vient d’une étude publiée sous licence CC BY 4.0 (Dunst, 2026).</p>
 <div class="rang bloc"><a class="lien" href="#accueil">Retour à l’accueil</a></div>
 </div></main>
-<script src="js/metalab.e81ef91102.js" defer></script>
+<script src="js/metalab.878d951bd3.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 Options -Indexes
+ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://claritylab.be%{REQUEST_URI} [L,R=301]
